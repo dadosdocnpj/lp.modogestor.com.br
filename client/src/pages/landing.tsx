@@ -97,7 +97,7 @@ const Navbar = () => {
 
 const HeroDashboard = () => {
   return (
-    <div className="relative w-full max-w-[600px] aspect-[4/3] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mx-auto lg:mx-0">
+    <div className="relative w-full max-w-[600px] aspect-auto sm:aspect-[4/3] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mx-auto lg:mx-0">
       {/* Fake Browser Header */}
       <div className="h-8 bg-slate-50 border-b border-slate-100 flex items-center px-4 gap-2">
         <div className="w-3 h-3 rounded-full bg-red-400/80" />
@@ -107,7 +107,7 @@ const HeroDashboard = () => {
       </div>
 
       {/* Dashboard Content */}
-      <div className="p-6 grid grid-cols-12 gap-4 h-[calc(100%-2rem)] bg-slate-50/30">
+      <div className="p-4 sm:p-6 grid grid-cols-12 gap-4 h-full sm:h-[calc(100%-2rem)] bg-slate-50/30">
         {/* Sidebar */}
         <div className="col-span-2 hidden sm:flex flex-col gap-4 pt-2">
           <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
@@ -119,7 +119,7 @@ const HeroDashboard = () => {
         </div>
 
         {/* Main Content */}
-        <div className="col-span-12 sm:col-span-10 flex flex-col gap-4">
+        <div className="col-span-12 sm:col-span-10 flex flex-col gap-3 sm:gap-4 pb-20 sm:pb-0">
           {/* Header */}
           <div className="flex justify-between items-center mb-2">
             <div>
@@ -141,14 +141,14 @@ const HeroDashboard = () => {
                <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Despesas</div>
                <div className="text-xs sm:text-sm font-bold text-red-500">R$ 28.350</div>
             </div>
-            <div className="bg-slate-900 p-2 sm:p-3 rounded-xl shadow-sm text-white col-span-2 sm:col-span-1">
+            <div className="bg-slate-900 p-2 sm:p-3 rounded-xl shadow-sm text-white col-span-2 sm:col-span-1 flex flex-col justify-center">
                <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Lucro Real</div>
                <div className="text-xs sm:text-sm font-bold text-primary">R$ 16.930</div>
             </div>
           </div>
 
           {/* Chart Area */}
-          <div className="flex-1 bg-white rounded-xl shadow-sm border border-slate-100 p-4 relative overflow-hidden flex items-end justify-between gap-2">
+          <div className="flex-1 bg-white rounded-xl shadow-sm border border-slate-100 p-4 relative overflow-hidden flex items-end justify-between gap-2 min-h-[120px] sm:min-h-0">
              <div className="absolute top-4 left-4 text-xs font-bold text-slate-500">Fluxo de Caixa (7 dias)</div>
              {[30, 45, 35, 60, 50, 75, 65].map((h, i) => (
                <motion.div 
@@ -170,12 +170,12 @@ const HeroDashboard = () => {
         transition={{ delay: 0.5 }}
         className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white p-2 sm:p-3 rounded-xl shadow-xl border border-slate-100 flex items-center gap-2 sm:gap-3 z-10 origin-bottom-right transform scale-90 sm:scale-100"
       >
-        <div className="bg-green-100 p-2 rounded-lg text-green-700">
-          <CheckCircle2 className="w-5 h-5" />
+        <div className="bg-green-100 p-1.5 sm:p-2 rounded-lg text-green-700">
+          <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
         <div>
-          <div className="text-xs font-semibold text-slate-500">Status</div>
-          <div className="text-sm font-bold text-slate-900">Lucro Confirmado</div>
+          <div className="text-[10px] sm:text-xs font-semibold text-slate-500">Status</div>
+          <div className="text-xs sm:text-sm font-bold text-slate-900">Lucro Confirmado</div>
         </div>
       </motion.div>
     </div>
