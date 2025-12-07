@@ -225,11 +225,11 @@ const Hero = () => {
             <div className="flex items-center gap-6 text-sm text-slate-500 font-medium pt-4">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
-                Sem cartão
+                Cancele quando quiser
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
-                Configuração em 5 min
+                Configuração em 10 min
               </div>
             </div>
           </motion.div>
@@ -263,14 +263,13 @@ const IntegrationSection = () => {
           <strong>+800 instituições</strong> conectadas via Open Finance. Seus bancos, maquininhas e cartões corporativos sincronizados automaticamente. <strong>Sem digitação. Sem erro.</strong>
         </p>
 
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 mb-12 opacity-80 hover:opacity-100 transition-all duration-500">
-           {/* Bank Logos */}
-           <img src={itauLogo} alt="Itaú" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
-           <img src={bradescoLogo} alt="Bradesco" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
-           <img src={nubankLogo} alt="Nubank" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
-           <img src={interLogo} alt="Inter" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
-           <img src={santanderLogo} alt="Santander" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
-           <img src={caixaLogo} alt="Caixa" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+        <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 mb-12">
+           {/* Bank Logos - Uniform Rounded Squares */}
+           {[itauLogo, bradescoLogo, nubankLogo, interLogo, santanderLogo, caixaLogo].map((logo, i) => (
+             <div key={i} className="w-16 h-16 md:w-20 md:h-20 bg-slate-500 rounded-xl flex items-center justify-center p-3 opacity-80 hover:opacity-100 hover:bg-slate-400 transition-all duration-300">
+                <img src={logo} alt="Bank Logo" className="w-full h-full object-contain grayscale brightness-200 contrast-200" style={{ filter: 'grayscale(100%) brightness(100) contrast(100%)' }} />
+             </div>
+           ))}
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-left">
@@ -349,7 +348,7 @@ const ComparisonTable = () => {
             </thead>
             <tbody>
               {[
-                { label: "Tempo Gasto/Semana", bad: "4 a 6 horas", mid: "2 horas", good: "15 minutos (Automático)" },
+                { label: "Tempo Gasto/Semana", bad: "4 a 6 horas", mid: "2 horas", good: "10 minutos (Automático)" },
                 { label: "Conciliação Bancária", bad: "Manual", mid: "Não faz", good: "Automática (Open Finance)" },
                 { label: "DRE (Lucro Real)", bad: "Complexo", mid: "Não existe", good: "Pronto em 1 clique" },
                 { label: "Risco de Erros", bad: "Altíssimo", mid: "Médio", good: "Zero (Dados oficiais)" },
@@ -390,9 +389,9 @@ const FeaturesGrid = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-auto md:auto-rows-[300px]">
           {/* Card 1 - Large Left */}
-          <Card className="md:col-span-2 row-span-1 md:row-span-2 bg-white border-slate-100 hover:shadow-lg transition-all group overflow-hidden relative">
+          <Card className="md:col-span-2 row-span-1 md:row-span-2 bg-white border-slate-100 hover:shadow-lg transition-all group overflow-hidden relative min-h-[300px]">
             <CardContent className="p-8 h-full flex flex-col justify-between z-10 relative">
               <div>
                 <div className="w-12 h-12 bg-slate-50 rounded-xl shadow-sm flex items-center justify-center mb-6">
@@ -414,7 +413,7 @@ const FeaturesGrid = () => {
           </Card>
 
           {/* Card 2 - Top Right */}
-          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
+          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group min-h-[300px]">
             <CardContent className="p-8 h-full flex flex-col">
               <div className="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center mb-6 text-yellow-600">
                 <LayoutDashboard className="w-6 h-6" />
@@ -427,7 +426,7 @@ const FeaturesGrid = () => {
           </Card>
 
           {/* Card 3 - Middle Right - PREVISIBILIDADE (Matched from screenshot) */}
-          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
+          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group min-h-[300px]">
             <CardContent className="p-8 h-full flex flex-col">
               <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center mb-6 text-white">
                 <TrendingUp className="w-6 h-6" />
@@ -440,7 +439,7 @@ const FeaturesGrid = () => {
           </Card>
 
            {/* Card 4 - Bottom Right - GESTÃO DE EQUIPE (Added to complete missing item) */}
-           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
+           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group min-h-[300px]">
             <CardContent className="p-8 h-full flex flex-col">
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 text-blue-600">
                 <Users className="w-6 h-6" />
@@ -453,7 +452,7 @@ const FeaturesGrid = () => {
           </Card>
           
            {/* Card 5 - Bottom Wide */}
-           <Card className="md:col-span-2 bg-slate-900 text-white border-slate-800 hover:shadow-lg transition-all group relative overflow-hidden">
+           <Card className="md:col-span-2 bg-slate-900 text-white border-slate-800 hover:shadow-lg transition-all group relative overflow-hidden min-h-[300px]">
             <CardContent className="p-8 h-full flex flex-col sm:flex-row items-center gap-8">
               <div className="flex-1 z-10">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-primary mb-4">
@@ -490,7 +489,7 @@ const ProductsSection = () => {
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <Badge className="mb-4 bg-yellow-100 text-yellow-800 hover:bg-yellow-200 border-none">Solução Completa</Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">De Zero a Controle Total em 5 Minutos</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">De Zero a Controle Total em 10 Minutos</h2>
           <p className="text-slate-500">Um ERP Financeiro completo com múltiplos módulos integrados.</p>
         </div>
 
@@ -509,8 +508,8 @@ const ProductsSection = () => {
               icon: <BarChart3 className="w-6 h-6 text-green-600" />
             },
             {
-              title: "Preveja o Futuro da sua Empresa",
-              desc: "Use o Fluxo de Caixa para saber hoje se vai faltar dinheiro semana que vem.",
+              title: "Simule Cenários e Proteja seu Lucro",
+              desc: "Use o Planejamento Financeiro Estratégico para projetar sua margem líquida e testar decisões antes de executá-las.",
               features: ["Projeção de 12 meses", "Alertas de vencimento", "Análise de tendências"],
               icon: <TrendingUp className="w-6 h-6 text-blue-600" />
             },
@@ -561,7 +560,7 @@ const AdditionalFeatures = () => {
              { title: "Gestão de Equipe", desc: "Acesso controlado para cada função (Contador, BPO).", badge: true },
              { title: "Folha de Pagamento", desc: "Custos de pessoal integrados ao seu financeiro.", badge: false },
              { title: "Orçado vs Realizado", desc: "Entenda onde você está acertando ou errando.", badge: false },
-             { title: "Emissão de Boletos", desc: "Gere boletos registrados com baixa automática.", badge: false }, // Added 6th item
+             { title: "Cadastro de Funcionários", desc: "Controle de colaboradores e custos de folha.", badge: false },
            ].map((item, i) => (
              <Card key={i} className="hover:shadow-md transition-shadow">
                <CardHeader>
@@ -656,7 +655,7 @@ const Pricing = () => {
           {/* Monthly Card */}
           <Card className={`bg-slate-800 border-slate-700 text-slate-200 ${!isYearly ? 'ring-2 ring-primary' : ''}`}>
             <CardHeader>
-              <Badge className="w-fit mb-2 bg-primary/20 text-primary hover:bg-primary/20 border-none">🎁 3 dias grátis</Badge>
+              <Badge className="w-fit mb-2 bg-primary/20 text-primary hover:bg-primary/20 border-none">🎁 14 dias grátis</Badge>
               <CardTitle className="text-2xl text-white">Mensal</CardTitle>
               <div className="mt-4">
                 <span className="text-slate-500 line-through text-sm">R$ 129,90</span>
@@ -686,7 +685,7 @@ const Pricing = () => {
           <Card className={`bg-slate-800 border-slate-700 text-slate-200 relative overflow-hidden ${isYearly ? 'ring-2 ring-primary' : ''}`}>
              {isYearly && <div className="absolute top-0 right-0 bg-primary text-slate-900 text-xs font-bold px-3 py-1 rounded-bl-xl">MELHOR ESCOLHA</div>}
             <CardHeader>
-              <Badge className="w-fit mb-2 bg-primary/20 text-primary hover:bg-primary/20 border-none">🎁 3 dias grátis</Badge>
+              <Badge className="w-fit mb-2 bg-primary/20 text-primary hover:bg-primary/20 border-none">🎁 14 dias grátis</Badge>
               <CardTitle className="text-2xl text-white">Anual</CardTitle>
               <div className="mt-4">
                 <span className="text-green-400 font-bold text-sm block mb-1">Economize R$ 119,80</span>
@@ -729,7 +728,7 @@ const FAQ = () => {
 
         <Accordion type="single" collapsible className="w-full">
           {[
-            { q: "Preciso de cartão de crédito para testar?", a: "Não. Você pode testar o modoGESTOR por 3 dias sem precisar cadastrar cartão de crédito." },
+            { q: "Preciso de cartão de crédito para testar?", a: "Sim, para ativar seu período gratuito de 14 dias é necessário um cartão de crédito. Você não será cobrado se cancelar dentro do período de teste." },
             { q: "É seguro conectar minha conta bancária?", a: "Sim. Usamos tecnologia Open Finance com criptografia de nível bancário. Não armazenamos suas senhas." },
             { q: "O modoGESTOR é ideal para MEI?", a: "Sim! O modoGESTOR foi desenvolvido especialmente para MEIs e pequenas empresas." },
             { q: "Posso cancelar quando quiser?", a: "Sim. Sem burocracia, sem taxas, sem letra miúda." },
@@ -752,16 +751,16 @@ const FinalCTA = () => {
   return (
     <section className="py-24 bg-slate-50 border-t border-slate-200">
       <div className="container mx-auto px-4 text-center max-w-3xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-slate-900">Ainda na dúvida? Teste sem cartão.</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-slate-900">Ainda na dúvida? Teste 14 dias grátis.</h2>
         <p className="text-lg text-slate-600 mb-8">
           Quanto mais você espera, mais dinheiro está deixando na mesa. <br/>
-          Comece hoje, veja os primeiros resultados em 3 dias — totalmente grátis.
+          Comece hoje, veja os primeiros resultados em 14 dias — totalmente grátis.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" className="h-14 px-8 font-bold bg-primary text-slate-900 hover:bg-yellow-500 w-full sm:w-auto">
             <Sparkles className="w-4 h-4 mr-2" />
-            COMECE GRÁTIS POR 3 DIAS
+            COMECE GRÁTIS POR 14 DIAS
           </Button>
           <Button size="lg" variant="outline" className="h-14 px-8 font-bold bg-white text-slate-700 hover:bg-slate-50 w-full sm:w-auto">
             <MessageCircle className="w-4 h-4 mr-2 text-green-600" />
@@ -809,7 +808,7 @@ const Footer = () => {
 
           <div>
             <h4 className="font-bold text-lg mb-6">Comece agora</h4>
-            <p className="text-slate-400 mb-6">Teste 3 dias grátis sem compromisso.</p>
+            <p className="text-slate-400 mb-6">Teste 14 dias grátis sem compromisso.</p>
             <Button className="w-full font-bold bg-primary text-slate-900 hover:bg-yellow-500">
               Criar conta grátis
             </Button>
