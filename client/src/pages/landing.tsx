@@ -133,15 +133,15 @@ const HeroDashboard = () => {
 
           {/* Cards Row */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
-            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100">
+            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100 h-full flex flex-col justify-center">
                <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Receita Mensal</div>
                <div className="text-xs sm:text-sm font-bold text-green-600">R$ 45.280</div>
             </div>
-            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100">
+            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100 h-full flex flex-col justify-center">
                <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Despesas</div>
                <div className="text-xs sm:text-sm font-bold text-red-500">R$ 28.350</div>
             </div>
-            <div className="bg-slate-900 p-2 sm:p-3 rounded-xl shadow-sm text-white col-span-2 sm:col-span-1 flex flex-col justify-center">
+            <div className="bg-slate-900 p-2 sm:p-3 rounded-xl shadow-sm text-white col-span-2 sm:col-span-1 flex flex-col justify-center h-full">
                <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Lucro Real</div>
                <div className="text-xs sm:text-sm font-bold text-primary">R$ 16.930</div>
             </div>
@@ -159,25 +159,25 @@ const HeroDashboard = () => {
                 className={`w-full rounded-t-sm ${i === 6 ? 'bg-primary' : 'bg-slate-100'}`}
                />
              ))}
+
+             {/* Floating Badge - Positioned Left to avoid covering the primary bar */}
+             <motion.div 
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-white p-1.5 sm:p-2 rounded-lg shadow-lg border border-slate-100 flex items-center gap-2 z-10"
+              >
+                <div className="bg-green-100 p-1 rounded-md text-green-700">
+                  <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-semibold text-slate-500 leading-tight">Status</div>
+                  <div className="text-[10px] sm:text-xs font-bold text-slate-900 leading-tight">Lucro Confirmado</div>
+                </div>
+              </motion.div>
           </div>
         </div>
       </div>
-      
-      {/* Floating Badge */}
-      <motion.div 
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white p-2 sm:p-3 rounded-xl shadow-xl border border-slate-100 flex items-center gap-2 sm:gap-3 z-10 origin-bottom-right transform scale-90 sm:scale-100"
-      >
-        <div className="bg-green-100 p-1.5 sm:p-2 rounded-lg text-green-700">
-          <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
-        </div>
-        <div>
-          <div className="text-[10px] sm:text-xs font-semibold text-slate-500">Status</div>
-          <div className="text-xs sm:text-sm font-bold text-slate-900">Lucro Confirmado</div>
-        </div>
-      </motion.div>
     </div>
   );
 };
