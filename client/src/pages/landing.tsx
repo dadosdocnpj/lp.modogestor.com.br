@@ -33,12 +33,12 @@ import { Switch } from "@/components/ui/switch";
 // Assets
 import logoDark from "@assets/modoGESTOR_preta_1765119699203.png";
 import logoLight from "@assets/modoGESTOR_branca_1765119699203.png";
-import itauLogo from "@assets/2023_Itaú_Unibanco_Logo_1765119918333.png";
-import bradescoLogo from "@assets/bradesco-logo-4_1765119918335.png";
-import nubankLogo from "@assets/nubank-logo-2_1765119918336.png";
-import interLogo from "@assets/banco_inter_png_1765119918335.png";
-import santanderLogo from "@assets/png-clipart-santander-bank-santander-group-santander-securitie_1765119918336.png";
-import caixaLogo from "@assets/caixa-logo-png_1765119918335.png";
+import itauLogo from "@assets/2023_Itaú_Unibanco_Logo_1765121388827.png";
+import bradescoLogo from "@assets/bradesco-logo-4_1765121388828.png";
+import nubankLogo from "@assets/nubank-logo-2_1765121388828.png";
+import interLogo from "@assets/banco_inter_png_1765121388827.png";
+import santanderLogo from "@assets/png-clipart-santander-bank-santander-group-santander-securitie_1765121388829.png";
+import caixaLogo from "@assets/caixa-logo-png_1765121388828.png";
 
 // --- COMPONENTS ---
 
@@ -266,12 +266,12 @@ const IntegrationSection = () => {
         <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 mb-12">
            {/* Bank Logos - Uniform Rounded Squares */}
            {[itauLogo, bradescoLogo, nubankLogo, interLogo, santanderLogo, caixaLogo].map((logo, i) => (
-             <div key={i} className="w-16 h-16 md:w-20 md:h-20 bg-slate-400/80 rounded-xl flex items-center justify-center p-4 hover:bg-slate-500 transition-all duration-300">
+             <div key={i} className="w-16 h-16 md:w-20 md:h-20 bg-slate-300 rounded-2xl flex items-center justify-center p-3 hover:bg-slate-400 transition-all duration-300">
                 <img 
                   src={logo} 
                   alt="Bank Logo" 
-                  className="w-full h-full object-contain" 
-                  style={{ filter: 'brightness(0) invert(1)' }} 
+                  className="w-full h-full object-contain grayscale brightness-200 contrast-200" 
+                  style={{ filter: 'grayscale(100%) brightness(100) contrast(100%)' }} 
                 />
              </div>
            ))}
