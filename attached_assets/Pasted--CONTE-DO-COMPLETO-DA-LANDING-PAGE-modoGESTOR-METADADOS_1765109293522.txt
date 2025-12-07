@@ -1,0 +1,488 @@
+# 📄 CONTEÚDO COMPLETO DA LANDING PAGE - modoGESTOR
+
+## 🎯 METADADOS SEO
+
+**Título:** ERP Financeiro para MEI e PMEs: Controle Automático | modoGESTOR
+
+**Descrição:** O ERP financeiro que automatiza seu fluxo de caixa e DRE. Conecte seus bancos e pare de usar planilhas. Teste grátis.
+
+**Keywords:** ERP financeiro, gestão financeira, controle financeiro empresarial, software de gestão, automação financeira, DRE, fluxo de caixa, MEI, pequenas empresas, integração bancária, IA financeira
+
+---
+
+## 📋 ESTRUTURA DA PÁGINA (Ordem das Seções)
+
+1. **Header** (Menu Superior)
+2. **Hero Section** (Primeira dobra)
+3. **Integration Section** (Integração Bancária)
+4. **Pain Section** (A Dor)
+5. **Value Comparison Section** (Comparação)
+6. **Features Section** (Funcionalidades Principais)
+7. **Products Section** (Módulos/Produtos)
+8. **Additional Features Section** (Recursos Avançados)
+9. **Social Proof Section** (Depoimentos)
+10. **Pricing Section** (Preços)
+11. **FAQ Section** (Perguntas Frequentes)
+12. **Final CTA Section** (Última Chamada)
+13. **Footer**
+
+---
+
+## 1️⃣ HEADER
+
+**Logo:** MODO GESTOR (esquerda)
+
+**Botão:** "Entrar" (direita) → Link: `https://app.modogestor.com.br/login`
+
+---
+
+## 2️⃣ HERO SECTION (Primeira Dobra)
+
+### Badge/Tag
+- **Texto:** "ERP FINANCEIRO INTELIGENTE"
+- **Estilo:** Badge cinza claro com ponto amarelo
+
+### Headline Principal
+**Linha 1:** "Faturamento é vaidade," (preto)
+**Linha 2:** "Lucro é sanidade." (amarelo)
+
+### Descrição
+"Pare de pilotar sua empresa no escuro. O **modoGESTOR** conecta seus bancos via **Open Finance**, automatiza a **Conciliação Bancária** e mostra seu **Lucro Líquido Real** no **DRE Gerencial** em tempo real."
+
+### CTA Principal
+**Botão:** "COMEÇAR TESTE GRÁTIS →"
+- **Cor:** Amarelo (#yellow-400)
+- **Link:** `#pricing`
+
+### Trust Badges
+- ✅ "Sem cartão"
+- ✅ "Configuração em 5 minutos"
+
+### Dashboard Preview (Lado Direito)
+- **Título:** "Visão Geral"
+- **Subtítulo:** "Últimos 30 dias"
+- **Status:** "Ao vivo" (ponto verde)
+
+**Métricas:**
+- **Receita Mensal:** R$45.280 (verde)
+- **Despesas:** R$28.350 (vermelho)
+- **Lucro Real:** R$16.930 (preto)
+- **Transações:** 127 (preto)
+
+**Gráfico:** Fluxo de Caixa (7 dias) - linha amarela ascendente
+
+**Funcionalidades (4 cards):**
+- 📊 Lucro Real - DRE Automático
+- 💳 Piloto Automático - Conciliação
+- 📈 Bola de Cristal - Fluxo de Caixa
+- 🔍 Consultor 24h - Análise IA
+
+---
+
+## 3️⃣ INTEGRATION SECTION (Integração Bancária)
+
+### Badge
+- **Texto:** "Open Finance Empresarial Homologado"
+- **Cor:** Verde claro
+
+### Título
+**Linha 1:** "Sincronização automática." (preto)
+**Linha 2:** "Seus bancos conectados sem você fazer nada." (amarelo)
+
+### Descrição
+"**+800 instituições** conectadas via Open Finance. Seus bancos, maquininhas e cartões corporativos sincronizados automaticamente. **Sem digitação. Sem erro.**"
+
+### Benefícios (3 bullets)
+1. **Conciliação automática em tempo real**
+   - Seus extratos baixam e categorizam sozinhos
+
+2. **Separação automática PF/PJ**
+   - Nunca mais misture contas pessoais com empresariais
+
+3. **DRE e fluxo de caixa instantâneos**
+   - Veja seu lucro real em 1 clique, sem planilhas
+
+### Stats Footer
+- **Badge:** "+800 instituições conectadas" (com ícone de raio)
+
+---
+
+## 4️⃣ PAIN SECTION (A Dor)
+
+### Título
+"O **erro nº 1 que quebra empresas**: misturar a conta física com a jurídica."
+
+### Pain Points (4 cards)
+
+1. **Cegueira**
+   - "Você vende, mas não vê a cor do dinheiro no fim do mês."
+
+2. **Risco Fiscal**
+   - "Medo de cair na malha fina por confusão patrimonial."
+
+3. **Crédito Negado**
+   - "Bancos recusam empréstimo por falta de organização."
+
+4. **Escravidão**
+   - "Perder horas digitando extrato e errando fórmulas."
+
+---
+
+## 5️⃣ VALUE COMPARISON SECTION (Comparação)
+
+### Título
+"A diferença entre **'achar que tem lucro'** e **'ter certeza'**."
+
+**Subtítulo:** "Compare o que você perde usando planilhas ou bancos tradicionais versus ter controle real"
+
+### Tabela de Comparação
+
+| Critério | Planilhas / Excel | Bancos Tradicionais | modoGESTOR 🚀 |
+|----------|-------------------|---------------------|---------------|
+| Tempo Gasto/Semana | 4 a 6 horas (Digitando) | 2 horas (Consultando) | 15 minutos (Automático) |
+| Conciliação Bancária | Manual (Linha por linha) | Não faz (Só mostra saldo) | Automática (Via Open Finance) |
+| DRE (Lucro Real) | Complexo de montar | Não existe | Pronto em 1 clique |
+| Risco de Erros | Altíssimo (Fórmulas quebradas) | Médio | Zero (Dados oficiais) |
+| Custo Invisível | Seu tempo livre | Taxas escondidas | Se paga na 1ª semana |
+
+### CTA
+**Botão:** "Quero automatizar minha gestão" → Link: `#pricing`
+
+---
+
+## 6️⃣ FEATURES SECTION (Funcionalidades Principais)
+
+### Título
+"A potência de um **ERP Completo**. A simplicidade de um App."
+
+### Features (4 cards)
+
+1. **Fim da Digitação Manual**
+   - Use a **Conciliação Bancária** para baixar e categorizar seus extratos automaticamente. O sistema faz tudo sozinho.
+
+2. **Lucro Real em 1 Clique**
+   - Veja seu **DRE Gerencial** e descubra se sua empresa dá lucro ou prejuízo. A resposta exata em 1 clique.
+
+3. **Previsibilidade Total**
+   - Use o **Fluxo de Caixa** para ter previsibilidade e pagar fornecedores sem susto.
+
+4. **Consultor Financeiro 24h**
+   - A **IA Financeira** analisa seus dados e aponta onde cortar gastos automaticamente.
+
+### CTA
+**Botão:** "VER PLANOS E COMEÇAR GRÁTIS" → Link: `#pricing`
+
+---
+
+## 7️⃣ PRODUCTS SECTION (Módulos/Produtos)
+
+### Badge
+- **Texto:** "Solução Completa"
+- **Ícone:** Raio
+
+### Título
+"De Zero a Controle Total **em 5 Minutos**"
+
+**Subtítulo:** "Um **ERP Financeiro** completo com múltiplos módulos integrados. Tudo em um só lugar, sem precisar de vários sistemas."
+
+### Produtos (4 principais)
+
+#### 1. Seu Financeiro no Piloto Automático
+**Descrição:** Conecte seus bancos via **Open Finance** e deixe a **Conciliação Bancária** importar e categorizar tudo sozinha. Seus extratos baixam automaticamente e o sistema reconhece padrões para organizar tudo sem digitação manual.
+
+**Benefícios:**
+- Sincronização em tempo real
+- Categorização inteligente
+- Reconciliação automática
+- Suporte a +800 instituições
+
+#### 2. Sua Empresa dá Lucro ou Prejuízo?
+**Descrição:** O **Painel DRE** mostra o resultado líquido real da sua operação em 1 clique. Veja **DRE Gerencial** automático, **Balanço Patrimonial** e gráficos customizados gerados automaticamente a partir das suas transações.
+
+**Benefícios:**
+- DRE gerencial automático
+- Balanço patrimonial
+- Gráficos interativos
+- Exportação em PDF/Excel
+
+#### 3. Preveja o Futuro da sua Empresa
+**Descrição:** Use o **Fluxo de Caixa** para saber hoje se vai faltar dinheiro semana que vem. Veja o que vai entrar e sair nos próximos meses, pague fornecedores sem susto e planeje investimentos com confiança.
+
+**Benefícios:**
+- Projeção de 12 meses
+- Alertas de vencimento
+- Análise de tendências
+- Cenários "e se"
+
+#### 4. Detector de Vazamento de Lucro
+**Descrição:** Seu consultor financeiro 24h. A **IA Financeira** analisa seus dados e aponta onde cortar gastos, identifica oportunidades de economia e sugere melhorias na gestão automaticamente.
+
+**Benefícios:**
+- Análise automática de padrões
+- Alertas de gastos incomuns
+- Sugestões de economia
+- Insights personalizados
+
+---
+
+## 8️⃣ ADDITIONAL FEATURES SECTION (Recursos Avançados)
+
+### Título
+"Recursos Avançados para **Gestão Completa**"
+
+**Subtítulo:** "Funcionalidades profissionais de **ERP Financeiro** que transformam a forma como você gerencia seu negócio"
+
+### Recursos (5 - todos com badge Premium)
+
+#### 1. Simule o Futuro Antes de Decidir ⭐ PREMIUM
+**Subtítulo:** "Projeções inteligentes e simulação de cenários"
+
+**Descrição:** Use o **Planejamento Financeiro Estratégico** para planejar o futuro do seu negócio com projeções baseadas em dados reais. Simule cenários e veja o impacto de mudanças antes de tomar decisões importantes.
+
+**Benefícios:**
+- Projeção de margem líquida para os próximos 3 meses baseada em dados reais
+- Simulador de cenários: veja o impacto de mudanças em receitas, custos e despesas
+- Análise de ponto de equilíbrio (breakeven) automática
+- Insights estratégicos e recomendações personalizadas
+- Margem de segurança calculada automaticamente
+
+**CTA:** "Tome decisões com confiança baseadas em dados"
+
+#### 2. Nunca mais Estoure o Orçamento ⭐ PREMIUM
+**Subtítulo:** "Defina metas e acompanhe em tempo real"
+
+**Descrição:** Controle total do seu orçamento com **Metas e Orçamentos por Categoria**. Defina limites por categoria e receba alertas automáticos quando estiver próximo do limite.
+
+**Benefícios:**
+- Crie orçamentos mensais por categoria de despesa
+- Alertas automáticos quando atingir 80% do limite
+- Visualização de progresso com barras de status
+- Compare orçado vs realizado mês a mês
+- Histórico de performance por categoria
+
+**CTA:** "Nunca mais estoure o orçamento"
+
+#### 3. Trabalhe em Equipe com Segurança Total ⭐ PREMIUM
+**Subtítulo:** "Acesso controlado para cada função"
+
+**Descrição:** Use a **Gestão de Equipe e Multi-usuários** para trabalhar em equipe com segurança. Convide seu contador, BPO financeiro ou funcionários com permissões específicas para cada perfil.
+
+**Benefícios:**
+- Convide seu contador, BPO financeiro ou funcionários
+- 5 níveis de permissão: Proprietário, Admin, BPO Financeiro, Contador, Funcionário
+- Cada perfil vê apenas o que precisa
+- Contador com acesso somente leitura aos relatórios
+- BPO com permissão para aprovar transações bancárias
+
+**CTA:** "Ideal para contadores e BPOs financeiros"
+
+#### 4. Organize Sua Folha de Pagamento
+**Subtítulo:** "Custos de pessoal integrados ao seu financeiro"
+
+**Descrição:** Use a **Gestão de Funcionários e Folha de Pagamento** para organizar sua folha de pagamento. Cadastre funcionários, categorize despesas com folha e tenha visão clara dos custos de pessoal.
+
+**Benefícios:**
+- Cadastro completo de funcionários com dados de contratação
+- Categorização automática de despesas com folha
+- Relatório de custo por funcionário
+- Integração direta com DRE e fluxo de caixa
+- Histórico de pagamentos e provisões
+
+**CTA:** "Tenha visão clara dos custos de pessoal"
+
+#### 5. Compare Planejamento com Realidade
+**Subtítulo:** "Entenda onde você está acertando ou errando"
+
+**Descrição:** Use o **DRE Orçado vs Realizado** para comparar seu planejamento com a realidade. Veja onde está acertando ou errando e ajuste sua rota com dados concretos.
+
+**Benefícios:**
+- Visualize DRE Orçado lado a lado com o Realizado
+- Identifique variações significativas instantaneamente
+- Histórico de 12 meses para análise de tendências
+- Cores indicativas: verde (dentro do orçado), vermelho (acima)
+- Exporte relatórios comparativos em PDF
+
+**CTA:** "Ajuste sua rota com dados concretos"
+
+---
+
+## 9️⃣ SOCIAL PROOF SECTION (Depoimentos)
+
+### Badge
+- **Texto:** "Depoimentos Verificados"
+- **Ícone:** Escudo
+
+### Título
+"O que nossos clientes dizem"
+
+**Subtítulo:** "Mais de **500 empreendedores** já transformaram sua gestão financeira com o modoGESTOR"
+
+### Estatísticas (4 cards)
+
+1. **500+** empreendedores ativos
+2. **R$ 1,2M** em economia identificada
+3. **15+** segmentos atendidos
+4. **4.8/5** avaliação média
+
+### Badge de Avaliação
+- **5 estrelas** ⭐⭐⭐⭐⭐
+- **4.8/5** - Baseado em 500+ avaliações
+- **Ícone:** Troféu
+
+### Depoimentos (3 cards)
+
+#### 1. Ricardo Almeida
+- **Cargo:** Dono de Barbearia
+- **Localização:** SP
+- **Avaliação:** ⭐⭐⭐⭐⭐
+- **Destaque:** "30% economia"
+- **Texto:** "Eu misturava o dinheiro do corte com o do almoço. O modoGESTOR foi o único que consegui usar sem curso. Em 2 dias vi que gastava 30% a mais em produtos do que deveria."
+
+#### 2. Fernanda Lima
+- **Cargo:** Consultora de Marketing
+- **Localização:** MG
+- **Avaliação:** ⭐⭐⭐⭐⭐
+- **Destaque:** "4h → 10min"
+- **Texto:** "Conectei meu Nubank PJ e o sistema puxou tudo. O que eu levava 4 horas no domingo, agora faço em 10 minutos. A conciliação automática é surreal."
+
+#### 3. Carlos Eduardo
+- **Cargo:** Pequeno Varejista
+- **Localização:** PR
+- **Avaliação:** ⭐⭐⭐⭐⭐
+- **Destaque:** "ROI em 1 semana"
+- **Texto:** "Fiquei com receio da mensalidade, mas na primeira semana o sistema achou taxas duplicadas da maquininha. O software se pagou por 1 ano inteiro."
+
+### CTA Sutil
+"Junte-se a centenas de empreendedores que já transformaram sua gestão financeira"
+**Link:** "Comece seu teste grátis agora" → `#pricing`
+
+---
+
+## 🔟 PRICING SECTION (Preços)
+
+### Título
+"Investimento que evita a falência do seu negócio"
+
+**Subtítulo:** "Custa menos que uma pizza e evita a falência do seu negócio."
+
+### Cards de Preço (2 - Mensal e Anual lado a lado)
+
+#### Card Mensal
+- **Badge:** "🎁 3 dias grátis"
+- **Preço Anterior:** ~~R$ 129,90~~ (riscado)
+- **Preço Atual:** **R$ 59,90/mês**
+- **Texto:** "Cobrado mensalmente. Cancele quando quiser."
+
+**Funcionalidades Incluídas:**
+- ✅ Receitas, despesas e fluxo de caixa
+- ✅ **Assistente IA** com análises personalizadas
+- ✅ **DRE e Balanço** Patrimonial
+- ✅ **Integração bancária** automática
+- ✅ Alertas e insights avançados
+
+**CTA:** "TESTAR MENSAL GRÁTIS" → Link: `https://app.modogestor.com.br/signup?plan=monthly`
+
+#### Card Anual
+- **Badge:** "🎁 3 dias grátis"
+- **Preço Anual:** **R$ 599,00/ano**
+- **Economia:** "Economize R$ 119,80" (destaque verde)
+- **Equivale a:** "R$ 49,92/mês"
+- **Texto:** "Cobrado anualmente. Cancele quando quiser."
+
+**Funcionalidades Incluídas:** (mesmas do mensal)
+
+**CTA:** "TESTAR ANUAL GRÁTIS" → Link: `https://app.modogestor.com.br/signup?plan=yearly`
+
+---
+
+## 1️⃣1️⃣ FAQ SECTION (Perguntas Frequentes)
+
+### Título
+"Perguntas Frequentes"
+
+**Subtítulo:** "Tire suas dúvidas sobre o modoGESTOR"
+
+### Perguntas (8)
+
+1. **Preciso de cartão de crédito para testar?**
+   - Não. Você pode testar o modoGESTOR por 3 dias sem precisar cadastrar cartão de crédito. Apenas crie sua conta e comece a usar. Se não amar, você não paga nada.
+
+2. **É seguro conectar minha conta bancária?**
+   - Sim. Usamos tecnologia Open Finance com criptografia de nível bancário. Não armazenamos suas senhas e você pode revogar o acesso a qualquer momento. Seus dados estão protegidos com o mesmo padrão dos maiores bancos do Brasil.
+
+3. **O modoGESTOR é ideal para MEI?**
+   - Sim! O modoGESTOR foi desenvolvido especialmente para MEIs e pequenas empresas. Você não precisa entender de contabilidade - o sistema traduz tudo em linguagem simples e mostra seus números de forma clara e objetiva.
+
+4. **Posso cancelar quando quiser?**
+   - Sim. Sem burocracia, sem taxas, sem letra miúda. Você cancela com um clique e mantém acesso até o fim do período pago.
+
+5. **Quanto tempo leva pra ver resultados?**
+   - A maioria dos usuários identifica oportunidades de economia já na primeira semana. Em 30 dias, você terá clareza total do seu fluxo financeiro e saberá exatamente onde está perdendo dinheiro.
+
+6. **E se eu não conseguir usar sozinho?**
+   - Nosso suporte te ajuda na configuração inicial em até 24h. Além disso, temos tutoriais em vídeo e um assistente IA que responde suas dúvidas em tempo real.
+
+7. **O que é DRE e por que preciso disso?**
+   - DRE (Demonstração do Resultado do Exercício) mostra de forma clara se seu negócio está dando lucro ou prejuízo de verdade. É diferente do saldo da conta bancária - o DRE considera receitas, custos e despesas reais do período.
+
+8. **Como funciona o Assistente IA?**
+   - Nosso assistente analisa automaticamente seus dados financeiros e identifica padrões, oportunidades e riscos. Ele te avisa sobre gastos incomuns, sugere cortes de custos e ajuda você a tomar decisões baseadas em dados reais.
+
+---
+
+## 1️⃣2️⃣ FINAL CTA SECTION (Última Chamada)
+
+### Título
+"Ainda na dúvida? Teste sem cartão."
+
+### Descrição
+**Linha 1:** "Quanto mais você espera, mais dinheiro está deixando na mesa."
+
+**Linha 2:** "Comece hoje, veja os primeiros resultados em 3 dias — totalmente grátis."
+
+### CTAs (2 botões lado a lado)
+
+1. **Botão Principal:** "COMECE GRÁTIS POR 3 DIAS" → Link: `#pricing`
+   - **Cor:** Amarelo (#yellow-400)
+   - **Ícone:** Sparkles
+
+2. **Botão Secundário:** "Falar com nosso time" → WhatsApp
+   - **Cor:** Outline branco
+   - **Ícone:** MessageCircle (verde WhatsApp)
+
+---
+
+## 🎨 PALETA DE CORES
+
+- **Primária (Amarelo):** `#yellow-400` / `#yellow-500`
+- **Texto Principal:** `#slate-950` (preto)
+- **Texto Secundário:** `#slate-600` (cinza)
+- **Fundo:** `#white` / `#slate-50`
+- **Bordas:** `#slate-200` / `#slate-300`
+- **Sucesso:** `#green-600`
+- **Erro/Alertas:** `#red-600`
+
+---
+
+## 📱 LINKS IMPORTANTES
+
+- **Signup Mensal:** `https://app.modogestor.com.br/signup?plan=monthly`
+- **Signup Anual:** `https://app.modogestor.com.br/signup?plan=yearly`
+- **Login:** `https://app.modogestor.com.br/login`
+- **Site:** `https://modogestor.com.br/`
+
+---
+
+## 💡 OBSERVAÇÕES PARA IMPLEMENTAÇÃO
+
+1. **Ancoras:** Use `#pricing` e `#features` para navegação suave
+2. **Badges Premium:** Marque recursos Premium com badge amarelo
+3. **Ícones:** Use Lucide React ou similar (Zap, TrendingUp, Bot, etc.)
+4. **Responsividade:** Layout mobile-first, grid adaptativo
+5. **CTAs:** Todos os botões principais devem levar para `#pricing` ou signup
+6. **Tracking:** Adicione `data-track` nos CTAs para analytics
+
+---
+
+**Documento criado em:** 2025-12-06
+**Versão:** 1.0

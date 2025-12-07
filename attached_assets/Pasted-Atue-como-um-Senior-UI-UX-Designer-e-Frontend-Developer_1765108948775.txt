@@ -1,0 +1,58 @@
+Atue como um Senior UI/UX Designer e Frontend Developer (Tailwind CSS + React).
+
+Sua missão é criar uma Landing Page de alta conversão para o SaaS "modoGESTOR".
+**Referência Visual:** Baseie a estrutura (layout, espaçamentos e diagramação) na imagem de referência "Finance that works as hard as you do" (estilo moderno, clean, bento grid).
+**Identidade Visual:** Ignore as cores azuis da referência. Use ESTRITAMENTE o Design System do modoGESTOR (Amarelo e Preto).
+
+## 🎨 DESIGN TOKENS (Variáveis do modoGESTOR)
+- **Primary Color:** Amarelo (#FACC15 - Tailwind `yellow-400`).
+- **Surface/Background:** Branco (#FFFFFF) e Cinza Muito Claro (#F8FAFC - `slate-50`).
+- **Text Main:** Preto Fosco (#0F172A - `slate-900`).
+- **Text Muted:** Cinza Médio (#64748B - `slate-500`).
+- **Border Radius:** `rounded-2xl` (suave).
+- **Font:** Inter ou Plus Jakarta Sans.
+
+## 🏗️ ESTRUTURA DA PÁGINA (Seção por Seção)
+
+**1. HERO SECTION (Impacto)**
+- **Layout:** Texto à esquerda, Mockup do Dashboard à direita (como na referência).
+- **Headline (H1):** "Faturamento é vaidade, <span className="text-yellow-500">Lucro é sanidade.</span>"
+- **Subheadline:** "O ERP financeiro que conecta seu banco, automatiza o fluxo de caixa e mostra seu lucro real em tempo real."
+- **CTAs:**
+  - Botão Primário: Amarelo Sólido (`bg-yellow-400 text-slate-950 hover:bg-yellow-500`), texto "Testar 3 dias grátis".
+  - Botão Secundário: Outline (`border border-slate-200 text-slate-700`), texto "Ver demonstração".
+- **Visual:** Crie um container CSS representando o Dashboard do modoGESTOR com bordas arredondadas e sombra suave (`shadow-2xl`).
+
+**2. FEATURES (Bento Grid Style)**
+- **Título:** "Funcionalidades poderosas para decisões inteligentes."
+- **Layout:** Grid assimétrico (Bento Box) de 3 ou 4 cards.
+- **Card 1 (Grande):** **DRE Gerencial**. Mostre uma representação visual abstrata de um gráfico de barras subindo (Verde/Amarelo).
+- **Card 2 (Médio):** **Open Finance**. Ícone de sincronização bancária.
+- **Card 3 (Médio):** **Gestão de Equipe**. Ícone de usuários com permissões.
+- **Estilo dos Cards:** Fundo branco, borda fina (`border-slate-100`), sombra suave (`hover:shadow-md`), ícones com fundo amarelo pálido (`bg-yellow-100 text-yellow-700`).
+
+**3. HOW IT WORKS (Passo a Passo)**
+- **Título:** "Como funciona em 3 passos simples"
+- **Lista Vertical:**
+  1. **Conecte:** "Conecte seu banco via Open Finance com segurança."
+  2. **Categorize:** "O sistema identifica suas despesas automaticamente."
+  3. **Lucre:** "Veja sobrar mais dinheiro com relatórios de lucro real."
+- **Visual:** Ao lado da lista, coloque uma imagem/div ilustrativa de um cartão ou celular (estilo moderno).
+
+**4. TRUST/SECURITY (Full Width)**
+- **Fundo:** Cinza muito claro (`bg-slate-50`).
+- **Ícone:** Escudo de Segurança (`lucide-react`).
+- **Headline:** "Segurança bancária para sua paz de espírito."
+- **Texto:** "Dados criptografados e conexão oficial regulada pelo Banco Central."
+
+**5. FOOTER / CTA FINAL**
+- **Fundo:** Preto Profundo (`bg-slate-950`).
+- **Texto:** Branco.
+- **Headline:** "Comece sua jornada financeira hoje."
+- **CTA Button:** Amarelo (`bg-yellow-400 text-slate-950`).
+
+## 🛠️ INSTRUÇÕES TÉCNICAS
+- Use `lucide-react` para ícones.
+- Use `framer-motion` para animações de entrada suaves (fade-in up), se possível.
+- O design deve ser Mobile First (responsivo).
+- **Importante:** Não use azul. Substitua qualquer menção a azul por Amarelo ou Cinza/Preto.
