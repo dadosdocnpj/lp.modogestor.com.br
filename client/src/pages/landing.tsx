@@ -394,62 +394,64 @@ const FeaturesGrid = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-auto md:auto-rows-[300px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-auto">
           {/* Card 1 - Large Left */}
-          <Card className="md:col-span-2 row-span-1 md:row-span-2 bg-white border-slate-100 hover:shadow-lg transition-all group overflow-hidden relative min-h-[300px]">
-            <CardContent className="p-6 md:p-8 h-full flex flex-col justify-between z-10 relative">
-              <div className="relative z-20 max-w-full md:max-w-md">
-                <div className="w-12 h-12 bg-slate-50 rounded-xl shadow-sm flex items-center justify-center mb-6">
-                  <BarChart3 className="w-6 h-6 text-primary" />
+          <Card className="md:col-span-2 md:row-span-2 bg-white border-slate-100 hover:shadow-lg transition-all group overflow-hidden relative">
+            <CardContent className="p-6 h-full flex flex-col justify-start z-10 relative">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+                <div className="relative z-20 max-w-full md:max-w-sm">
+                  <div className="w-10 h-10 bg-slate-50 rounded-xl shadow-sm flex items-center justify-center mb-4">
+                    <BarChart3 className="w-5 h-5 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-2">Lucro Real em 1 Clique</h3>
+                  <p className="text-sm text-slate-500">
+                    Veja seu DRE Gerencial e descubra se sua empresa dá lucro ou prejuízo. A resposta exata em 1 clique.
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold mb-2">Lucro Real em 1 Clique</h3>
-                <p className="text-slate-500">
-                  Veja seu DRE Gerencial e descubra se sua empresa dá lucro ou prejuízo. A resposta exata em 1 clique.
-                </p>
-              </div>
-              
-              {/* Abstract Visual Representation */}
-              <div className="absolute right-0 bottom-0 w-3/4 md:w-1/2 h-3/4 flex items-end gap-2 p-8 opacity-20 md:opacity-50 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
-                 <div className="w-full bg-slate-100 rounded-t-lg h-[40%]" />
-                 <div className="w-full bg-slate-200 rounded-t-lg h-[60%]" />
-                 <div className="w-full bg-primary rounded-t-lg h-[85%] shadow-lg" />
+                
+                {/* Abstract Visual Representation */}
+                <div className="flex items-end gap-2 h-32 md:h-40 w-full md:w-48 md:mt-4">
+                   <div className="flex-1 bg-slate-100 rounded-t-lg h-[40%]" />
+                   <div className="flex-1 bg-slate-200 rounded-t-lg h-[60%]" />
+                   <div className="flex-1 bg-primary rounded-t-lg h-[85%] shadow-lg" />
+                </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Card 2 - Top Right */}
-          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group min-h-[300px]">
-            <CardContent className="p-8 h-full flex flex-col">
-              <div className="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center mb-6 text-yellow-600">
-                <LayoutDashboard className="w-6 h-6" />
+          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
+            <CardContent className="p-5 h-full flex flex-col">
+              <div className="w-10 h-10 bg-yellow-50 rounded-xl flex items-center justify-center mb-3 text-yellow-600">
+                <LayoutDashboard className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Fim da Digitação</h3>
+              <h3 className="text-lg font-bold mb-1">Fim da Digitação</h3>
               <p className="text-sm text-slate-500">
                 Use a Conciliação Bancária para baixar e categorizar seus extratos automaticamente.
               </p>
             </CardContent>
           </Card>
 
-          {/* Card 3 - Middle Right - PREVISIBILIDADE (Matched from screenshot) */}
-          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group min-h-[300px]">
-            <CardContent className="p-8 h-full flex flex-col">
-              <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center mb-6 text-white">
-                <TrendingUp className="w-6 h-6" />
+          {/* Card 3 - Middle Right - PREVISIBILIDADE */}
+          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
+            <CardContent className="p-5 h-full flex flex-col">
+              <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center mb-3 text-white">
+                <TrendingUp className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Previsibilidade Total</h3>
+              <h3 className="text-lg font-bold mb-1">Previsibilidade Total</h3>
               <p className="text-sm text-slate-500">
                 Use o Fluxo de Caixa para ter previsibilidade e pagar fornecedores sem susto.
               </p>
             </CardContent>
           </Card>
 
-           {/* Card 4 - Bottom Right - GESTÃO DE EQUIPE (Added to complete missing item) */}
-           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group min-h-[300px]">
-            <CardContent className="p-8 h-full flex flex-col">
-              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 text-blue-600">
-                <Users className="w-6 h-6" />
+           {/* Card 4 - Bottom Left - GESTÃO DE EQUIPE */}
+           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
+            <CardContent className="p-5 h-full flex flex-col">
+              <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center mb-3 text-blue-600">
+                <Users className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Gestão de Equipe</h3>
+              <h3 className="text-lg font-bold mb-1">Gestão de Equipe</h3>
               <p className="text-sm text-slate-500">
                 Convide sócios e contadores com permissões personalizadas de acesso.
               </p>
@@ -457,25 +459,25 @@ const FeaturesGrid = () => {
           </Card>
           
            {/* Card 5 - Bottom Wide */}
-           <Card className="md:col-span-2 bg-slate-900 text-white border-slate-800 hover:shadow-lg transition-all group relative overflow-hidden min-h-[300px]">
-            <CardContent className="p-8 h-full flex flex-col sm:flex-row items-center gap-8">
+           <Card className="md:col-span-2 bg-slate-900 text-white border-slate-800 hover:shadow-lg transition-all group relative overflow-hidden">
+            <CardContent className="p-5 h-full flex flex-col sm:flex-row items-center gap-6">
               <div className="flex-1 z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-primary mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-primary mb-3">
                   <Star className="w-3 h-3 fill-primary" />
                   IA Financeira
                 </div>
-                <h3 className="text-xl font-bold mb-2">Consultor Financeiro 24h</h3>
-                <p className="text-slate-400">
+                <h3 className="text-lg font-bold mb-1">Consultor Financeiro 24h</h3>
+                <p className="text-sm text-slate-400">
                   A IA analisa seus dados e aponta onde cortar gastos automaticamente.
                 </p>
               </div>
               <div className="w-32 h-32 bg-gradient-to-br from-primary to-yellow-600 rounded-full blur-2xl opacity-20 absolute right-0 top-0 pointer-events-none" />
-              <div className="relative z-10 bg-slate-800 p-4 rounded-xl border border-slate-700 max-w-[200px]">
+              <div className="relative z-10 bg-slate-800 p-3 rounded-xl border border-slate-700 max-w-[180px]">
                 <div className="flex gap-2 items-center mb-2">
                   <div className="w-2 h-2 rounded-full bg-primary" />
                   <span className="text-xs font-mono text-slate-300">AI Analysis...</span>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <div className="h-2 bg-slate-700 rounded w-full" />
                   <div className="h-2 bg-slate-700 rounded w-3/4" />
                 </div>
