@@ -22,12 +22,23 @@ import {
   Clock,
   Sparkles,
   MessageCircle,
-  Check
+  Check,
+  FileText
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
+
+// Assets
+import logoDark from "@assets/modoGESTOR_preta_1765119699203.png";
+import logoLight from "@assets/modoGESTOR_branca_1765119699203.png";
+import itauLogo from "@assets/2023_Itaú_Unibanco_Logo_1765119918333.png";
+import bradescoLogo from "@assets/bradesco-logo-4_1765119918335.png";
+import nubankLogo from "@assets/nubank-logo-2_1765119918336.png";
+import interLogo from "@assets/banco_inter_png_1765119918335.png";
+import santanderLogo from "@assets/png-clipart-santander-bank-santander-group-santander-securitie_1765119918336.png";
+import caixaLogo from "@assets/caixa-logo-png_1765119918335.png";
 
 // --- COMPONENTS ---
 
@@ -37,12 +48,9 @@ const Navbar = () => {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           {/* Logo */}
-          <div className="font-bold text-xl tracking-tight flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-sm">
-              <TrendingUp className="w-5 h-5 text-slate-900" />
-            </div>
-            <span>modo<span className="text-slate-900 font-extrabold">GESTOR</span></span>
-          </div>
+          <a href="#" className="flex items-center">
+            <img src={logoDark} alt="modoGESTOR" className="h-8 w-auto object-contain" />
+          </a>
         </div>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
@@ -255,14 +263,14 @@ const IntegrationSection = () => {
           <strong>+800 instituições</strong> conectadas via Open Finance. Seus bancos, maquininhas e cartões corporativos sincronizados automaticamente. <strong>Sem digitação. Sem erro.</strong>
         </p>
 
-        <div className="flex flex-wrap justify-center gap-8 mb-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-           {/* Logos placeholders */}
-           {["Itau", "Bradesco", "Nubank", "Inter", "Santander", "Caixa"].map((bank, i) => (
-             <div key={i} className="flex items-center gap-2 font-bold text-xl text-slate-400">
-               <div className="w-8 h-8 rounded bg-slate-200" />
-               {bank}
-             </div>
-           ))}
+        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 mb-12 opacity-80 hover:opacity-100 transition-all duration-500">
+           {/* Bank Logos */}
+           <img src={itauLogo} alt="Itaú" className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+           <img src={bradescoLogo} alt="Bradesco" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+           <img src={nubankLogo} alt="Nubank" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+           <img src={interLogo} alt="Inter" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+           <img src={santanderLogo} alt="Santander" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+           <img src={caixaLogo} alt="Caixa" className="h-8 w-auto object-contain grayscale hover:grayscale-0 transition-all" />
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-left">
@@ -383,7 +391,7 @@ const FeaturesGrid = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
-          {/* Card 1 - Large */}
+          {/* Card 1 - Large Left */}
           <Card className="md:col-span-2 row-span-1 md:row-span-2 bg-white border-slate-100 hover:shadow-lg transition-all group overflow-hidden relative">
             <CardContent className="p-8 h-full flex flex-col justify-between z-10 relative">
               <div>
@@ -405,7 +413,7 @@ const FeaturesGrid = () => {
             </CardContent>
           </Card>
 
-          {/* Card 2 */}
+          {/* Card 2 - Top Right */}
           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
             <CardContent className="p-8 h-full flex flex-col">
               <div className="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center mb-6 text-yellow-600">
@@ -418,7 +426,7 @@ const FeaturesGrid = () => {
             </CardContent>
           </Card>
 
-          {/* Card 3 */}
+          {/* Card 3 - Middle Right - PREVISIBILIDADE (Matched from screenshot) */}
           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
             <CardContent className="p-8 h-full flex flex-col">
               <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center mb-6 text-white">
@@ -430,8 +438,21 @@ const FeaturesGrid = () => {
               </p>
             </CardContent>
           </Card>
+
+           {/* Card 4 - Bottom Right - GESTÃO DE EQUIPE (Added to complete missing item) */}
+           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
+            <CardContent className="p-8 h-full flex flex-col">
+              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                <Users className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold mb-2">Gestão de Equipe</h3>
+              <p className="text-sm text-slate-500">
+                Convide sócios e contadores com permissões personalizadas de acesso.
+              </p>
+            </CardContent>
+          </Card>
           
-           {/* Card 4 */}
+           {/* Card 5 - Bottom Wide */}
            <Card className="md:col-span-2 bg-slate-900 text-white border-slate-800 hover:shadow-lg transition-all group relative overflow-hidden">
             <CardContent className="p-8 h-full flex flex-col sm:flex-row items-center gap-8">
               <div className="flex-1 z-10">
@@ -540,6 +561,7 @@ const AdditionalFeatures = () => {
              { title: "Gestão de Equipe", desc: "Acesso controlado para cada função (Contador, BPO).", badge: true },
              { title: "Folha de Pagamento", desc: "Custos de pessoal integrados ao seu financeiro.", badge: false },
              { title: "Orçado vs Realizado", desc: "Entenda onde você está acertando ou errando.", badge: false },
+             { title: "Emissão de Boletos", desc: "Gere boletos registrados com baixa automática.", badge: false }, // Added 6th item
            ].map((item, i) => (
              <Card key={i} className="hover:shadow-md transition-shadow">
                <CardHeader>
@@ -757,11 +779,8 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
           <div>
-            <div className="font-bold text-2xl tracking-tight flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-slate-900" />
-              </div>
-              <span>modo<span className="text-primary font-extrabold">GESTOR</span></span>
+            <div className="mb-6">
+               <img src={logoLight} alt="modoGESTOR" className="h-8 w-auto object-contain" />
             </div>
             <p className="text-slate-400 leading-relaxed">
               O ERP financeiro que automatiza o fluxo de caixa e mostra seu lucro real em tempo real.
