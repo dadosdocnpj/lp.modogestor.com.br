@@ -218,11 +218,11 @@ const Hero = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 mt-2">
               <Button size="lg" className="text-base font-bold bg-primary text-slate-900 hover:bg-yellow-500 px-8 h-14" asChild>
-                <a href="#pricing">COMEÇAR TESTE GRÁTIS DE 14 DIAS <ArrowRight className="ml-2 w-5 h-5" /></a>
+                <a href="#pricing">TESTE GRÁTIS POR 14 DIAS <ArrowRight className="ml-2 w-5 h-5" /></a>
               </Button>
             </div>
 
-            <div className="flex items-center gap-6 text-sm text-slate-500 font-medium pt-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 text-sm text-slate-500 font-medium pt-4">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500" />
                 Cancele quando quiser
@@ -377,7 +377,7 @@ const ComparisonTable = () => {
           <Button size="lg" className="font-bold bg-primary text-slate-900 hover:bg-yellow-500" asChild>
             <a href="#pricing">Quero automatizar minha gestão</a>
           </Button>
-          <span className="text-sm text-slate-500 font-medium">Teste grátis de 14 dias. Sem cartão de crédito.</span>
+          <span className="text-sm text-slate-500 font-medium">Teste grátis de 14 dias.</span>
         </div>
       </div>
     </section>
