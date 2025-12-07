@@ -565,7 +565,7 @@ const AdditionalFeatures = () => {
              { title: "Gestão de Equipe", desc: "Acesso controlado para cada função (Contador, BPO).", badge: true },
              { title: "Folha de Pagamento", desc: "Custos de pessoal integrados ao seu financeiro.", badge: false },
              { title: "Orçado vs Realizado", desc: "Entenda onde você está acertando ou errando.", badge: false },
-             { title: "Cadastro de Funcionários", desc: "Controle de colaboradores e custos de folha.", badge: false },
+             { title: "Contas a Pagar e Receber", desc: "Organize seus compromissos financeiros e nunca perca um vencimento.", badge: false },
            ].map((item, i) => (
              <Card key={i} className="hover:shadow-md transition-shadow">
                <CardHeader>
