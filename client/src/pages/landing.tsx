@@ -97,7 +97,7 @@ const Navbar = () => {
 
 const HeroDashboard = () => {
   return (
-    <div className="relative w-full max-w-[600px] aspect-auto sm:aspect-[4/3] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mx-auto lg:mx-0">
+    <div className="relative w-full max-w-[600px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-visible mx-auto lg:mx-0">
       {/* Fake Browser Header */}
       <div className="h-8 bg-slate-50 border-b border-slate-100 flex items-center px-4 gap-2">
         <div className="w-3 h-3 rounded-full bg-red-400/80" />
@@ -107,7 +107,7 @@ const HeroDashboard = () => {
       </div>
 
       {/* Dashboard Content */}
-      <div className="p-4 sm:p-6 grid grid-cols-12 gap-4 h-full sm:h-[calc(100%-2rem)] bg-slate-50/30">
+      <div className="p-4 sm:p-6 grid grid-cols-12 gap-4 bg-slate-50/30">
         {/* Sidebar */}
         <div className="col-span-2 hidden sm:flex flex-col gap-4 pt-2">
           <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
@@ -148,7 +148,7 @@ const HeroDashboard = () => {
           </div>
 
           {/* Chart Area */}
-          <div className="flex-1 bg-white rounded-xl shadow-sm border border-slate-100 p-4 relative overflow-hidden flex items-end justify-between gap-2 min-h-[120px] sm:min-h-0">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 pt-10 pb-16 relative flex items-end justify-between gap-2 min-h-[180px]">
              <div className="absolute top-4 left-4 text-xs font-bold text-slate-500">Fluxo de Caixa (7 dias)</div>
              {[30, 45, 35, 60, 50, 75, 65].map((h, i) => (
                <motion.div 
