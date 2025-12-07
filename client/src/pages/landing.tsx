@@ -65,7 +65,7 @@ const Navbar = () => {
             Entrar
           </a>
           <Button className="font-bold text-slate-900 bg-primary hover:bg-yellow-500 hidden md:flex" asChild>
-            <a href="#pricing">Começar Grátis <ArrowRight className="ml-2 w-4 h-4" /></a>
+            <a href="#pricing">Começar Grátis (14 dias) <ArrowRight className="ml-2 w-4 h-4" /></a>
           </Button>
 
           {/* Mobile Menu */}
@@ -84,7 +84,7 @@ const Navbar = () => {
                 <div className="h-px bg-slate-100 my-2" />
                 <a href="https://app.modogestor.com.br/login" className="text-lg font-medium">Entrar</a>
                 <Button className="w-full font-bold text-slate-900 bg-primary hover:bg-yellow-500" asChild>
-                  <a href="#pricing">Começar Grátis</a>
+                  <a href="#pricing">Começar Grátis (14 dias)</a>
                 </Button>
               </div>
             </SheetContent>
@@ -132,18 +132,18 @@ const HeroDashboard = () => {
           </div>
 
           {/* Cards Row */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
-               <div className="text-xs text-slate-400 mb-1">Receita Mensal</div>
-               <div className="text-sm font-bold text-green-600">R$ 45.280</div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100">
+               <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Receita Mensal</div>
+               <div className="text-xs sm:text-sm font-bold text-green-600">R$ 45.280</div>
             </div>
-            <div className="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
-               <div className="text-xs text-slate-400 mb-1">Despesas</div>
-               <div className="text-sm font-bold text-red-500">R$ 28.350</div>
+            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100">
+               <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Despesas</div>
+               <div className="text-xs sm:text-sm font-bold text-red-500">R$ 28.350</div>
             </div>
-            <div className="bg-slate-900 p-3 rounded-xl shadow-sm text-white">
-               <div className="text-xs text-slate-400 mb-1">Lucro Real</div>
-               <div className="text-sm font-bold text-primary">R$ 16.930</div>
+            <div className="bg-slate-900 p-2 sm:p-3 rounded-xl shadow-sm text-white col-span-2 sm:col-span-1">
+               <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Lucro Real</div>
+               <div className="text-xs sm:text-sm font-bold text-primary">R$ 16.930</div>
             </div>
           </div>
 
@@ -168,7 +168,7 @@ const HeroDashboard = () => {
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.5 }}
-        className="absolute bottom-6 right-6 bg-white p-3 rounded-xl shadow-xl border border-slate-100 flex items-center gap-3 z-10"
+        className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white p-2 sm:p-3 rounded-xl shadow-xl border border-slate-100 flex items-center gap-2 sm:gap-3 z-10 origin-bottom-right transform scale-90 sm:scale-100"
       >
         <div className="bg-green-100 p-2 rounded-lg text-green-700">
           <CheckCircle2 className="w-5 h-5" />
@@ -218,7 +218,7 @@ const Hero = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 mt-2">
               <Button size="lg" className="text-base font-bold bg-primary text-slate-900 hover:bg-yellow-500 px-8 h-14" asChild>
-                <a href="#pricing">COMEÇAR TESTE GRÁTIS <ArrowRight className="ml-2 w-5 h-5" /></a>
+                <a href="#pricing">COMEÇAR TESTE GRÁTIS DE 14 DIAS <ArrowRight className="ml-2 w-5 h-5" /></a>
               </Button>
             </div>
 
@@ -345,9 +345,9 @@ const ComparisonTable = () => {
             <thead>
               <tr className="border-b border-slate-100">
                 <th className="py-6 px-4 text-slate-500 font-medium w-1/3">Critério</th>
+                <th className="py-6 px-4 text-slate-900 font-bold bg-yellow-50/50 rounded-t-xl w-1/4 border-t border-x border-yellow-100">modoGESTOR 🚀</th>
                 <th className="py-6 px-4 text-slate-500 font-medium w-1/4">Planilhas / Excel</th>
                 <th className="py-6 px-4 text-slate-500 font-medium w-1/4">Bancos Tradicionais</th>
-                <th className="py-6 px-4 text-slate-900 font-bold bg-yellow-50/50 rounded-t-xl w-1/4 border-t border-x border-yellow-100">modoGESTOR 🚀</th>
               </tr>
             </thead>
             <tbody>
@@ -359,24 +359,25 @@ const ComparisonTable = () => {
               ].map((row, i) => (
                 <tr key={i} className="group hover:bg-slate-50/50">
                   <td className="py-6 px-4 border-b border-slate-100 font-medium text-slate-700">{row.label}</td>
-                  <td className="py-6 px-4 border-b border-slate-100 text-slate-500">{row.bad}</td>
-                  <td className="py-6 px-4 border-b border-slate-100 text-slate-500">{row.mid}</td>
                   <td className="py-6 px-4 border-b border-yellow-100 bg-yellow-50/30 text-slate-900 font-bold border-x border-yellow-100 group-last:rounded-b-xl group-last:border-b-yellow-100">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-primary" />
                       {row.good}
                     </div>
                   </td>
+                  <td className="py-6 px-4 border-b border-slate-100 text-slate-500">{row.bad}</td>
+                  <td className="py-6 px-4 border-b border-slate-100 text-slate-500">{row.mid}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 text-center flex flex-col items-center gap-3">
           <Button size="lg" className="font-bold bg-primary text-slate-900 hover:bg-yellow-500" asChild>
             <a href="#pricing">Quero automatizar minha gestão</a>
           </Button>
+          <span className="text-sm text-slate-500 font-medium">Teste grátis de 14 dias. Sem cartão de crédito.</span>
         </div>
       </div>
     </section>
@@ -396,19 +397,19 @@ const FeaturesGrid = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-auto md:auto-rows-[300px]">
           {/* Card 1 - Large Left */}
           <Card className="md:col-span-2 row-span-1 md:row-span-2 bg-white border-slate-100 hover:shadow-lg transition-all group overflow-hidden relative min-h-[300px]">
-            <CardContent className="p-8 h-full flex flex-col justify-between z-10 relative">
-              <div>
+            <CardContent className="p-6 md:p-8 h-full flex flex-col justify-between z-10 relative">
+              <div className="relative z-20 max-w-full md:max-w-md">
                 <div className="w-12 h-12 bg-slate-50 rounded-xl shadow-sm flex items-center justify-center mb-6">
                   <BarChart3 className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-2xl font-bold mb-2">Lucro Real em 1 Clique</h3>
-                <p className="text-slate-500 max-w-md">
-                  Veja seu **DRE Gerencial** e descubra se sua empresa dá lucro ou prejuízo. A resposta exata em 1 clique.
+                <p className="text-slate-500">
+                  Veja seu DRE Gerencial e descubra se sua empresa dá lucro ou prejuízo. A resposta exata em 1 clique.
                 </p>
               </div>
               
               {/* Abstract Visual Representation */}
-              <div className="absolute right-0 bottom-0 w-1/2 h-3/4 flex items-end gap-2 p-8 opacity-50 group-hover:opacity-100 transition-opacity">
+              <div className="absolute right-0 bottom-0 w-3/4 md:w-1/2 h-3/4 flex items-end gap-2 p-8 opacity-20 md:opacity-50 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
                  <div className="w-full bg-slate-100 rounded-t-lg h-[40%]" />
                  <div className="w-full bg-slate-200 rounded-t-lg h-[60%]" />
                  <div className="w-full bg-primary rounded-t-lg h-[85%] shadow-lg" />
