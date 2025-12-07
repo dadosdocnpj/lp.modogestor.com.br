@@ -266,12 +266,11 @@ const IntegrationSection = () => {
         <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 mb-12">
            {/* Bank Logos - Uniform Rounded Squares */}
            {[itauLogo, bradescoLogo, nubankLogo, interLogo, santanderLogo, caixaLogo].map((logo, i) => (
-             <div key={i} className="w-16 h-16 md:w-20 md:h-20 bg-slate-300 rounded-2xl flex items-center justify-center p-3 hover:bg-slate-400 transition-all duration-300">
+             <div key={i} className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl flex items-center justify-center p-4 shadow-sm border border-slate-100 hover:border-primary/50 hover:shadow-md transition-all duration-300 group">
                 <img 
                   src={logo} 
                   alt="Bank Logo" 
-                  className="w-full h-full object-contain grayscale brightness-200 contrast-200" 
-                  style={{ filter: 'grayscale(100%) brightness(100) contrast(100%)' }} 
+                  className="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300" 
                 />
              </div>
            ))}
