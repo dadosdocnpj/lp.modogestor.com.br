@@ -156,14 +156,14 @@ const LiveCounter = () => {
 };
 
 // Assets
-import logoDark from "@assets/modoGESTOR_preta_1765119699203.png";
-import logoLight from "@assets/modoGESTOR_branca_1765119699203.png";
-import itauLogo from "@assets/2023_Itaú_Unibanco_Logo_1765121388827.png";
-import bradescoLogo from "@assets/bradesco-logo-4_1765121388828.png";
-import nubankLogo from "@assets/nubank-logo-2_1765121388828.png";
-import interLogo from "@assets/banco_inter_png_1765121388827.png";
-import santanderLogo from "@assets/png-clipart-santander-bank-santander-group-santander-securitie_1765121388829.png";
-import caixaLogo from "@assets/caixa-logo-png_1765121388828.png";
+import logoDark from "@assets/modogestor_dark_optimized.png";
+import logoLight from "@assets/modogestor_light_optimized.png";
+import itauLogo from "@assets/itau_optimized.png";
+import bradescoLogo from "@assets/bradesco_optimized.png";
+import nubankLogo from "@assets/nubank_optimized.png";
+import interLogo from "@assets/inter_optimized.png";
+import santanderLogo from "@assets/santander_optimized.png";
+import caixaLogo from "@assets/caixa_optimized.png";
 
 // --- COMPONENTS ---
 
@@ -323,9 +323,9 @@ const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
             className="flex flex-col gap-6 max-w-2xl"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600 w-fit">
@@ -366,9 +366,9 @@ const Hero = () => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="flex justify-center lg:justify-end"
           >
             <HeroDashboard />
