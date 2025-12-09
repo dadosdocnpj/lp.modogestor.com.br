@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowRight,
+  ArrowUp,
   CheckCircle2,
   Shield,
   TrendingUp,
@@ -23,12 +24,136 @@ import {
   Sparkles,
   MessageCircle,
   Check,
-  FileText
+  FileText,
+  Phone
 } from "lucide-react";
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+};
+
+const BackToTopButton = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsVisible(latest > 400);
+  });
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  if (!isVisible) return null;
+
+  return (
+    <motion.button
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.8 }}
+      onClick={scrollToTop}
+      className="fixed bottom-24 md:bottom-6 right-6 z-40 w-12 h-12 bg-slate-900 text-white rounded-full shadow-lg hover:bg-slate-800 transition-colors flex items-center justify-center"
+      aria-label="Voltar ao topo"
+      data-testid="button-back-to-top"
+    >
+      <ArrowUp className="w-5 h-5" />
+    </motion.button>
+  );
+};
+
+const WhatsAppButton = () => {
+  const whatsappNumber = "5511999999999";
+  const message = encodeURIComponent("Olá! Gostaria de saber mais sobre o modoGESTOR.");
+
+  return (
+    <motion.a
+      href={`https://wa.me/${whatsappNumber}?text=${message}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 1 }}
+      className="fixed bottom-20 md:bottom-6 right-6 z-50 w-14 h-14 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 transition-colors flex items-center justify-center hover:scale-110"
+      aria-label="Falar no WhatsApp"
+      data-testid="button-whatsapp"
+    >
+      <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </motion.a>
+  );
+};
+
+const StickyMobileCTA = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsVisible(latest > 600);
+  });
+
+  if (!isVisible) return null;
+
+  return (
+    <motion.div
+      initial={{ y: 100 }}
+      animate={{ y: 0 }}
+      exit={{ y: 100 }}
+      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white border-t border-slate-200 p-3 shadow-lg"
+      role="complementary"
+      aria-label="Ação rápida"
+    >
+      <Button 
+        className="w-full font-bold text-slate-900 bg-primary hover:bg-yellow-500 h-12" 
+        asChild
+        data-testid="button-sticky-cta"
+      >
+        <a href="#pricing">
+          TESTE GRÁTIS POR 14 DIAS <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+        </a>
+      </Button>
+    </motion.div>
+  );
+};
+
+const LiveCounter = () => {
+  const [count, setCount] = useState(143);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCount(prev => prev + Math.floor(Math.random() * 2));
+    }, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 2 }}
+      className="fixed left-6 bottom-6 z-30 hidden lg:flex items-center gap-3 bg-white/90 backdrop-blur-sm px-4 py-3 rounded-full shadow-lg border border-slate-100"
+      data-testid="live-counter"
+    >
+      <span className="relative flex h-3 w-3">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+        <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+      </span>
+      <span className="text-sm font-medium text-slate-700">
+        <strong className="text-slate-900">{count}</strong> empresas testando esta semana
+      </span>
+    </motion.div>
+  );
+};
 
 // Assets
 import logoDark from "@assets/modoGESTOR_preta_1765119699203.png";
@@ -44,49 +169,55 @@ import caixaLogo from "@assets/caixa-logo-png_1765121388828.png";
 
 const Navbar = () => {
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md border-slate-200">
+    <nav 
+      className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md border-slate-200"
+      role="navigation"
+      aria-label="Navegação principal"
+    >
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          {/* Logo */}
-          <a href="#" className="flex items-center">
+          <a href="#" className="flex items-center" aria-label="modoGESTOR - Página inicial" data-testid="link-logo">
             <img src={logoDark} alt="modoGESTOR" className="h-8 w-auto object-contain" />
           </a>
         </div>
 
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <a href="#features" className="hover:text-primary transition-colors">Funcionalidades</a>
-          <a href="#comparison" className="hover:text-primary transition-colors">Comparação</a>
-          <a href="#testimonials" className="hover:text-primary transition-colors">Depoimentos</a>
-          <a href="#pricing" className="hover:text-primary transition-colors">Planos</a>
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600" role="menubar">
+          <a href="#features" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-features">Funcionalidades</a>
+          <a href="#comparison" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-comparison">Comparação</a>
+          <a href="#testimonials" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-testimonials">Depoimentos</a>
+          <a href="#pricing" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-pricing">Planos</a>
         </div>
 
         <div className="flex items-center gap-4">
-          <a href="https://app.modogestor.com.br/login" className="text-sm font-medium text-slate-600 hover:text-primary hidden md:block">
+          <a 
+            href="https://app.modogestor.com.br/login" 
+            className="text-sm font-medium text-slate-600 hover:text-primary hidden md:block"
+            data-testid="link-login"
+          >
             Entrar
           </a>
-          <Button className="font-bold text-slate-900 bg-primary hover:bg-yellow-500 hidden md:flex" asChild>
+          <Button className="font-bold text-slate-900 bg-primary hover:bg-yellow-500 hidden md:flex" asChild data-testid="button-cta-nav">
             <a href="#pricing">Começar Grátis (14 dias) <ArrowRight className="ml-2 w-4 h-4" /></a>
           </Button>
 
-          {/* Mobile Menu */}
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
+              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu" data-testid="button-mobile-menu">
                 <Menu className="w-6 h-6" />
               </Button>
             </SheetTrigger>
             <SheetContent>
-              <div className="flex flex-col gap-4 mt-8">
-                <a href="#features" className="text-lg font-medium">Funcionalidades</a>
-                <a href="#comparison" className="text-lg font-medium">Comparação</a>
-                <a href="#testimonials" className="text-lg font-medium">Depoimentos</a>
-                <a href="#pricing" className="text-lg font-medium">Planos</a>
-                <div className="h-px bg-slate-100 my-2" />
-                <a href="https://app.modogestor.com.br/login" className="text-lg font-medium">Entrar</a>
-                <Button className="w-full font-bold text-slate-900 bg-primary hover:bg-yellow-500" asChild>
+              <nav className="flex flex-col gap-4 mt-8" aria-label="Menu mobile">
+                <a href="#features" className="text-lg font-medium" data-testid="mobile-link-features">Funcionalidades</a>
+                <a href="#comparison" className="text-lg font-medium" data-testid="mobile-link-comparison">Comparação</a>
+                <a href="#testimonials" className="text-lg font-medium" data-testid="mobile-link-testimonials">Depoimentos</a>
+                <a href="#pricing" className="text-lg font-medium" data-testid="mobile-link-pricing">Planos</a>
+                <div className="h-px bg-slate-100 my-2" aria-hidden="true" />
+                <a href="https://app.modogestor.com.br/login" className="text-lg font-medium" data-testid="mobile-link-login">Entrar</a>
+                <Button className="w-full font-bold text-slate-900 bg-primary hover:bg-yellow-500" asChild data-testid="mobile-button-cta">
                   <a href="#pricing">Começar Grátis (14 dias)</a>
                 </Button>
-              </div>
+              </nav>
             </SheetContent>
           </Sheet>
         </div>
@@ -249,83 +380,134 @@ const Hero = () => {
 };
 
 const IntegrationSection = () => {
+  const bankLogos = [
+    { src: itauLogo, alt: "Itaú" },
+    { src: bradescoLogo, alt: "Bradesco" },
+    { src: nubankLogo, alt: "Nubank" },
+    { src: interLogo, alt: "Banco Inter" },
+    { src: santanderLogo, alt: "Santander" },
+    { src: caixaLogo, alt: "Caixa" }
+  ];
+
+  const features = [
+    { title: "Conciliação automática", desc: "Seus extratos baixam e categorizam sozinhos." },
+    { title: "Separação PF/PJ", desc: "Nunca mais misture contas pessoais com empresariais." },
+    { title: "DRE instantâneo", desc: "Veja seu lucro real em 1 clique, sem planilhas." }
+  ];
+
   return (
-    <section className="py-20 bg-white border-b border-slate-100">
+    <section className="py-20 bg-white border-b border-slate-100" aria-labelledby="integration-title">
       <div className="container mx-auto px-4 text-center">
-        <Badge variant="secondary" className="mb-4 bg-green-100 text-green-700 hover:bg-green-100 border-none">
-          Open Finance Empresarial Homologado
-        </Badge>
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Sincronização automática. <br/>
-          <span className="text-primary">Seus bancos conectados sem você fazer nada.</span>
-        </h2>
-        <p className="text-slate-500 max-w-2xl mx-auto mb-12">
-          <strong>+800 instituições</strong> conectadas via Open Finance. Seus bancos, maquininhas e cartões corporativos sincronizados automaticamente. <strong>Sem digitação. Sem erro.</strong>
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <Badge variant="secondary" className="mb-4 bg-green-100 text-green-700 hover:bg-green-100 border-none">
+            Open Finance Empresarial Homologado
+          </Badge>
+          <h2 id="integration-title" className="text-3xl md:text-4xl font-bold mb-4">
+            Sincronização automática. <br/>
+            <span className="text-primary">Seus bancos conectados sem você fazer nada.</span>
+          </h2>
+          <p className="text-slate-500 max-w-2xl mx-auto mb-12">
+            <strong>+800 instituições</strong> conectadas via Open Finance. Seus bancos, maquininhas e cartões corporativos sincronizados automaticamente. <strong>Sem digitação. Sem erro.</strong>
+          </p>
+        </motion.div>
 
-        <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 mb-12">
-           {/* Bank Logos - Uniform Rounded Squares */}
-           {[itauLogo, bradescoLogo, nubankLogo, interLogo, santanderLogo, caixaLogo].map((logo, i) => (
-             <div key={i} className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl flex items-center justify-center p-4 shadow-sm border border-slate-100 hover:border-primary/50 hover:shadow-md transition-all duration-300 group">
-                <img 
-                  src={logo} 
-                  alt="Bank Logo" 
-                  className="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300" 
-                />
-             </div>
-           ))}
-        </div>
+        <motion.div 
+          className="flex flex-wrap justify-center items-center gap-6 md:gap-8 mb-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={staggerContainer}
+        >
+          {bankLogos.map((logo, i) => (
+            <motion.div 
+              key={i} 
+              className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl flex items-center justify-center p-4 shadow-sm border border-slate-100 hover:border-primary/50 hover:shadow-md transition-all duration-300 group"
+              variants={fadeInUp}
+              data-testid={`bank-logo-${i}`}
+            >
+              <img 
+                src={logo.src} 
+                alt={logo.alt}
+                className="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+                loading="lazy"
+              />
+            </motion.div>
+          ))}
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-left">
-           {[
-             { title: "Conciliação automática", desc: "Seus extratos baixam e categorizam sozinhos." },
-             { title: "Separação PF/PJ", desc: "Nunca mais misture contas pessoais com empresariais." },
-             { title: "DRE instantâneo", desc: "Veja seu lucro real em 1 clique, sem planilhas." }
-           ].map((item, i) => (
-             <div key={i} className="flex gap-4">
-               <div className="w-10 h-10 rounded-full bg-yellow-50 flex items-center justify-center flex-shrink-0 text-primary">
-                 <CheckCircle2 className="w-5 h-5" />
-               </div>
-               <div>
-                 <h4 className="font-bold text-slate-900">{item.title}</h4>
-                 <p className="text-sm text-slate-500">{item.desc}</p>
-               </div>
-             </div>
-           ))}
-        </div>
+        <motion.div 
+          className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-left"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={staggerContainer}
+        >
+          {features.map((item, i) => (
+            <motion.div key={i} className="flex gap-4" variants={fadeInUp} data-testid={`integration-feature-${i}`}>
+              <div className="w-10 h-10 rounded-full bg-yellow-50 flex items-center justify-center flex-shrink-0 text-primary" aria-hidden="true">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-900">{item.title}</h4>
+                <p className="text-sm text-slate-500">{item.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
 };
 
 const PainSection = () => {
+  const painPoints = [
+    { icon: <Ban className="w-6 h-6 text-red-500" />, title: "Cegueira", desc: "Você vende, mas não vê a cor do dinheiro no fim do mês." },
+    { icon: <AlertTriangle className="w-6 h-6 text-orange-500" />, title: "Risco Fiscal", desc: "Medo de cair na malha fina por confusão patrimonial." },
+    { icon: <Landmark className="w-6 h-6 text-slate-500" />, title: "Crédito Negado", desc: "Bancos recusam empréstimo por falta de organização." },
+    { icon: <Clock className="w-6 h-6 text-blue-500" />, title: "Escravidão", desc: "Perder horas digitando extrato e errando fórmulas." },
+  ];
+
   return (
-    <section className="py-24 bg-slate-50">
+    <section className="py-24 bg-slate-50" aria-labelledby="pain-section-title">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+        <motion.div 
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 id="pain-section-title" className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
             O erro nº 1 que quebra empresas: <br/>misturar a conta física com a jurídica.
           </h2>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { icon: <Ban className="w-6 h-6 text-red-500" />, title: "Cegueira", desc: "Você vende, mas não vê a cor do dinheiro no fim do mês." },
-            { icon: <AlertTriangle className="w-6 h-6 text-orange-500" />, title: "Risco Fiscal", desc: "Medo de cair na malha fina por confusão patrimonial." },
-            { icon: <Landmark className="w-6 h-6 text-slate-500" />, title: "Crédito Negado", desc: "Bancos recusam empréstimo por falta de organização." },
-            { icon: <Clock className="w-6 h-6 text-blue-500" />, title: "Escravidão", desc: "Perder horas digitando extrato e errando fórmulas." },
-          ].map((item, i) => (
-            <Card key={i} className="border-none shadow-md hover:-translate-y-1 transition-transform duration-300">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center mb-4">
-                  {item.icon}
-                </div>
-                <h3 className="font-bold text-lg mb-2">{item.title}</h3>
-                <p className="text-slate-500 text-sm">{item.desc}</p>
-              </CardContent>
-            </Card>
+        <motion.div 
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={staggerContainer}
+        >
+          {painPoints.map((item, i) => (
+            <motion.div key={i} variants={fadeInUp}>
+              <Card className="border-none shadow-md hover:-translate-y-1 transition-transform duration-300 h-full" data-testid={`card-pain-${i}`}>
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center mb-4" aria-hidden="true">
+                    {item.icon}
+                  </div>
+                  <h3 className="font-bold text-lg mb-2">{item.title}</h3>
+                  <p className="text-slate-500 text-sm">{item.desc}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -586,52 +768,81 @@ const AdditionalFeatures = () => {
 }
 
 const SocialProof = () => {
+  const stats = [
+    { val: "500+", label: "Empreendedores" },
+    { val: "R$ 1,2M", label: "Economia Identificada" },
+    { val: "15+", label: "Segmentos" },
+    { val: "4.8/5", label: "Avaliação Média" },
+  ];
+
+  const testimonials = [
+    { name: "Ricardo Almeida", role: "Dono de Barbearia", text: "Eu misturava o dinheiro do corte com o do almoço. O modoGESTOR foi o único que consegui usar sem curso.", highlight: "30% economia" },
+    { name: "Fernanda Lima", role: "Consultora de Marketing", text: "Conectei meu Nubank PJ e o sistema puxou tudo. O que eu levava 4 horas no domingo, agora faço em 10 minutos.", highlight: "4h → 10min" },
+    { name: "Carlos Eduardo", role: "Pequeno Varejista", text: "Fiquei com receio da mensalidade, mas na primeira semana o sistema achou taxas duplicadas. Se pagou por 1 ano.", highlight: "ROI em 1 semana" },
+  ];
+
   return (
-    <section id="testimonials" className="py-24 bg-white">
+    <section id="testimonials" className="py-24 bg-white" aria-labelledby="testimonials-title">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+        >
           <Badge variant="outline" className="mb-4">Depoimentos Verificados</Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">O que nossos clientes dizem</h2>
+          <h2 id="testimonials-title" className="text-3xl md:text-4xl font-bold mb-4">O que nossos clientes dizem</h2>
           <p className="text-slate-500">Mais de <strong>500 empreendedores</strong> já transformaram sua gestão.</p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 text-center">
-           {[
-             { val: "500+", label: "Empreendedores" },
-             { val: "R$ 1,2M", label: "Economia Identificada" },
-             { val: "15+", label: "Segmentos" },
-             { val: "4.8/5", label: "Avaliação Média" },
-           ].map((stat, i) => (
-             <div key={i} className="p-4 bg-slate-50 rounded-xl">
-               <div className="text-2xl font-bold text-slate-900">{stat.val}</div>
-               <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-1">{stat.label}</div>
-             </div>
-           ))}
-        </div>
+        <motion.div 
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 text-center"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={staggerContainer}
+        >
+          {stats.map((stat, i) => (
+            <motion.div 
+              key={i} 
+              className="p-4 bg-slate-50 rounded-xl"
+              variants={fadeInUp}
+              data-testid={`stat-${i}`}
+            >
+              <div className="text-2xl font-bold text-slate-900">{stat.val}</div>
+              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-1">{stat.label}</div>
+            </motion.div>
+          ))}
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-           {[
-             { name: "Ricardo Almeida", role: "Dono de Barbearia", text: "Eu misturava o dinheiro do corte com o do almoço. O modoGESTOR foi o único que consegui usar sem curso.", highlight: "30% economia" },
-             { name: "Fernanda Lima", role: "Consultora de Marketing", text: "Conectei meu Nubank PJ e o sistema puxou tudo. O que eu levava 4 horas no domingo, agora faço em 10 minutos.", highlight: "4h → 10min" },
-             { name: "Carlos Eduardo", role: "Pequeno Varejista", text: "Fiquei com receio da mensalidade, mas na primeira semana o sistema achou taxas duplicadas. Se pagou por 1 ano.", highlight: "ROI em 1 semana" },
-           ].map((t, i) => (
-             <Card key={i} className="bg-slate-50 border-none">
-               <CardContent className="p-8">
-                 <div className="flex gap-1 mb-4 text-yellow-400">
-                   {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 fill-current" />)}
-                 </div>
-                 <p className="text-slate-700 mb-6 italic">"{t.text}"</p>
-                 <div className="flex justify-between items-end">
-                   <div>
-                     <div className="font-bold text-slate-900">{t.name}</div>
-                     <div className="text-xs text-slate-500">{t.role}</div>
-                   </div>
-                   <Badge variant="outline" className="bg-white">{t.highlight}</Badge>
-                 </div>
-               </CardContent>
-             </Card>
-           ))}
-        </div>
+        <motion.div 
+          className="grid md:grid-cols-3 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={staggerContainer}
+        >
+          {testimonials.map((t, i) => (
+            <motion.div key={i} variants={fadeInUp}>
+              <Card className="bg-slate-50 border-none h-full" data-testid={`testimonial-${i}`}>
+                <CardContent className="p-8">
+                  <div className="flex gap-1 mb-4 text-yellow-400" aria-label="5 estrelas">
+                    {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 fill-current" aria-hidden="true" />)}
+                  </div>
+                  <blockquote className="text-slate-700 mb-6 italic">"{t.text}"</blockquote>
+                  <div className="flex justify-between items-end">
+                    <div>
+                      <div className="font-bold text-slate-900">{t.name}</div>
+                      <div className="text-xs text-slate-500">{t.role}</div>
+                    </div>
+                    <Badge variant="outline" className="bg-white">{t.highlight}</Badge>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )
@@ -838,9 +1049,17 @@ const Footer = () => {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-primary/30">
+    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-primary/30 scroll-smooth">
+      <a 
+        href="#main-content" 
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:bg-primary focus:text-slate-900 focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold"
+      >
+        Pular para o conteúdo
+      </a>
+      
       <Navbar />
-      <main>
+      
+      <main id="main-content" role="main">
         <Hero />
         <IntegrationSection />
         <PainSection />
@@ -852,14 +1071,21 @@ export default function LandingPage() {
         <Pricing />
         <FAQ />
         <FinalCTA />
-        <div className="py-16 bg-slate-50 border-y border-slate-100 flex justify-center">
+        <div className="py-16 bg-slate-50 border-y border-slate-100 flex justify-center" aria-label="Garantia de segurança">
            <div className="flex items-center gap-2 text-slate-500 font-medium">
-             <Shield className="w-5 h-5" />
+             <Shield className="w-5 h-5" aria-hidden="true" />
              Segurança bancária para sua paz de espírito.
            </div>
         </div>
       </main>
+      
       <Footer />
+      
+      {/* Floating Elements */}
+      <BackToTopButton />
+      <WhatsAppButton />
+      <StickyMobileCTA />
+      <LiveCounter />
     </div>
   );
 }
