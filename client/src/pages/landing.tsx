@@ -49,7 +49,7 @@ import santanderLogo from "@assets/santander_optimized.png";
 import caixaLogo from "@assets/caixa_optimized.png";
 
 // Mockup images
-import dashboardMockup from "@assets/image_1765818920462.png";
+import dashboardMockup from "@assets/image_1765819608063.png";
 import banksMockup from "@assets/image_1765818938940.png";
 import dreMockup from "@assets/image_1765818979624.png";
 import cashflowMockup from "@assets/image_1765818996542.png";
