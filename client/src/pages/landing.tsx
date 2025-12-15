@@ -52,7 +52,7 @@ const fadeInUp = {
     y: 0, 
     transition: { 
       duration: 0.6, 
-      ease: [0.25, 0.4, 0.25, 1]
+      ease: "easeOut" as const
     } 
   }
 };
@@ -326,7 +326,7 @@ const Hero = () => {
       <GlowOrb className="w-[900px] h-[900px] -top-[300px] left-1/2 -translate-x-1/2" color="amber" />
       <GlowOrb className="w-[600px] h-[600px] bottom-0 -right-[200px]" color="blue" />
 
-      <div className="container mx-auto px-6 relative z-10 py-24">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 py-16 md:py-24">
         <div className="max-w-6xl mx-auto">
           <motion.div 
             style={{ y, opacity }}
@@ -351,7 +351,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold tracking-tight text-zinc-900 leading-[1] mb-8"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6 md:mb-8 px-2"
             >
               Faturamento é vaidade.
               <br />
@@ -568,25 +568,25 @@ const FeatureShowcase = () => {
       <GlowOrb className="w-[700px] h-[700px] -top-[200px] -left-[200px]" color="blue" />
       <GlowOrb className="w-[500px] h-[500px] bottom-0 right-0" color="amber" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div 
-          className="text-center max-w-3xl mx-auto mb-20"
+          className="text-center max-w-3xl mx-auto mb-12 md:mb-20"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
         >
           <motion.div 
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold uppercase tracking-wide mb-6"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold uppercase tracking-wide mb-4 md:mb-6"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Funcionalidades
           </motion.div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-6 tracking-tight">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-4 md:mb-6 tracking-tight">
             Tudo que você precisa.
             <br />
             <span className="text-zinc-400">Nada que você não precisa.</span>
           </h2>
-          <p className="text-lg text-zinc-500">
+          <p className="text-base md:text-lg text-zinc-500">
             Ferramentas poderosas com interface simples. Resultados em minutos, não horas.
           </p>
         </motion.div>
@@ -602,24 +602,24 @@ const FeatureShowcase = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6 }}
           >
-            <div className="h-full bg-white rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden hover:ring-zinc-300/50 transition-all duration-500 hover:shadow-xl hover:shadow-zinc-200/50">
-              <div className="p-8 pb-0">
-                <div className="flex items-start justify-between mb-6">
+            <div className="h-full bg-white rounded-2xl md:rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden hover:ring-zinc-300/50 transition-all duration-500 hover:shadow-xl hover:shadow-zinc-200/50">
+              <div className="p-5 md:p-8 pb-0">
+                <div className="flex items-start justify-between mb-4 md:mb-6">
                   <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
-                        <LayoutDashboard className="w-5 h-5 text-amber-600" />
+                    <div className="flex items-center gap-3 mb-2 md:mb-3">
+                      <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+                        <LayoutDashboard className="w-4 h-4 md:w-5 md:h-5 text-amber-600" />
                       </div>
-                      <h3 className="text-xl font-bold text-zinc-900">Dashboard Inteligente</h3>
+                      <h3 className="text-lg md:text-xl font-bold text-zinc-900">Dashboard Inteligente</h3>
                     </div>
-                    <p className="text-zinc-500 max-w-md">
-                      Visão completa do seu financeiro em uma tela. Receitas, despesas, lucro e fluxo de caixa em tempo real.
+                    <p className="text-sm md:text-base text-zinc-500 max-w-md">
+                      Visão completa do seu financeiro. Receitas, despesas, lucro e fluxo de caixa em tempo real.
                     </p>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 text-zinc-300 group-hover:text-zinc-500 transition-colors" />
+                  <ArrowUpRight className="w-5 h-5 text-zinc-300 group-hover:text-zinc-500 transition-colors hidden md:block" />
                 </div>
               </div>
-              <div className="relative px-4">
+              <div className="relative px-2 md:px-4">
                 <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 pointer-events-none" />
                 <img 
                   src={dashboardMockup} 
@@ -638,15 +638,15 @@ const FeatureShowcase = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="h-full bg-zinc-900 rounded-3xl ring-1 ring-zinc-800 overflow-hidden p-8 hover:ring-zinc-700 transition-all duration-500">
-              <div className="flex items-start justify-between mb-6">
+            <div className="h-full bg-zinc-900 rounded-2xl md:rounded-3xl ring-1 ring-zinc-800 overflow-hidden p-5 md:p-8 hover:ring-zinc-700 transition-all duration-500">
+              <div className="flex items-start justify-between mb-4 md:mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-                    <Building2 className="w-5 h-5 text-amber-400" />
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                    <Building2 className="w-4 h-4 md:w-5 md:h-5 text-amber-400" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white">Piloto Automático</h3>
-                    <p className="text-zinc-500 text-sm">Conciliação via Open Finance</p>
+                    <h3 className="text-base md:text-lg font-bold text-white">Piloto Automático</h3>
+                    <p className="text-zinc-500 text-xs md:text-sm">Conciliação via Open Finance</p>
                   </div>
                 </div>
               </div>
@@ -680,30 +680,30 @@ const FeatureShowcase = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="h-full bg-white rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden p-8 hover:ring-zinc-300/50 transition-all duration-500 hover:shadow-xl hover:shadow-zinc-200/50">
-              <div className="flex items-start justify-between mb-6">
+            <div className="h-full bg-white rounded-2xl md:rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden p-5 md:p-8 hover:ring-zinc-300/50 transition-all duration-500 hover:shadow-xl hover:shadow-zinc-200/50">
+              <div className="flex items-start justify-between mb-4 md:mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
-                    <PieChart className="w-5 h-5 text-emerald-600" />
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
+                    <PieChart className="w-4 h-4 md:w-5 md:h-5 text-emerald-600" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-zinc-900">DRE Automático</h3>
-                    <p className="text-zinc-500 text-sm">Lucro real em 1 clique</p>
+                    <h3 className="text-base md:text-lg font-bold text-zinc-900">DRE Automático</h3>
+                    <p className="text-zinc-500 text-xs md:text-sm">Lucro real em 1 clique</p>
                   </div>
                 </div>
               </div>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center p-4 bg-emerald-50 rounded-xl">
-                  <span className="text-zinc-600 text-sm font-medium">Receita</span>
-                  <span className="text-emerald-600 font-bold">R$ 15.520</span>
+              <div className="space-y-2 md:space-y-3">
+                <div className="flex justify-between items-center p-3 md:p-4 bg-emerald-50 rounded-xl">
+                  <span className="text-zinc-600 text-xs md:text-sm font-medium">Receita</span>
+                  <span className="text-emerald-600 font-bold text-sm md:text-base">R$ 15.520</span>
                 </div>
-                <div className="flex justify-between items-center p-4 bg-red-50 rounded-xl">
-                  <span className="text-zinc-600 text-sm font-medium">Despesas</span>
-                  <span className="text-red-500 font-bold">R$ 6.291</span>
+                <div className="flex justify-between items-center p-3 md:p-4 bg-red-50 rounded-xl">
+                  <span className="text-zinc-600 text-xs md:text-sm font-medium">Despesas</span>
+                  <span className="text-red-500 font-bold text-sm md:text-base">R$ 6.291</span>
                 </div>
-                <div className="flex justify-between items-center p-4 bg-zinc-900 rounded-xl">
-                  <span className="text-white text-sm font-medium">Lucro Líquido</span>
-                  <span className="text-amber-400 font-bold">R$ 9.228</span>
+                <div className="flex justify-between items-center p-3 md:p-4 bg-zinc-900 rounded-xl">
+                  <span className="text-white text-xs md:text-sm font-medium">Lucro Líquido</span>
+                  <span className="text-amber-400 font-bold text-sm md:text-base">R$ 9.228</span>
                 </div>
               </div>
             </div>
@@ -717,24 +717,24 @@ const FeatureShowcase = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="h-full bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl overflow-hidden p-8 relative">
+            <div className="h-full bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl md:rounded-3xl overflow-hidden p-5 md:p-8 relative">
               <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-                    <LineChart className="w-5 h-5 text-white" />
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-white/20 flex items-center justify-center">
+                    <LineChart className="w-4 h-4 md:w-5 md:h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white">Fluxo de Caixa</h3>
-                    <p className="text-blue-200 text-sm">Preveja o futuro</p>
+                    <h3 className="text-base md:text-lg font-bold text-white">Fluxo de Caixa</h3>
+                    <p className="text-blue-200 text-xs md:text-sm">Preveja o futuro</p>
                   </div>
                 </div>
-                <div className="mt-8 flex items-end gap-3">
+                <div className="mt-6 md:mt-8 flex items-end gap-1.5 md:gap-3 h-16 md:h-20">
                   {[40, 65, 45, 80, 55, 70, 90].map((h, i) => (
                     <motion.div 
                       key={i}
-                      className="flex-1 bg-white/20 rounded-t-lg"
-                      style={{ height: `${h}px` }}
+                      className="flex-1 bg-white/20 rounded-t-lg min-w-0"
+                      style={{ height: `${h}%` }}
                       initial={{ scaleY: 0 }}
                       whileInView={{ scaleY: 1 }}
                       viewport={{ once: true }}
@@ -754,21 +754,21 @@ const FeatureShowcase = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <div className="h-full bg-gradient-to-br from-violet-600 to-purple-700 rounded-3xl overflow-hidden p-8 relative">
+            <div className="h-full bg-gradient-to-br from-violet-600 to-purple-700 rounded-2xl md:rounded-3xl overflow-hidden p-5 md:p-8 relative">
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
               <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-                    <Cpu className="w-5 h-5 text-white" />
+                <div className="flex items-center gap-3 mb-3 md:mb-4">
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-white/20 flex items-center justify-center">
+                    <Cpu className="w-4 h-4 md:w-5 md:h-5 text-white" />
                   </div>
                   <Badge className="bg-white/20 text-white border-0 text-xs font-semibold">IA</Badge>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">Consultor Financeiro 24h</h3>
-                <p className="text-violet-200 text-sm mb-6">
+                <h3 className="text-lg md:text-xl font-bold text-white mb-2">Consultor Financeiro 24h</h3>
+                <p className="text-violet-200 text-xs md:text-sm mb-4 md:mb-6">
                   IA analisa seus dados e encontra onde você está perdendo dinheiro.
                 </p>
-                <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm ring-1 ring-white/10">
-                  <div className="flex items-center gap-2 mb-3">
+                <div className="bg-white/10 rounded-xl p-3 md:p-4 backdrop-blur-sm ring-1 ring-white/10">
+                  <div className="flex items-center gap-2 mb-2 md:mb-3">
                     <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-white/70 text-xs font-mono">Analisando padrões...</span>
                   </div>
@@ -790,38 +790,80 @@ const FeatureShowcase = () => {
 // Comparison Section
 const ComparisonSection = () => {
   const comparisons = [
-    { label: "Tempo gasto por semana", modogestor: "10 min", planilha: "4-6 horas", banco: "2 horas" },
-    { label: "Conciliação bancária", modogestor: "Automática", planilha: "Manual", banco: "Não faz" },
-    { label: "DRE (Lucro real)", modogestor: "1 clique", planilha: "Complexo", banco: "Não existe" },
-    { label: "Risco de erros", modogestor: "Zero", planilha: "Alto", banco: "Médio" }
+    { label: "Tempo gasto por semana", modogestor: "10 min", planilha: "4-6 horas", banco: "2 horas", icon: Clock },
+    { label: "Conciliação bancária", modogestor: "Automática", planilha: "Manual", banco: "Não faz", icon: Zap },
+    { label: "DRE (Lucro real)", modogestor: "1 clique", planilha: "Complexo", banco: "Não existe", icon: PieChart },
+    { label: "Risco de erros", modogestor: "Zero", planilha: "Alto", banco: "Médio", icon: Shield }
   ];
 
   return (
-    <section id="comparison" className="py-24 md:py-32 bg-white relative overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section id="comparison" className="py-20 md:py-32 bg-white relative overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div 
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-12 md:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-6 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 mb-4 md:mb-6 tracking-tight">
             Por que empresas estão migrando
           </h2>
-          <p className="text-lg text-zinc-500">
+          <p className="text-base md:text-lg text-zinc-500">
             Compare o que você perde usando métodos antigos
           </p>
         </motion.div>
 
+        {/* Mobile: Card Layout */}
+        <div className="md:hidden space-y-4">
+          {comparisons.map((row, i) => {
+            const IconComponent = row.icon;
+            return (
+              <motion.div 
+                key={i}
+                className="bg-zinc-50 rounded-2xl p-5 ring-1 ring-zinc-200/50"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+                    <IconComponent className="w-5 h-5 text-amber-600" />
+                  </div>
+                  <h3 className="font-semibold text-zinc-900">{row.label}</h3>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-zinc-900 rounded-xl p-3 text-center">
+                    <div className="text-xs text-zinc-400 mb-1">modoGESTOR</div>
+                    <div className="text-emerald-400 font-bold text-sm flex items-center justify-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {row.modogestor}
+                    </div>
+                  </div>
+                  <div className="bg-white rounded-xl p-3 text-center ring-1 ring-zinc-200">
+                    <div className="text-xs text-zinc-400 mb-1">Planilhas</div>
+                    <div className="text-zinc-500 font-medium text-sm">{row.planilha}</div>
+                  </div>
+                  <div className="bg-white rounded-xl p-3 text-center ring-1 ring-zinc-200">
+                    <div className="text-xs text-zinc-400 mb-1">Bancos</div>
+                    <div className="text-zinc-500 font-medium text-sm">{row.banco}</div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Desktop: Table Layout */}
         <motion.div 
-          className="max-w-4xl mx-auto"
+          className="hidden md:block max-w-4xl mx-auto"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           <div className="bg-zinc-50 rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden">
             {/* Header */}
-            <div className="grid grid-cols-4 gap-4 p-6 bg-white border-b border-zinc-100">
+            <div className="hidden md:grid grid-cols-4 gap-4 p-6 bg-white border-b border-zinc-100">
               <div className="text-zinc-400 font-medium text-sm">Critério</div>
               <div className="text-center">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 rounded-full text-white font-semibold text-sm">
@@ -836,7 +878,7 @@ const ComparisonSection = () => {
             {comparisons.map((row, i) => (
               <motion.div 
                 key={i}
-                className="grid grid-cols-4 gap-4 p-6 border-b border-zinc-100 last:border-0 hover:bg-white transition-colors"
+                className="hidden md:grid grid-cols-4 gap-4 p-6 border-b border-zinc-100 last:border-0 hover:bg-white transition-colors"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -857,7 +899,7 @@ const ComparisonSection = () => {
         </motion.div>
 
         <motion.div 
-          className="text-center mt-12"
+          className="text-center mt-10 md:mt-12"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -866,11 +908,11 @@ const ComparisonSection = () => {
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
               size="lg" 
-              className="font-semibold bg-zinc-900 text-white hover:bg-zinc-800 rounded-full px-8 h-12" 
+              className="w-full sm:w-auto font-semibold bg-zinc-900 text-white hover:bg-zinc-800 rounded-full px-8 h-12" 
               asChild
             >
               <a href="#pricing">
-                Quero automatizar minha gestão <ArrowRight className="ml-2 w-4 h-4" />
+                Quero automatizar <ArrowRight className="ml-2 w-4 h-4" />
               </a>
             </Button>
           </motion.div>
@@ -911,14 +953,14 @@ const SocialProof = () => {
   ];
 
   return (
-    <section id="testimonials" className="py-24 md:py-32 bg-[#FAFAFA] relative overflow-hidden">
+    <section id="testimonials" className="py-20 md:py-32 bg-[#FAFAFA] relative overflow-hidden">
       <GridPattern />
       <GlowOrb className="w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" color="amber" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Stats */}
         <motion.div 
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-12 md:mb-20"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -927,32 +969,32 @@ const SocialProof = () => {
           {stats.map((stat, i) => (
             <motion.div 
               key={i}
-              className="text-center p-8 bg-white rounded-2xl ring-1 ring-zinc-200/50"
+              className="text-center p-5 md:p-8 bg-white rounded-xl md:rounded-2xl ring-1 ring-zinc-200/50"
               variants={fadeInUp}
             >
-              <div className="text-3xl md:text-4xl font-bold text-zinc-900 mb-1">{stat.value}</div>
-              <div className="text-sm text-zinc-400 font-medium">{stat.label}</div>
+              <div className="text-2xl md:text-4xl font-bold text-zinc-900 mb-1">{stat.value}</div>
+              <div className="text-xs md:text-sm text-zinc-400 font-medium">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
 
         {/* Testimonials */}
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-4 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 mb-4 tracking-tight">
             O que nossos clientes dizem
           </h2>
-          <p className="text-lg text-zinc-500">
+          <p className="text-base md:text-lg text-zinc-500">
             Histórias reais de empresas que transformaram sua gestão
           </p>
         </motion.div>
 
         <motion.div 
-          className="grid md:grid-cols-3 gap-6"
+          className="grid md:grid-cols-3 gap-4 md:gap-6"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
@@ -963,8 +1005,8 @@ const SocialProof = () => {
               key={i}
               variants={fadeInUp}
             >
-              <Card className="h-full bg-white ring-1 ring-zinc-200/50 border-0 shadow-none hover:ring-zinc-300/50 hover:shadow-lg hover:shadow-zinc-200/50 transition-all duration-500 rounded-2xl">
-                <CardContent className="p-8">
+              <Card className="h-full bg-white ring-1 ring-zinc-200/50 border-0 shadow-none hover:ring-zinc-300/50 hover:shadow-lg hover:shadow-zinc-200/50 transition-all duration-500 rounded-xl md:rounded-2xl">
+                <CardContent className="p-5 md:p-8">
                   {/* Stars */}
                   <div className="flex gap-1 mb-6">
                     {[1, 2, 3, 4, 5].map((s) => (
@@ -1038,35 +1080,35 @@ const Pricing = () => {
   ];
 
   return (
-    <section id="pricing" className="py-24 md:py-32 bg-zinc-900 relative overflow-hidden">
+    <section id="pricing" className="py-20 md:py-32 bg-zinc-900 relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-800 via-zinc-900 to-zinc-950" />
       <GlowOrb className="w-[800px] h-[800px] top-0 left-1/2 -translate-x-1/2 opacity-20" color="amber" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div 
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 md:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 md:mb-6 tracking-tight">
             Investimento que salva empresas
           </h2>
-          <p className="text-lg text-zinc-400 mb-10">
+          <p className="text-base md:text-lg text-zinc-400 mb-8 md:mb-10">
             Custa menos que uma pizza e evita a falência do seu negócio.
           </p>
 
           {/* Toggle */}
-          <div className="inline-flex items-center gap-4 p-1.5 bg-zinc-800 rounded-full ring-1 ring-zinc-700">
-            <span className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${!isYearly ? 'bg-white text-zinc-900' : 'text-zinc-400'}`}>
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 bg-zinc-800 rounded-full ring-1 ring-zinc-700">
+            <span className={`px-3 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all whitespace-nowrap ${!isYearly ? 'bg-white text-zinc-900' : 'text-zinc-400'}`}>
               Mensal
             </span>
             <Switch 
               checked={isYearly} 
               onCheckedChange={setIsYearly} 
-              className="data-[state=checked]:bg-amber-500" 
+              className="data-[state=checked]:bg-amber-500 shrink-0" 
             />
-            <span className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${isYearly ? 'bg-amber-400 text-zinc-900' : 'text-zinc-400'}`}>
+            <span className={`px-3 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all whitespace-nowrap ${isYearly ? 'bg-amber-400 text-zinc-900' : 'text-zinc-400'}`}>
               Anual <span className="text-xs opacity-70">-20%</span>
             </span>
           </div>
@@ -1189,18 +1231,18 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-white">
-      <div className="container mx-auto px-6 max-w-3xl">
+    <section className="py-20 md:py-32 bg-white">
+      <div className="container mx-auto px-4 md:px-6 max-w-3xl">
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-4 tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 mb-4 tracking-tight">
             Perguntas frequentes
           </h2>
-          <p className="text-lg text-zinc-500">
+          <p className="text-base md:text-lg text-zinc-500">
             Tire suas dúvidas sobre o modoGESTOR
           </p>
         </motion.div>
@@ -1210,17 +1252,17 @@ const FAQ = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <Accordion type="single" collapsible className="w-full space-y-3">
+          <Accordion type="single" collapsible className="w-full space-y-2 md:space-y-3">
             {faqs.map((faq, i) => (
               <AccordionItem 
                 key={i} 
                 value={`item-${i}`}
-                className="bg-zinc-50 rounded-2xl border-none px-6"
+                className="bg-zinc-50 rounded-xl md:rounded-2xl border-none px-4 md:px-6"
               >
-                <AccordionTrigger className="text-left font-semibold text-zinc-900 hover:no-underline py-6 text-base">
+                <AccordionTrigger className="text-left font-semibold text-zinc-900 hover:no-underline py-5 md:py-6 text-sm md:text-base">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-zinc-500 pb-6">
+                <AccordionContent className="text-zinc-500 pb-5 md:pb-6 text-sm md:text-base">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -1235,39 +1277,39 @@ const FAQ = () => {
 // Final CTA
 const FinalCTA = () => {
   return (
-    <section className="py-24 md:py-32 bg-[#FAFAFA] relative overflow-hidden">
+    <section className="py-20 md:py-32 bg-[#FAFAFA] relative overflow-hidden">
       <GridPattern />
       <GlowOrb className="w-[1000px] h-[1000px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" color="amber" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div 
           className="text-center max-w-3xl mx-auto"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-8 tracking-tight leading-tight">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-6 md:mb-8 tracking-tight leading-tight">
             Pronto para ver seu
             <br />
             <span className="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 bg-clip-text text-transparent">
               lucro real?
             </span>
           </h2>
-          <p className="text-lg text-zinc-500 mb-10">
+          <p className="text-base md:text-lg text-zinc-500 mb-8 md:mb-10">
             Junte-se a mais de 500 empresas que já transformaram sua gestão financeira.
           </p>
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
               size="lg" 
-              className="text-base font-semibold bg-zinc-900 text-white hover:bg-zinc-800 px-10 h-14 rounded-full shadow-2xl shadow-zinc-900/20" 
+              className="w-full sm:w-auto text-base font-semibold bg-zinc-900 text-white hover:bg-zinc-800 px-8 md:px-10 h-12 md:h-14 rounded-full shadow-2xl shadow-zinc-900/20" 
               asChild
             >
-              <a href="#pricing" className="flex items-center gap-2">
+              <a href="#pricing" className="flex items-center justify-center gap-2">
                 Começar teste grátis <ArrowRight className="w-4 h-4" />
               </a>
             </Button>
           </motion.div>
-          <p className="text-sm text-zinc-400 mt-8">
+          <p className="text-xs md:text-sm text-zinc-400 mt-6 md:mt-8">
             14 dias grátis • Sem compromisso • Cancele quando quiser
           </p>
         </motion.div>
@@ -1279,12 +1321,12 @@ const FinalCTA = () => {
 // Footer
 const Footer = () => {
   return (
-    <footer className="py-16 bg-zinc-950 text-zinc-400">
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          <div className="md:col-span-2">
-            <img src={logoLight} alt="modoGESTOR" className="h-8 mb-6" />
-            <p className="text-zinc-500 max-w-sm mb-6 text-sm">
+    <footer className="py-12 md:py-16 bg-zinc-950 text-zinc-400">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-12">
+          <div className="col-span-2">
+            <img src={logoLight} alt="modoGESTOR" className="h-7 md:h-8 mb-4 md:mb-6" />
+            <p className="text-zinc-500 max-w-sm mb-4 md:mb-6 text-xs md:text-sm">
               O ERP financeiro que automatiza seu fluxo de caixa, DRE e conciliação bancária para MEIs e PMEs.
             </p>
           </div>
