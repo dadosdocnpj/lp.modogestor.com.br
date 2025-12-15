@@ -25,21 +25,107 @@ import {
   MessageCircle,
   Check,
   FileText,
-  Phone
+  Phone,
+  Play,
+  ChevronRight,
+  ArrowUpRight,
+  Building2,
+  Wallet,
+  LineChart
 } from "lucide-react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useState, useEffect } from "react";
+import { motion, useScroll, useMotionValueEvent, useTransform, useSpring, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+// Assets
+import logoDark from "@assets/modogestor_dark_optimized.png";
+import logoLight from "@assets/modogestor_light_optimized.png";
+import itauLogo from "@assets/itau_optimized.png";
+import bradescoLogo from "@assets/bradesco_optimized.png";
+import nubankLogo from "@assets/nubank_optimized.png";
+import interLogo from "@assets/inter_optimized.png";
+import santanderLogo from "@assets/santander_optimized.png";
+import caixaLogo from "@assets/caixa_optimized.png";
+
+// Mockup images
+import dashboardMockup from "@assets/image_1765818920462.png";
+import banksMockup from "@assets/image_1765818938940.png";
+import dreMockup from "@assets/image_1765818979624.png";
+import cashflowMockup from "@assets/image_1765818996542.png";
+
+// Premium Animation Variants
+const smoothFadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    transition: { 
+      duration: 0.8, 
+      ease: "easeOut" as const
+    } 
+  }
+};
+
+const smoothScale = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: { 
+    opacity: 1, 
+    scale: 1, 
+    transition: { 
+      duration: 0.7, 
+      ease: "easeOut" as const
+    } 
+  }
 };
 
 const staggerContainer = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+  visible: { 
+    opacity: 1, 
+    transition: { 
+      staggerChildren: 0.08,
+      delayChildren: 0.1
+    } 
+  }
+};
+
+const microBounce = {
+  hover: { 
+    y: -4, 
+    transition: { 
+      type: "spring", 
+      stiffness: 400, 
+      damping: 17 
+    } 
+  }
+};
+
+// Floating elements animation
+const floatAnimation = {
+  y: [-8, 8, -8],
+  transition: {
+    duration: 6,
+    repeat: Infinity,
+    ease: "easeInOut"
+  }
+};
+
+// --- UTILITY COMPONENTS ---
+
+const GlowOrb = ({ className = "", color = "yellow" }: { className?: string; color?: string }) => {
+  const colorMap: Record<string, string> = {
+    yellow: "from-yellow-400/30 via-yellow-300/20 to-transparent",
+    blue: "from-blue-400/20 via-blue-300/10 to-transparent",
+    green: "from-green-400/20 via-green-300/10 to-transparent",
+    purple: "from-purple-400/20 via-purple-300/10 to-transparent"
+  };
+  
+  return (
+    <div 
+      className={`absolute rounded-full blur-3xl bg-gradient-radial ${colorMap[color]} pointer-events-none ${className}`}
+    />
+  );
 };
 
 const BackToTopButton = () => {
@@ -54,20 +140,24 @@ const BackToTopButton = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (!isVisible) return null;
-
   return (
-    <motion.button
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.8 }}
-      onClick={scrollToTop}
-      className="fixed bottom-24 md:bottom-6 right-6 z-40 w-12 h-12 bg-slate-900 text-white rounded-full shadow-lg hover:bg-slate-800 transition-colors flex items-center justify-center"
-      aria-label="Voltar ao topo"
-      data-testid="button-back-to-top"
-    >
-      <ArrowUp className="w-5 h-5" />
-    </motion.button>
+    <AnimatePresence>
+      {isVisible && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.8, y: 20 }}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={scrollToTop}
+          className="fixed bottom-24 md:bottom-8 right-6 z-40 w-12 h-12 bg-slate-900/90 backdrop-blur-sm text-white rounded-2xl shadow-xl hover:bg-slate-800 transition-colors flex items-center justify-center border border-slate-700/50"
+          aria-label="Voltar ao topo"
+          data-testid="button-back-to-top"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 };
 
@@ -82,8 +172,10 @@ const WhatsAppButton = () => {
       rel="noopener noreferrer"
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 1 }}
-      className="fixed bottom-20 md:bottom-6 right-6 z-50 w-14 h-14 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 transition-colors flex items-center justify-center hover:scale-110"
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.95 }}
+      transition={{ delay: 1, type: "spring", stiffness: 400, damping: 17 }}
+      className="fixed bottom-20 md:bottom-8 right-20 md:right-24 z-50 w-14 h-14 bg-green-500 text-white rounded-2xl shadow-xl hover:bg-green-600 transition-colors flex items-center justify-center hover:shadow-green-500/25 hover:shadow-2xl"
       aria-label="Falar no WhatsApp"
       data-testid="button-whatsapp"
     >
@@ -102,32 +194,35 @@ const StickyMobileCTA = () => {
     setIsVisible(latest > 600);
   });
 
-  if (!isVisible) return null;
-
   return (
-    <motion.div
-      initial={{ y: 100 }}
-      animate={{ y: 0 }}
-      exit={{ y: 100 }}
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white border-t border-slate-200 p-3 shadow-lg"
-      role="complementary"
-      aria-label="Ação rápida"
-    >
-      <Button 
-        className="w-full font-bold text-slate-900 bg-primary hover:bg-yellow-500 h-12" 
-        asChild
-        data-testid="button-sticky-cta"
-      >
-        <a href="#pricing">
-          TESTE GRÁTIS POR 14 DIAS <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
-        </a>
-      </Button>
-    </motion.div>
+    <AnimatePresence>
+      {isVisible && (
+        <motion.div
+          initial={{ y: 100, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 100, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/80 backdrop-blur-xl border-t border-slate-200/50 p-4 shadow-2xl"
+          role="complementary"
+          aria-label="Ação rápida"
+        >
+          <Button 
+            className="w-full font-bold text-slate-900 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 h-14 text-base rounded-2xl shadow-lg shadow-yellow-500/20" 
+            asChild
+            data-testid="button-sticky-cta"
+          >
+            <a href="#pricing">
+              TESTE GRÁTIS POR 14 DIAS <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
+            </a>
+          </Button>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
 const LiveCounter = () => {
-  const [count, setCount] = useState(143);
+  const [count, setCount] = useState(247);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -138,240 +233,355 @@ const LiveCounter = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -30 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 2 }}
-      className="fixed left-6 bottom-6 z-30 hidden lg:flex items-center gap-3 bg-white/90 backdrop-blur-sm px-4 py-3 rounded-full shadow-lg border border-slate-100"
+      transition={{ delay: 2, duration: 0.6 }}
+      className="fixed left-6 bottom-8 z-30 hidden lg:flex items-center gap-3 bg-white/70 backdrop-blur-xl px-5 py-3 rounded-2xl shadow-xl border border-slate-100/50"
       data-testid="live-counter"
     >
       <span className="relative flex h-3 w-3">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
         <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
       </span>
-      <span className="text-sm font-medium text-slate-700">
-        <strong className="text-slate-900">{count}</strong> empresas testando esta semana
+      <span className="text-sm font-medium text-slate-600">
+        <strong className="text-slate-900">{count}</strong> empresas testando agora
       </span>
     </motion.div>
   );
 };
 
-// Assets
-import logoDark from "@assets/modogestor_dark_optimized.png";
-import logoLight from "@assets/modogestor_light_optimized.png";
-import itauLogo from "@assets/itau_optimized.png";
-import bradescoLogo from "@assets/bradesco_optimized.png";
-import nubankLogo from "@assets/nubank_optimized.png";
-import interLogo from "@assets/inter_optimized.png";
-import santanderLogo from "@assets/santander_optimized.png";
-import caixaLogo from "@assets/caixa_optimized.png";
-
-// --- COMPONENTS ---
+// --- MAIN COMPONENTS ---
 
 const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 50);
+  });
+
   return (
-    <nav 
-      className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md border-slate-200"
+    <motion.nav 
+      className={`sticky top-0 z-50 w-full transition-all duration-500 ${
+        scrolled 
+          ? 'bg-white/70 backdrop-blur-xl border-b border-slate-200/50 shadow-sm' 
+          : 'bg-transparent border-b border-transparent'
+      }`}
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
       role="navigation"
       aria-label="Navegação principal"
     >
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+        <motion.div 
+          className="flex items-center gap-2"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
           <a href="#" className="flex items-center" aria-label="modoGESTOR - Página inicial" data-testid="link-logo">
-            <img src={logoDark} alt="modoGESTOR" className="h-8 w-auto object-contain" />
+            <img src={logoDark} alt="modoGESTOR" className="h-9 w-auto object-contain" />
           </a>
-        </div>
+        </motion.div>
 
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600" role="menubar">
-          <a href="#features" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-features">Funcionalidades</a>
-          <a href="#comparison" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-comparison">Comparação</a>
-          <a href="#testimonials" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-testimonials">Depoimentos</a>
-          <a href="#pricing" className="hover:text-primary transition-colors" role="menuitem" data-testid="link-pricing">Planos</a>
+        <div className="hidden md:flex items-center gap-10 text-sm font-medium text-slate-600" role="menubar">
+          {[
+            { href: "#features", label: "Funcionalidades" },
+            { href: "#comparison", label: "Por que nós" },
+            { href: "#testimonials", label: "Depoimentos" },
+            { href: "#pricing", label: "Planos" }
+          ].map((link) => (
+            <motion.a 
+              key={link.href}
+              href={link.href} 
+              className="relative hover:text-slate-900 transition-colors py-2"
+              whileHover={{ y: -1 }}
+              role="menuitem" 
+              data-testid={`link-${link.href.slice(1)}`}
+            >
+              {link.label}
+              <motion.span 
+                className="absolute bottom-0 left-0 w-full h-0.5 bg-yellow-400 origin-left"
+                initial={{ scaleX: 0 }}
+                whileHover={{ scaleX: 1 }}
+                transition={{ duration: 0.3 }}
+              />
+            </motion.a>
+          ))}
         </div>
 
         <div className="flex items-center gap-4">
-          <a 
+          <motion.a 
             href="https://app.modogestor.com.br/login" 
-            className="text-sm font-medium text-slate-600 hover:text-primary hidden md:block"
+            className="text-sm font-medium text-slate-600 hover:text-slate-900 hidden md:block transition-colors"
+            whileHover={{ x: 2 }}
             data-testid="link-login"
           >
             Entrar
-          </a>
-          <Button className="font-bold text-slate-900 bg-primary hover:bg-yellow-500 hidden md:flex" asChild data-testid="button-cta-nav">
-            <a href="#pricing">Começar Grátis (14 dias) <ArrowRight className="ml-2 w-4 h-4" /></a>
-          </Button>
+          </motion.a>
+          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <Button 
+              className="font-semibold text-slate-900 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 hidden md:flex rounded-xl px-6 shadow-lg shadow-yellow-500/20 border-0" 
+              asChild 
+              data-testid="button-cta-nav"
+            >
+              <a href="#pricing">Começar Grátis <ArrowRight className="ml-2 w-4 h-4" /></a>
+            </Button>
+          </motion.div>
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu" data-testid="button-mobile-menu">
+              <Button variant="ghost" size="icon" className="md:hidden rounded-xl" aria-label="Abrir menu" data-testid="button-mobile-menu">
                 <Menu className="w-6 h-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent>
-              <nav className="flex flex-col gap-4 mt-8" aria-label="Menu mobile">
-                <a href="#features" className="text-lg font-medium" data-testid="mobile-link-features">Funcionalidades</a>
-                <a href="#comparison" className="text-lg font-medium" data-testid="mobile-link-comparison">Comparação</a>
-                <a href="#testimonials" className="text-lg font-medium" data-testid="mobile-link-testimonials">Depoimentos</a>
-                <a href="#pricing" className="text-lg font-medium" data-testid="mobile-link-pricing">Planos</a>
-                <div className="h-px bg-slate-100 my-2" aria-hidden="true" />
-                <a href="https://app.modogestor.com.br/login" className="text-lg font-medium" data-testid="mobile-link-login">Entrar</a>
-                <Button className="w-full font-bold text-slate-900 bg-primary hover:bg-yellow-500" asChild data-testid="mobile-button-cta">
-                  <a href="#pricing">Começar Grátis (14 dias)</a>
+            <SheetContent className="bg-white/95 backdrop-blur-xl">
+              <nav className="flex flex-col gap-6 mt-12" aria-label="Menu mobile">
+                {["Funcionalidades", "Por que nós", "Depoimentos", "Planos"].map((label, i) => (
+                  <motion.a 
+                    key={label}
+                    href={`#${["features", "comparison", "testimonials", "pricing"][i]}`} 
+                    className="text-xl font-medium text-slate-900 hover:text-yellow-600 transition-colors"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.1 }}
+                  >
+                    {label}
+                  </motion.a>
+                ))}
+                <div className="h-px bg-slate-100 my-4" aria-hidden="true" />
+                <a href="https://app.modogestor.com.br/login" className="text-lg font-medium text-slate-600" data-testid="mobile-link-login">Entrar</a>
+                <Button className="w-full font-bold text-slate-900 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-xl h-14 mt-4" asChild data-testid="mobile-button-cta">
+                  <a href="#pricing">Começar Grátis</a>
                 </Button>
               </nav>
             </SheetContent>
           </Sheet>
         </div>
       </div>
-    </nav>
-  );
-};
-
-const HeroDashboard = () => {
-  return (
-    <div className="relative w-full max-w-[600px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-visible mx-auto lg:mx-0">
-      {/* Fake Browser Header */}
-      <div className="h-8 bg-slate-50 border-b border-slate-100 flex items-center px-4 gap-2">
-        <div className="w-3 h-3 rounded-full bg-red-400/80" />
-        <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
-        <div className="w-3 h-3 rounded-full bg-green-400/80" />
-        <div className="ml-4 w-1/2 h-4 bg-slate-200/50 rounded-full" />
-      </div>
-
-      {/* Dashboard Content */}
-      <div className="p-4 sm:p-6 grid grid-cols-12 gap-4 bg-slate-50/30">
-        {/* Sidebar */}
-        <div className="col-span-2 hidden sm:flex flex-col gap-4 pt-2">
-          <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-            <TrendingUp className="w-5 h-5 text-primary-foreground" />
-          </div>
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="w-full aspect-square rounded-lg bg-slate-200/50" />
-          ))}
-        </div>
-
-        {/* Main Content */}
-        <div className="col-span-12 sm:col-span-10 flex flex-col gap-3 sm:gap-4 pb-20 sm:pb-0">
-          {/* Header */}
-          <div className="flex justify-between items-center mb-2">
-            <div>
-              <div className="h-4 w-32 bg-slate-200 rounded mb-1" />
-              <div className="h-3 w-20 bg-slate-100 rounded" />
-            </div>
-            <div className="flex gap-2">
-               <div className="h-8 w-8 rounded-full bg-slate-200" />
-            </div>
-          </div>
-
-          {/* Cards Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
-            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100 h-full flex flex-col justify-center">
-               <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Receita Mensal</div>
-               <div className="text-xs sm:text-sm font-bold text-green-600">R$ 45.280</div>
-            </div>
-            <div className="bg-white p-2 sm:p-3 rounded-xl shadow-sm border border-slate-100 h-full flex flex-col justify-center">
-               <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Despesas</div>
-               <div className="text-xs sm:text-sm font-bold text-red-500">R$ 28.350</div>
-            </div>
-            <div className="bg-slate-900 p-2 sm:p-3 rounded-xl shadow-sm text-white col-span-2 sm:col-span-1 flex flex-col justify-center h-full">
-               <div className="text-[10px] sm:text-xs text-slate-400 mb-1">Lucro Real</div>
-               <div className="text-xs sm:text-sm font-bold text-primary">R$ 16.930</div>
-            </div>
-          </div>
-
-          {/* Chart Area */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 pt-10 pb-16 relative flex items-end justify-between gap-2 min-h-[180px]">
-             <div className="absolute top-4 left-4 text-xs font-bold text-slate-500">Fluxo de Caixa (7 dias)</div>
-             {[30, 45, 35, 60, 50, 75, 65].map((h, i) => (
-               <motion.div 
-                key={i}
-                initial={{ height: 0 }}
-                animate={{ height: `${h}%` }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`w-full rounded-t-sm ${i === 6 ? 'bg-primary' : 'bg-slate-100'}`}
-               />
-             ))}
-
-             {/* Floating Badge - Positioned Left to avoid covering the primary bar */}
-             <motion.div 
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-white p-1.5 sm:p-2 rounded-lg shadow-lg border border-slate-100 flex items-center gap-2 z-10"
-              >
-                <div className="bg-green-100 p-1 rounded-md text-green-700">
-                  <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-semibold text-slate-500 leading-tight">Status</div>
-                  <div className="text-[10px] sm:text-xs font-bold text-slate-900 leading-tight">Lucro Confirmado</div>
-                </div>
-              </motion.div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </motion.nav>
   );
 };
 
 const Hero = () => {
-  return (
-    <section className="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden bg-gradient-to-b from-white to-slate-50/50">
-      {/* Background Decor */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-yellow-100/40 via-transparent to-transparent -z-10" />
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  });
+  
+  const y = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+  return (
+    <section ref={containerRef} className="relative min-h-[95vh] flex items-center overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white">
+      {/* Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <GlowOrb className="w-[800px] h-[800px] -top-40 -right-40" color="yellow" />
+        <GlowOrb className="w-[600px] h-[600px] top-1/2 -left-60" color="blue" />
+        <motion.div 
+          className="absolute top-20 right-1/4 w-3 h-3 rounded-full bg-yellow-400"
+          animate={{ y: [0, -20, 0], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 4, repeat: Infinity }}
+        />
+        <motion.div 
+          className="absolute bottom-40 left-1/3 w-2 h-2 rounded-full bg-blue-400"
+          animate={{ y: [0, 20, 0], opacity: [0.3, 0.8, 0.3] }}
+          transition={{ duration: 5, repeat: Infinity, delay: 1 }}
+        />
+        <motion.div 
+          className="absolute top-1/3 left-20 w-4 h-4 rounded-full bg-green-300"
+          animate={{ y: [0, -15, 0], opacity: [0.4, 0.9, 0.4] }}
+          transition={{ duration: 6, repeat: Infinity, delay: 2 }}
+        />
+      </div>
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-12 items-center">
           
           <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3 }}
-            className="flex flex-col gap-6 max-w-2xl"
+            style={{ y, opacity }}
+            className="flex flex-col gap-8 max-w-2xl"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600 w-fit">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              ERP FINANCEIRO INTELIGENTE
-            </div>
-            
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
-              Faturamento é vaidade, <br/>
-              <span className="text-primary relative">
-                Lucro é sanidade.
-                <svg className="absolute w-full h-3 -bottom-1 left-0 text-yellow-200 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
-                  <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
-                </svg>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/5 border border-slate-200/50 text-sm font-medium text-slate-700 w-fit backdrop-blur-sm"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
               </span>
-            </h1>
+              +800 instituições via Open Finance
+            </motion.div>
+            
+            <motion.h1 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.05]"
+            >
+              Faturamento
+              <br />
+              é vaidade.
+              <br />
+              <span className="relative inline-block">
+                <span className="relative z-10 bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">
+                  Lucro é sanidade.
+                </span>
+                <motion.svg 
+                  className="absolute w-full h-4 -bottom-2 left-0 text-yellow-300/60" 
+                  viewBox="0 0 100 10" 
+                  preserveAspectRatio="none"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1, delay: 0.8 }}
+                >
+                  <motion.path 
+                    d="M0 5 Q 25 0, 50 5 T 100 5" 
+                    stroke="currentColor" 
+                    strokeWidth="4" 
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                </motion.svg>
+              </span>
+            </motion.h1>
 
-            <p className="text-lg text-slate-600 leading-relaxed max-w-lg">
-              Pare de pilotar sua empresa no escuro. O <strong>modoGESTOR</strong> conecta seus bancos via <strong>Open Finance</strong>, automatiza a <strong>Conciliação Bancária</strong> e mostra seu <strong>Lucro Líquido Real</strong> em tempo real.
-            </p>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="text-xl text-slate-600 leading-relaxed max-w-lg"
+            >
+              Conecte seus bancos, automatize a conciliação e veja seu 
+              <strong className="text-slate-900"> lucro líquido real</strong> em tempo real. 
+              Sem planilhas. Sem erros.
+            </motion.p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mt-2">
-              <Button size="lg" className="text-base font-bold bg-primary text-slate-900 hover:bg-yellow-500 px-8 h-14" asChild>
-                <a href="#pricing">TESTE GRÁTIS POR 14 DIAS <ArrowRight className="ml-2 w-5 h-5" /></a>
-              </Button>
-            </div>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="flex flex-col sm:flex-row gap-4 mt-2"
+            >
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Button 
+                  size="lg" 
+                  className="text-lg font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 px-8 h-16 rounded-2xl shadow-xl shadow-yellow-500/25 border-0" 
+                  asChild
+                >
+                  <a href="#pricing" className="flex items-center gap-3">
+                    TESTE GRÁTIS 14 DIAS 
+                    <ArrowRight className="w-5 h-5" />
+                  </a>
+                </Button>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="text-lg font-medium border-2 border-slate-200 text-slate-700 hover:bg-slate-50 px-8 h-16 rounded-2xl" 
+                  asChild
+                >
+                  <a href="#features" className="flex items-center gap-3">
+                    <Play className="w-5 h-5 fill-current" />
+                    Ver como funciona
+                  </a>
+                </Button>
+              </motion.div>
+            </motion.div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 text-sm text-slate-500 font-medium pt-4">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-500" />
-                Cancele quando quiser
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-green-500" />
-                Configuração em 10 min
-              </div>
-            </div>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+              className="flex flex-wrap items-center gap-6 text-sm text-slate-500 font-medium pt-4"
+            >
+              {[
+                "Sem cartão para testar",
+                "Setup em 10 minutos",
+                "Cancele quando quiser"
+              ].map((text, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center">
+                    <Check className="w-3 h-3 text-green-600" />
+                  </div>
+                  {text}
+                </div>
+              ))}
+            </motion.div>
           </motion.div>
 
+          {/* Hero Image - Dashboard Mockup */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="flex justify-center lg:justify-end"
+            initial={{ opacity: 0, scale: 0.9, y: 40 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+            className="relative flex justify-center lg:justify-end"
           >
-            <HeroDashboard />
+            <motion.div 
+              className="relative"
+              whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            >
+              {/* Glow behind mockup */}
+              <div className="absolute -inset-8 bg-gradient-to-br from-yellow-400/20 via-yellow-300/10 to-transparent rounded-[40px] blur-2xl" />
+              
+              {/* Main mockup */}
+              <div className="relative bg-white rounded-3xl shadow-2xl shadow-slate-900/10 overflow-hidden border border-slate-200/50">
+                <img 
+                  src={dashboardMockup} 
+                  alt="Dashboard modoGESTOR" 
+                  className="w-full max-w-[600px] h-auto"
+                />
+              </div>
+
+              {/* Floating badge */}
+              <motion.div 
+                className="absolute -bottom-4 -left-4 md:-left-8 bg-white rounded-2xl shadow-xl px-5 py-4 border border-slate-100"
+                initial={{ opacity: 0, x: -20, y: 0 }}
+                animate={{ opacity: 1, x: 0, y: [-4, 4, -4] }}
+                transition={{ 
+                  opacity: { delay: 1, duration: 0.5 },
+                  x: { delay: 1, duration: 0.5 },
+                  y: { duration: 4, repeat: Infinity, ease: "easeInOut" }
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                    <TrendingUp className="w-6 h-6 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-500 font-medium">Lucro do mês</div>
+                    <div className="text-xl font-bold text-green-600">+R$ 16.930</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Connected banks badge */}
+              <motion.div 
+                className="absolute -top-4 -right-4 md:-right-8 bg-white rounded-2xl shadow-xl px-4 py-3 border border-slate-100"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.2 }}
+              >
+                <div className="flex items-center gap-2">
+                  <div className="flex -space-x-2">
+                    {[itauLogo, nubankLogo, interLogo].map((logo, i) => (
+                      <img 
+                        key={i} 
+                        src={logo} 
+                        alt="" 
+                        className="w-8 h-8 rounded-full border-2 border-white object-contain bg-white"
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold text-slate-700">+3 bancos</span>
+                </div>
+              </motion.div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
@@ -379,7 +589,7 @@ const Hero = () => {
   );
 };
 
-const IntegrationSection = () => {
+const TrustedBy = () => {
   const bankLogos = [
     { src: itauLogo, alt: "Itaú" },
     { src: bradescoLogo, alt: "Bradesco" },
@@ -389,35 +599,22 @@ const IntegrationSection = () => {
     { src: caixaLogo, alt: "Caixa" }
   ];
 
-  const features = [
-    { title: "Conciliação automática", desc: "Seus extratos baixam e categorizam sozinhos." },
-    { title: "Separação PF/PJ", desc: "Nunca mais misture contas pessoais com empresariais." },
-    { title: "DRE instantâneo", desc: "Veja seu lucro real em 1 clique, sem planilhas." }
-  ];
-
   return (
-    <section className="py-20 bg-white border-b border-slate-100" aria-labelledby="integration-title">
-      <div className="container mx-auto px-4 text-center">
-        <motion.div
+    <section className="py-16 bg-white border-y border-slate-100">
+      <div className="container mx-auto px-4 md:px-6">
+        <motion.div 
+          className="text-center mb-10"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-50px" }}
         >
-          <Badge variant="secondary" className="mb-4 bg-green-100 text-green-700 hover:bg-green-100 border-none">
-            Open Finance Empresarial Homologado
-          </Badge>
-          <h2 id="integration-title" className="text-3xl md:text-4xl font-bold mb-4">
-            Sincronização automática. <br/>
-            <span className="text-primary">Seus bancos conectados sem você fazer nada.</span>
-          </h2>
-          <p className="text-slate-500 max-w-2xl mx-auto mb-12">
-            <strong>+800 instituições</strong> conectadas via Open Finance. Seus bancos, maquininhas e cartões corporativos sincronizados automaticamente. <strong>Sem digitação. Sem erro.</strong>
+          <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+            Conecte seus bancos via Open Finance
           </p>
         </motion.div>
 
         <motion.div 
-          className="flex flex-wrap justify-center items-center gap-6 md:gap-8 mb-12"
+          className="flex flex-wrap justify-center items-center gap-8 md:gap-12"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
@@ -426,378 +623,441 @@ const IntegrationSection = () => {
           {bankLogos.map((logo, i) => (
             <motion.div 
               key={i} 
-              className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-2xl flex items-center justify-center p-4 shadow-sm border border-slate-100 hover:border-primary/50 hover:shadow-md transition-all duration-300 group"
-              variants={fadeInUp}
-              data-testid={`bank-logo-${i}`}
+              className="group"
+              variants={smoothFadeUp}
+              whileHover={{ y: -3, scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
-              <img 
-                src={logo.src} 
-                alt={logo.alt}
-                className="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-                loading="lazy"
-              />
+              <div className="w-20 h-20 md:w-24 md:h-24 bg-white rounded-2xl flex items-center justify-center p-5 shadow-sm border border-slate-100 group-hover:border-yellow-300/50 group-hover:shadow-lg group-hover:shadow-yellow-500/10 transition-all duration-300">
+                <img 
+                  src={logo.src} 
+                  alt={logo.alt}
+                  className="w-full h-full object-contain grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+                  loading="lazy"
+                />
+              </div>
             </motion.div>
           ))}
         </motion.div>
 
-        <motion.div 
-          className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto text-left"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={staggerContainer}
+        <motion.p 
+          className="text-center text-slate-400 text-sm mt-10"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
         >
-          {features.map((item, i) => (
-            <motion.div key={i} className="flex gap-4" variants={fadeInUp} data-testid={`integration-feature-${i}`}>
-              <div className="w-10 h-10 rounded-full bg-yellow-50 flex items-center justify-center flex-shrink-0 text-primary" aria-hidden="true">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-slate-900">{item.title}</h4>
-                <p className="text-sm text-slate-500">{item.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+          E mais de <strong className="text-slate-600">800 instituições</strong> via Open Finance
+        </motion.p>
       </div>
     </section>
   );
 };
 
-const PainSection = () => {
-  const painPoints = [
-    { icon: <Ban className="w-6 h-6 text-red-500" />, title: "Cegueira", desc: "Você vende, mas não vê a cor do dinheiro no fim do mês." },
-    { icon: <AlertTriangle className="w-6 h-6 text-orange-500" />, title: "Risco Fiscal", desc: "Medo de cair na malha fina por confusão patrimonial." },
-    { icon: <Landmark className="w-6 h-6 text-slate-500" />, title: "Crédito Negado", desc: "Bancos recusam empréstimo por falta de organização." },
-    { icon: <Clock className="w-6 h-6 text-blue-500" />, title: "Escravidão", desc: "Perder horas digitando extrato e errando fórmulas." },
+// Feature Showcase Component - Bento Grid with Mockups
+const FeatureShowcase = () => {
+  return (
+    <section id="features" className="py-24 md:py-32 bg-slate-50 relative overflow-hidden">
+      <GlowOrb className="w-[600px] h-[600px] -top-60 -left-60" color="blue" />
+      <GlowOrb className="w-[500px] h-[500px] bottom-0 right-0" color="yellow" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <motion.div 
+          className="text-center max-w-3xl mx-auto mb-20"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7 }}
+        >
+          <motion.div 
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-100 text-yellow-800 text-sm font-semibold mb-6"
+            whileHover={{ scale: 1.02 }}
+          >
+            <Sparkles className="w-4 h-4" />
+            Funcionalidades Premium
+          </motion.div>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+            Tudo que você precisa.
+            <br />
+            <span className="text-slate-400">Nada que você não precisa.</span>
+          </h2>
+          <p className="text-xl text-slate-600">
+            Ferramentas poderosas com interface simples. 
+            Resultados em minutos, não horas.
+          </p>
+        </motion.div>
+
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-auto">
+          
+          {/* Feature 1 - Dashboard - Large */}
+          <motion.div 
+            className="lg:col-span-2 lg:row-span-2 group"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="h-full bg-white rounded-3xl border border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 overflow-hidden">
+              <div className="p-8 pb-0">
+                <div className="flex items-start gap-4 mb-6">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center shadow-lg shadow-yellow-500/25">
+                    <LayoutDashboard className="w-7 h-7 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-2">Dashboard Inteligente</h3>
+                    <p className="text-slate-600">
+                      Visão completa do seu financeiro em uma tela. Receitas, despesas, lucro e fluxo de caixa atualizados em tempo real.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {["Saldo em tempo real", "Top fornecedores", "Top clientes", "Ações rápidas"].map((tag) => (
+                    <span key={tag} className="px-3 py-1.5 bg-slate-100 rounded-full text-xs font-medium text-slate-600">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <motion.div 
+                className="relative"
+                whileHover={{ y: -5 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 pointer-events-none" />
+                <img 
+                  src={dashboardMockup} 
+                  alt="Dashboard modoGESTOR"
+                  className="w-full rounded-t-2xl shadow-inner"
+                />
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Feature 2 - Bank Connection */}
+          <motion.div 
+            className="group"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+          >
+            <div className="h-full bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl border border-slate-700/50 shadow-sm hover:shadow-xl hover:shadow-slate-900/20 transition-all duration-500 overflow-hidden p-8">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                  <Building2 className="w-6 h-6 text-yellow-400" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white mb-1">Piloto Automático</h3>
+                  <p className="text-slate-400 text-sm">
+                    Conecte bancos via Open Finance e deixe a conciliação automática.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 mb-4">
+                <Badge className="bg-green-500/20 text-green-400 border-0">2 bancos</Badge>
+                <Badge className="bg-yellow-500/20 text-yellow-400 border-0">Conectado</Badge>
+              </div>
+              <div className="space-y-3">
+                {[
+                  { name: "InfinitePay", status: "Atualizado" },
+                  { name: "Inter Empresas", status: "Conectado" }
+                ].map((bank, i) => (
+                  <div key={i} className="flex items-center justify-between p-3 bg-white/5 rounded-xl">
+                    <span className="text-white text-sm font-medium">{bank.name}</span>
+                    <span className="text-green-400 text-xs">{bank.status}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Feature 3 - DRE */}
+          <motion.div 
+            className="group"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
+            <div className="h-full bg-white rounded-3xl border border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 overflow-hidden p-8">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center shadow-lg shadow-green-500/25">
+                  <PieChart className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-1">DRE Automático</h3>
+                  <p className="text-slate-600 text-sm">
+                    Saiba se sua empresa dá lucro ou prejuízo em 1 clique.
+                  </p>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 bg-green-50 rounded-xl">
+                  <span className="text-slate-700 text-sm font-medium">Receita Bruta</span>
+                  <span className="text-green-600 font-bold">R$ 15.520</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-red-50 rounded-xl">
+                  <span className="text-slate-700 text-sm font-medium">Despesas</span>
+                  <span className="text-red-500 font-bold">R$ 6.291</span>
+                </div>
+                <div className="flex justify-between items-center p-4 bg-slate-900 rounded-xl">
+                  <span className="text-white text-sm font-medium">Lucro Líquido</span>
+                  <span className="text-yellow-400 font-bold text-lg">R$ 9.228</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Feature 4 - Cash Flow - Wide */}
+          <motion.div 
+            className="lg:col-span-2 group"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+          >
+            <div className="h-full bg-white rounded-3xl border border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 overflow-hidden">
+              <div className="p-8 pb-0">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/25">
+                      <LineChart className="w-7 h-7 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-slate-900 mb-2">Fluxo de Caixa</h3>
+                      <p className="text-slate-600">
+                        Preveja o futuro do seu caixa. Saiba quando vai faltar dinheiro antes que aconteça.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="text-center p-4 bg-green-50 rounded-xl">
+                      <div className="text-green-600 font-bold text-lg">R$ 8.000</div>
+                      <div className="text-slate-500 text-xs">Receitas</div>
+                    </div>
+                    <div className="text-center p-4 bg-red-50 rounded-xl">
+                      <div className="text-red-500 font-bold text-lg">R$ 5.215</div>
+                      <div className="text-slate-500 text-xs">Despesas</div>
+                    </div>
+                    <div className="text-center p-4 bg-slate-900 rounded-xl">
+                      <div className="text-yellow-400 font-bold text-lg">R$ 2.785</div>
+                      <div className="text-slate-400 text-xs">Saldo</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <motion.div 
+                className="relative h-48 overflow-hidden"
+                whileHover={{ y: -3 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 pointer-events-none" />
+                <img 
+                  src={cashflowMockup} 
+                  alt="Fluxo de Caixa modoGESTOR"
+                  className="w-full object-cover object-top"
+                />
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Feature 5 - AI Assistant */}
+          <motion.div 
+            className="group"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7, delay: 0.4 }}
+          >
+            <div className="h-full bg-gradient-to-br from-purple-600 to-purple-700 rounded-3xl border border-purple-500/30 shadow-sm hover:shadow-xl hover:shadow-purple-500/20 transition-all duration-500 overflow-hidden p-8 relative">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl" />
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-white" />
+                  </div>
+                  <Badge className="bg-white/20 text-white border-0 text-xs">IA Financeira</Badge>
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">Consultor 24h</h3>
+                <p className="text-purple-200 text-sm mb-6">
+                  IA analisa seus dados e encontra onde você está perdendo dinheiro.
+                </p>
+                <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                    <span className="text-white/80 text-xs font-mono">Analisando...</span>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="h-2 bg-white/20 rounded w-full" />
+                    <div className="h-2 bg-white/20 rounded w-4/5" />
+                    <div className="h-2 bg-white/20 rounded w-3/5" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Comparison Section
+const ComparisonSection = () => {
+  const comparisons = [
+    { 
+      label: "Tempo gasto por semana", 
+      modogestor: "10 min", 
+      planilha: "4-6 horas", 
+      banco: "2 horas" 
+    },
+    { 
+      label: "Conciliação bancária", 
+      modogestor: "Automática", 
+      planilha: "Manual", 
+      banco: "Não faz" 
+    },
+    { 
+      label: "DRE (Lucro real)", 
+      modogestor: "1 clique", 
+      planilha: "Complexo", 
+      banco: "Não existe" 
+    },
+    { 
+      label: "Risco de erros", 
+      modogestor: "Zero", 
+      planilha: "Alto", 
+      banco: "Médio" 
+    }
   ];
 
   return (
-    <section className="py-24 bg-slate-50" aria-labelledby="pain-section-title">
-      <div className="container mx-auto px-4">
+    <section id="comparison" className="py-24 md:py-32 bg-white relative overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div 
           className="text-center max-w-3xl mx-auto mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
         >
-          <h2 id="pain-section-title" className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            O erro nº 1 que quebra empresas: <br/>misturar a conta física com a jurídica.
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+            Por que empresas estão migrando
           </h2>
+          <p className="text-xl text-slate-600">
+            Compare o que você perde usando métodos antigos
+          </p>
         </motion.div>
 
         <motion.div 
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
-          initial="hidden"
-          whileInView="visible"
+          className="max-w-4xl mx-auto"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
-          variants={staggerContainer}
         >
-          {painPoints.map((item, i) => (
-            <motion.div key={i} variants={fadeInUp}>
-              <Card className="border-none shadow-md hover:-translate-y-1 transition-transform duration-300 h-full" data-testid={`card-pain-${i}`}>
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center mb-4" aria-hidden="true">
-                    {item.icon}
-                  </div>
-                  <h3 className="font-bold text-lg mb-2">{item.title}</h3>
-                  <p className="text-slate-500 text-sm">{item.desc}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+          <div className="bg-slate-50 rounded-3xl border border-slate-200/50 overflow-hidden">
+            {/* Header */}
+            <div className="grid grid-cols-4 gap-4 p-6 bg-white border-b border-slate-100">
+              <div className="text-slate-500 font-medium text-sm">Critério</div>
+              <div className="text-center">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full text-slate-900 font-bold text-sm shadow-lg shadow-yellow-500/25">
+                  modoGESTOR
+                </div>
+              </div>
+              <div className="text-center text-slate-500 font-medium text-sm">Planilhas</div>
+              <div className="text-center text-slate-500 font-medium text-sm">Bancos</div>
+            </div>
+
+            {/* Rows */}
+            {comparisons.map((row, i) => (
+              <motion.div 
+                key={i}
+                className="grid grid-cols-4 gap-4 p-6 border-b border-slate-100 last:border-0 hover:bg-white transition-colors"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <div className="text-slate-700 font-medium text-sm">{row.label}</div>
+                <div className="text-center">
+                  <span className="inline-flex items-center gap-2 text-green-600 font-bold text-sm">
+                    <CheckCircle2 className="w-4 h-4" />
+                    {row.modogestor}
+                  </span>
+                </div>
+                <div className="text-center text-slate-400 text-sm">{row.planilha}</div>
+                <div className="text-center text-slate-400 text-sm">{row.banco}</div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div 
+          className="text-center mt-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
+        >
+          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <Button 
+              size="lg" 
+              className="font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 rounded-2xl px-8 h-14 shadow-lg shadow-yellow-500/25" 
+              asChild
+            >
+              <a href="#pricing">
+                Quero automatizar minha gestão <ArrowRight className="ml-2 w-5 h-5" />
+              </a>
+            </Button>
+          </motion.div>
         </motion.div>
       </div>
     </section>
   );
 };
 
-const ComparisonTable = () => {
-  return (
-    <section id="comparison" className="py-24 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl font-bold mb-4">A diferença entre 'achar que tem lucro' e 'ter certeza'.</h2>
-          <p className="text-slate-500">Compare o que você perde usando planilhas versus ter controle real.</p>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[800px] border-collapse text-left">
-            <thead>
-              <tr className="border-b border-slate-100">
-                <th className="py-6 px-4 text-slate-500 font-medium w-1/3">Critério</th>
-                <th className="py-6 px-4 text-slate-900 font-bold bg-yellow-50/50 rounded-t-xl w-1/4 border-t border-x border-yellow-100">modoGESTOR 🚀</th>
-                <th className="py-6 px-4 text-slate-500 font-medium w-1/4">Planilhas / Excel</th>
-                <th className="py-6 px-4 text-slate-500 font-medium w-1/4">Bancos Tradicionais</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                { label: "Tempo Gasto/Semana", bad: "4 a 6 horas", mid: "2 horas", good: "10 minutos (Automático)" },
-                { label: "Conciliação Bancária", bad: "Manual", mid: "Não faz", good: "Automática (Open Finance)" },
-                { label: "DRE (Lucro Real)", bad: "Complexo", mid: "Não existe", good: "Pronto em 1 clique" },
-                { label: "Risco de Erros", bad: "Altíssimo", mid: "Médio", good: "Zero (Dados oficiais)" },
-              ].map((row, i) => (
-                <tr key={i} className="group hover:bg-slate-50/50">
-                  <td className="py-6 px-4 border-b border-slate-100 font-medium text-slate-700">{row.label}</td>
-                  <td className="py-6 px-4 border-b border-yellow-100 bg-yellow-50/30 text-slate-900 font-bold border-x border-yellow-100 group-last:rounded-b-xl group-last:border-b-yellow-100">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-primary" />
-                      {row.good}
-                    </div>
-                  </td>
-                  <td className="py-6 px-4 border-b border-slate-100 text-slate-500">{row.bad}</td>
-                  <td className="py-6 px-4 border-b border-slate-100 text-slate-500">{row.mid}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-12 text-center flex flex-col items-center gap-3">
-          <Button size="lg" className="font-bold bg-primary text-slate-900 hover:bg-yellow-500" asChild>
-            <a href="#pricing">Quero automatizar minha gestão</a>
-          </Button>
-          <span className="text-sm text-slate-500 font-medium">Teste grátis de 14 dias.</span>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const FeaturesGrid = () => {
-  return (
-    <section id="features" className="py-24 bg-slate-50 relative">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            A potência de um ERP Completo. <br/>A simplicidade de um App.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-auto">
-          {/* Card 1 - Large Left */}
-          <Card className="md:col-span-2 md:row-span-2 bg-white border-slate-100 hover:shadow-lg transition-all group overflow-hidden relative">
-            <CardContent className="p-6 h-full flex flex-col justify-start z-10 relative">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-                <div className="relative z-20 max-w-full md:max-w-sm">
-                  <div className="w-10 h-10 bg-slate-50 rounded-xl shadow-sm flex items-center justify-center mb-4">
-                    <BarChart3 className="w-5 h-5 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-2">Lucro Real em 1 Clique</h3>
-                  <p className="text-sm text-slate-500">
-                    Veja seu DRE Gerencial e descubra se sua empresa dá lucro ou prejuízo. A resposta exata em 1 clique.
-                  </p>
-                </div>
-                
-                {/* Abstract Visual Representation */}
-                <div className="flex items-end gap-2 h-32 md:h-40 w-full md:w-48 md:mt-4">
-                   <div className="flex-1 bg-slate-100 rounded-t-lg h-[40%]" />
-                   <div className="flex-1 bg-slate-200 rounded-t-lg h-[60%]" />
-                   <div className="flex-1 bg-primary rounded-t-lg h-[85%] shadow-lg" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Card 2 - Top Right */}
-          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
-            <CardContent className="p-5 h-full flex flex-col">
-              <div className="w-10 h-10 bg-yellow-50 rounded-xl flex items-center justify-center mb-3 text-yellow-600">
-                <LayoutDashboard className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold mb-1">Fim da Digitação</h3>
-              <p className="text-sm text-slate-500">
-                Use a Conciliação Bancária para baixar e categorizar seus extratos automaticamente.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Card 3 - Middle Right - PREVISIBILIDADE */}
-          <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
-            <CardContent className="p-5 h-full flex flex-col">
-              <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center mb-3 text-white">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold mb-1">Previsibilidade Total</h3>
-              <p className="text-sm text-slate-500">
-                Use o Fluxo de Caixa para ter previsibilidade e pagar fornecedores sem susto.
-              </p>
-            </CardContent>
-          </Card>
-
-           {/* Card 4 - Bottom Left - GESTÃO DE EQUIPE */}
-           <Card className="bg-white border-slate-100 hover:shadow-lg transition-all group">
-            <CardContent className="p-5 h-full flex flex-col">
-              <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center mb-3 text-blue-600">
-                <Users className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold mb-1">Gestão de Equipe</h3>
-              <p className="text-sm text-slate-500">
-                Convide sócios e contadores com permissões personalizadas de acesso.
-              </p>
-            </CardContent>
-          </Card>
-          
-           {/* Card 5 - Bottom Wide */}
-           <Card className="md:col-span-2 bg-slate-900 text-white border-slate-800 hover:shadow-lg transition-all group relative overflow-hidden">
-            <CardContent className="p-5 h-full flex flex-col sm:flex-row items-center gap-6">
-              <div className="flex-1 z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-primary mb-3">
-                  <Star className="w-3 h-3 fill-primary" />
-                  IA Financeira
-                </div>
-                <h3 className="text-lg font-bold mb-1">Consultor Financeiro 24h</h3>
-                <p className="text-sm text-slate-400">
-                  A IA analisa seus dados e aponta onde cortar gastos automaticamente.
-                </p>
-              </div>
-              <div className="w-32 h-32 bg-gradient-to-br from-primary to-yellow-600 rounded-full blur-2xl opacity-20 absolute right-0 top-0 pointer-events-none" />
-              <div className="relative z-10 bg-slate-800 p-3 rounded-xl border border-slate-700 max-w-[180px]">
-                <div className="flex gap-2 items-center mb-2">
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                  <span className="text-xs font-mono text-slate-300">AI Analysis...</span>
-                </div>
-                <div className="space-y-1.5">
-                  <div className="h-2 bg-slate-700 rounded w-full" />
-                  <div className="h-2 bg-slate-700 rounded w-3/4" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const ProductsSection = () => {
-  return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge className="mb-4 bg-yellow-100 text-yellow-800 hover:bg-yellow-200 border-none">Solução Completa</Badge>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">De Zero a Controle Total em 10 Minutos</h2>
-          <p className="text-slate-500">Um ERP Financeiro completo com múltiplos módulos integrados.</p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-12">
-          {[
-            {
-              title: "Seu Financeiro no Piloto Automático",
-              desc: "Conecte seus bancos via Open Finance e deixe a Conciliação Bancária importar e categorizar tudo sozinha.",
-              features: ["Sincronização em tempo real", "Categorização inteligente", "Reconciliação automática"],
-              icon: <Zap className="w-6 h-6 text-yellow-600" />
-            },
-            {
-              title: "Sua Empresa dá Lucro ou Prejuízo?",
-              desc: "O Painel DRE mostra o resultado líquido real da sua operação em 1 clique.",
-              features: ["DRE gerencial automático", "Balanço patrimonial", "Gráficos interativos"],
-              icon: <BarChart3 className="w-6 h-6 text-green-600" />
-            },
-            {
-              title: "Simule Cenários e Proteja seu Lucro",
-              desc: "Use o Planejamento Financeiro Estratégico para projetar sua margem líquida e testar decisões antes de executá-las.",
-              features: ["Projeção de 12 meses", "Alertas de vencimento", "Análise de tendências"],
-              icon: <TrendingUp className="w-6 h-6 text-blue-600" />
-            },
-            {
-              title: "Detector de Vazamento de Lucro",
-              desc: "Seu consultor financeiro 24h. A IA Financeira analisa seus dados e aponta onde cortar gastos.",
-              features: ["Análise automática de padrões", "Alertas de gastos incomuns", "Sugestões de economia"],
-              icon: <Search className="w-6 h-6 text-purple-600" />
-            }
-          ].map((item, i) => (
-            <div key={i} className="flex gap-6 p-6 rounded-2xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
-              <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center flex-shrink-0 border border-slate-100">
-                {item.icon}
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                <p className="text-slate-500 mb-4">{item.desc}</p>
-                <ul className="space-y-2">
-                  {item.features.map((f, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-primary" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const AdditionalFeatures = () => {
-  return (
-    <section className="py-24 bg-slate-50 border-y border-slate-200">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-           <h2 className="text-3xl font-bold mb-4">Recursos Avançados para Gestão Completa</h2>
-           <p className="text-slate-500">Funcionalidades profissionais de ERP Financeiro.</p>
-        </div>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-           {[
-             { title: "Simule o Futuro", desc: "Projeções inteligentes e simulação de cenários.", badge: true },
-             { title: "Metas e Orçamentos", desc: "Defina limites por categoria e receba alertas.", badge: true },
-             { title: "Gestão de Equipe", desc: "Acesso controlado para cada função (Contador, BPO).", badge: true },
-             { title: "Folha de Pagamento", desc: "Custos de pessoal integrados ao seu financeiro.", badge: false },
-             { title: "Orçado vs Realizado", desc: "Entenda onde você está acertando ou errando.", badge: false },
-             { title: "Contas a Pagar e Receber", desc: "Organize seus compromissos financeiros e nunca perca um vencimento.", badge: false },
-           ].map((item, i) => (
-             <Card key={i} className="hover:shadow-md transition-shadow">
-               <CardHeader>
-                 <div className="flex justify-between items-start">
-                    <CardTitle className="text-lg">{item.title}</CardTitle>
-                    {item.badge && <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100">Premium</Badge>}
-                 </div>
-                 <CardDescription>{item.desc}</CardDescription>
-               </CardHeader>
-             </Card>
-           ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
+// Social Proof / Testimonials
 const SocialProof = () => {
   const stats = [
-    { val: "500+", label: "Empreendedores" },
-    { val: "R$ 1,2M", label: "Economia Identificada" },
-    { val: "15+", label: "Segmentos" },
-    { val: "4.8/5", label: "Avaliação Média" },
+    { value: "500+", label: "Empresas" },
+    { value: "R$ 1.2M", label: "Economia identificada" },
+    { value: "15+", label: "Segmentos" },
+    { value: "4.8/5", label: "Avaliação" }
   ];
 
   const testimonials = [
-    { name: "Ricardo Almeida", role: "Dono de Barbearia", text: "Eu misturava o dinheiro do corte com o do almoço. O modoGESTOR foi o único que consegui usar sem curso.", highlight: "30% economia" },
-    { name: "Fernanda Lima", role: "Consultora de Marketing", text: "Conectei meu Nubank PJ e o sistema puxou tudo. O que eu levava 4 horas no domingo, agora faço em 10 minutos.", highlight: "4h → 10min" },
-    { name: "Carlos Eduardo", role: "Pequeno Varejista", text: "Fiquei com receio da mensalidade, mas na primeira semana o sistema achou taxas duplicadas. Se pagou por 1 ano.", highlight: "ROI em 1 semana" },
+    {
+      name: "Ricardo Almeida",
+      role: "Dono de Barbearia",
+      text: "Eu misturava o dinheiro do corte com o do almoço. O modoGESTOR foi o único que consegui usar sem curso.",
+      metric: "30% economia",
+      avatar: "RA"
+    },
+    {
+      name: "Fernanda Lima",
+      role: "Consultora de Marketing",
+      text: "Conectei meu Nubank PJ e o sistema puxou tudo. O que eu levava 4 horas no domingo, agora faço em 10 minutos.",
+      metric: "4h → 10min",
+      avatar: "FL"
+    },
+    {
+      name: "Carlos Eduardo",
+      role: "Pequeno Varejista",
+      text: "Fiquei com receio da mensalidade, mas na primeira semana o sistema achou taxas duplicadas. Se pagou por 1 ano.",
+      metric: "ROI em 1 semana",
+      avatar: "CE"
+    }
   ];
 
   return (
-    <section id="testimonials" className="py-24 bg-white" aria-labelledby="testimonials-title">
-      <div className="container mx-auto px-4">
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-        >
-          <Badge variant="outline" className="mb-4">Depoimentos Verificados</Badge>
-          <h2 id="testimonials-title" className="text-3xl md:text-4xl font-bold mb-4">O que nossos clientes dizem</h2>
-          <p className="text-slate-500">Mais de <strong>500 empreendedores</strong> já transformaram sua gestão.</p>
-        </motion.div>
+    <section id="testimonials" className="py-24 md:py-32 bg-slate-50 relative overflow-hidden">
+      <GlowOrb className="w-[500px] h-[500px] top-0 left-1/2 -translate-x-1/2" color="yellow" />
 
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        {/* Stats */}
         <motion.div 
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 text-center"
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
@@ -805,38 +1065,73 @@ const SocialProof = () => {
         >
           {stats.map((stat, i) => (
             <motion.div 
-              key={i} 
-              className="p-4 bg-slate-50 rounded-xl"
-              variants={fadeInUp}
-              data-testid={`stat-${i}`}
+              key={i}
+              className="text-center p-6 bg-white rounded-2xl border border-slate-200/50 shadow-sm"
+              variants={smoothFadeUp}
+              whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <div className="text-2xl font-bold text-slate-900">{stat.val}</div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-1">{stat.label}</div>
+              <div className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">{stat.value}</div>
+              <div className="text-sm text-slate-500 font-medium uppercase tracking-wide">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
 
+        {/* Testimonials */}
         <motion.div 
-          className="grid md:grid-cols-3 gap-8"
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+            O que nossos clientes dizem
+          </h2>
+          <p className="text-xl text-slate-600">
+            Histórias reais de empresas que transformaram sua gestão
+          </p>
+        </motion.div>
+
+        <motion.div 
+          className="grid md:grid-cols-3 gap-6"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={staggerContainer}
         >
           {testimonials.map((t, i) => (
-            <motion.div key={i} variants={fadeInUp}>
-              <Card className="bg-slate-50 border-none h-full" data-testid={`testimonial-${i}`}>
+            <motion.div 
+              key={i}
+              variants={smoothFadeUp}
+              whileHover={{ y: -8 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            >
+              <Card className="h-full bg-white border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 rounded-3xl">
                 <CardContent className="p-8">
-                  <div className="flex gap-1 mb-4 text-yellow-400" aria-label="5 estrelas">
-                    {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 fill-current" aria-hidden="true" />)}
+                  {/* Stars */}
+                  <div className="flex gap-1 mb-6">
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <Star key={s} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                    ))}
                   </div>
-                  <blockquote className="text-slate-700 mb-6 italic">"{t.text}"</blockquote>
-                  <div className="flex justify-between items-end">
-                    <div>
-                      <div className="font-bold text-slate-900">{t.name}</div>
-                      <div className="text-xs text-slate-500">{t.role}</div>
+                  
+                  {/* Quote */}
+                  <blockquote className="text-slate-700 text-lg leading-relaxed mb-8">
+                    "{t.text}"
+                  </blockquote>
+                  
+                  {/* Author */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center font-bold text-slate-600">
+                        {t.avatar}
+                      </div>
+                      <div>
+                        <div className="font-bold text-slate-900">{t.name}</div>
+                        <div className="text-sm text-slate-500">{t.role}</div>
+                      </div>
                     </div>
-                    <Badge variant="outline" className="bg-white">{t.highlight}</Badge>
+                    <Badge className="bg-green-100 text-green-700 border-0">{t.metric}</Badge>
                   </div>
                 </CardContent>
               </Card>
@@ -845,199 +1140,337 @@ const SocialProof = () => {
         </motion.div>
       </div>
     </section>
-  )
-}
+  );
+};
 
+// Pricing Section
 const Pricing = () => {
   const [isYearly, setIsYearly] = useState(false);
 
+  const plans = [
+    {
+      name: "Mensal",
+      price: "59,90",
+      originalPrice: "129,90",
+      period: "/mês",
+      description: "Cobrado mensalmente. Cancele quando quiser.",
+      features: [
+        "Receitas, despesas e fluxo de caixa",
+        "Assistente IA",
+        "DRE e Balanço",
+        "Integração bancária automática"
+      ],
+      cta: "TESTAR MENSAL GRÁTIS",
+      popular: !isYearly
+    },
+    {
+      name: "Anual",
+      price: "599,00",
+      savings: "Economize R$ 119,80",
+      period: "/ano",
+      monthlyEquivalent: "R$ 49,92/mês",
+      description: "Cobrado anualmente.",
+      features: [
+        "Todas as funcionalidades do Mensal",
+        "Prioridade no suporte",
+        "Mentoria de setup inicial"
+      ],
+      cta: "TESTAR ANUAL GRÁTIS",
+      popular: isYearly
+    }
+  ];
+
   return (
-    <section id="pricing" className="py-24 bg-slate-900 text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-slate-800 to-slate-950 -z-10" />
-      
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Investimento que evita a falência</h2>
-          <p className="text-slate-400">Custa menos que uma pizza e salva o seu negócio.</p>
-          
-          <div className="flex items-center justify-center gap-4 mt-8">
-            <span className={`text-sm font-medium ${!isYearly ? 'text-white' : 'text-slate-500'}`}>Mensal</span>
-            <Switch checked={isYearly} onCheckedChange={setIsYearly} className="data-[state=checked]:bg-primary" />
-            <span className={`text-sm font-medium ${isYearly ? 'text-white' : 'text-slate-500'}`}>
-              Anual <span className="text-primary text-xs ml-1">(Economize 20%)</span>
+    <section id="pricing" className="py-24 md:py-32 bg-slate-900 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-slate-950" />
+      <GlowOrb className="w-[600px] h-[600px] top-0 left-1/2 -translate-x-1/2 opacity-30" color="yellow" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <motion.div 
+          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            Investimento que salva empresas
+          </h2>
+          <p className="text-xl text-slate-400 mb-10">
+            Custa menos que uma pizza e evita a falência do seu negócio.
+          </p>
+
+          {/* Toggle */}
+          <div className="inline-flex items-center gap-4 p-2 bg-slate-800 rounded-2xl">
+            <span className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${!isYearly ? 'bg-white text-slate-900' : 'text-slate-400'}`}>
+              Mensal
+            </span>
+            <Switch 
+              checked={isYearly} 
+              onCheckedChange={setIsYearly} 
+              className="data-[state=checked]:bg-yellow-500" 
+            />
+            <span className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${isYearly ? 'bg-yellow-500 text-slate-900' : 'text-slate-400'}`}>
+              Anual <span className="text-xs ml-1">(-20%)</span>
             </span>
           </div>
-        </div>
+        </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Monthly Card */}
-          <Card className={`bg-slate-800 border-slate-700 text-slate-200 ${!isYearly ? 'ring-2 ring-primary' : ''}`}>
-            <CardHeader>
-              <Badge className="w-fit mb-2 bg-primary/20 text-primary hover:bg-primary/20 border-none">🎁 14 dias grátis</Badge>
-              <CardTitle className="text-2xl text-white">Mensal</CardTitle>
-              <div className="mt-4">
-                <span className="text-slate-500 line-through text-sm">R$ 129,90</span>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-white">R$ 59,90</span>
-                  <span className="text-slate-400">/mês</span>
-                </div>
-              </div>
-              <CardDescription className="text-slate-400">Cobrado mensalmente. Cancele quando quiser.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                {["Receitas, despesas e fluxo de caixa", "Assistente IA", "DRE e Balanço", "Integração bancária automática"].map((f, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-primary" />
-                    <span className="text-sm">{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full font-bold bg-white text-slate-900 hover:bg-slate-100">TESTAR MENSAL GRÁTIS</Button>
-            </CardFooter>
-          </Card>
-
-          {/* Yearly Card */}
-          <Card className={`bg-slate-800 border-slate-700 text-slate-200 relative overflow-hidden ${isYearly ? 'ring-2 ring-primary' : ''}`}>
-             {isYearly && <div className="absolute top-0 right-0 bg-primary text-slate-900 text-xs font-bold px-3 py-1 rounded-bl-xl">MELHOR ESCOLHA</div>}
-            <CardHeader>
-              <Badge className="w-fit mb-2 bg-primary/20 text-primary hover:bg-primary/20 border-none">🎁 14 dias grátis</Badge>
-              <CardTitle className="text-2xl text-white">Anual</CardTitle>
-              <div className="mt-4">
-                <span className="text-green-400 font-bold text-sm block mb-1">Economize R$ 119,80</span>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-white">R$ 599,00</span>
-                  <span className="text-slate-400">/ano</span>
-                </div>
-                <div className="text-xs text-slate-500 mt-1">Equivale a R$ 49,92/mês</div>
-              </div>
-              <CardDescription className="text-slate-400">Cobrado anualmente.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                {["Todas as funcionalidades do Mensal", "Prioridade no suporte", "Mentoria de setup inicial"].map((f, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-primary" />
-                    <span className="text-sm">{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full font-bold bg-primary text-slate-900 hover:bg-yellow-500">TESTAR ANUAL GRÁTIS</Button>
-            </CardFooter>
-          </Card>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const FAQ = () => {
-  return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold mb-4">Perguntas Frequentes</h2>
-          <p className="text-slate-500">Tire suas dúvidas sobre o modoGESTOR</p>
-        </div>
-
-        <Accordion type="single" collapsible className="w-full">
-          {[
-            { q: "Preciso de cartão de crédito para testar?", a: "Sim, para ativar seu período gratuito de 14 dias é necessário um cartão de crédito. Você não será cobrado se cancelar dentro do período de teste." },
-            { q: "É seguro conectar minha conta bancária?", a: "Sim. Usamos tecnologia Open Finance com criptografia de nível bancário. Não armazenamos suas senhas." },
-            { q: "O modoGESTOR é ideal para MEI?", a: "Sim! O modoGESTOR foi desenvolvido especialmente para MEIs e pequenas empresas." },
-            { q: "Posso cancelar quando quiser?", a: "Sim. Sem burocracia, sem taxas, sem letra miúda." },
-            { q: "Quanto tempo leva pra ver resultados?", a: "A maioria dos usuários identifica oportunidades de economia já na primeira semana." },
-          ].map((item, i) => (
-            <AccordionItem key={i} value={`item-${i}`}>
-              <AccordionTrigger className="text-left font-bold text-slate-900">{item.q}</AccordionTrigger>
-              <AccordionContent className="text-slate-600">
-                {item.a}
-              </AccordionContent>
-            </AccordionItem>
+          {plans.map((plan, i) => (
+            <motion.div
+              key={plan.name}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              whileHover={{ y: -5 }}
+            >
+              <Card className={`h-full relative overflow-hidden transition-all duration-300 rounded-3xl ${
+                plan.popular 
+                  ? 'bg-white border-yellow-400/50 shadow-xl shadow-yellow-500/10' 
+                  : 'bg-slate-800 border-slate-700'
+              }`}>
+                {plan.popular && (
+                  <div className="absolute top-0 right-0 bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
+                    MAIS POPULAR
+                  </div>
+                )}
+                <CardHeader className="pb-4">
+                  <Badge className={`w-fit mb-4 ${plan.popular ? 'bg-yellow-100 text-yellow-800' : 'bg-yellow-500/20 text-yellow-400'} border-0`}>
+                    🎁 14 dias grátis
+                  </Badge>
+                  <CardTitle className={`text-2xl ${plan.popular ? 'text-slate-900' : 'text-white'}`}>
+                    {plan.name}
+                  </CardTitle>
+                  <div className="mt-4">
+                    {plan.originalPrice && (
+                      <span className="text-slate-400 line-through text-sm block">
+                        R$ {plan.originalPrice}
+                      </span>
+                    )}
+                    {plan.savings && (
+                      <span className="text-green-500 font-bold text-sm block mb-1">
+                        {plan.savings}
+                      </span>
+                    )}
+                    <div className="flex items-baseline gap-1">
+                      <span className={`text-5xl font-bold ${plan.popular ? 'text-slate-900' : 'text-white'}`}>
+                        R$ {plan.price}
+                      </span>
+                      <span className={plan.popular ? 'text-slate-500' : 'text-slate-400'}>
+                        {plan.period}
+                      </span>
+                    </div>
+                    {plan.monthlyEquivalent && (
+                      <div className="text-sm text-slate-500 mt-2">{plan.monthlyEquivalent}</div>
+                    )}
+                  </div>
+                  <CardDescription className={plan.popular ? 'text-slate-500' : 'text-slate-400'}>
+                    {plan.description}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-4">
+                    {plan.features.map((feature, j) => (
+                      <li key={j} className="flex items-center gap-3">
+                        <div className={`w-5 h-5 rounded-full flex items-center justify-center ${
+                          plan.popular ? 'bg-green-100' : 'bg-green-500/20'
+                        }`}>
+                          <Check className={`w-3 h-3 ${plan.popular ? 'text-green-600' : 'text-green-400'}`} />
+                        </div>
+                        <span className={`text-sm ${plan.popular ? 'text-slate-700' : 'text-slate-300'}`}>
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <motion.div className="w-full" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                    <Button 
+                      className={`w-full h-14 font-bold rounded-2xl ${
+                        plan.popular 
+                          ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 shadow-lg shadow-yellow-500/25' 
+                          : 'bg-white text-slate-900 hover:bg-slate-100'
+                      }`}
+                    >
+                      {plan.cta}
+                    </Button>
+                  </motion.div>
+                </CardFooter>
+              </Card>
+            </motion.div>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
+// FAQ Section
+const FAQ = () => {
+  const faqs = [
+    {
+      q: "Preciso de cartão de crédito para testar?",
+      a: "Sim, para ativar seu período gratuito de 14 dias é necessário um cartão de crédito. Você não será cobrado se cancelar dentro do período de teste."
+    },
+    {
+      q: "É seguro conectar minha conta bancária?",
+      a: "Sim. Usamos tecnologia Open Finance regulamentada pelo Banco Central com criptografia de nível bancário. Não armazenamos suas senhas."
+    },
+    {
+      q: "O modoGESTOR é ideal para MEI?",
+      a: "Sim! O modoGESTOR foi desenvolvido especialmente para MEIs e pequenas empresas que querem profissionalizar sua gestão financeira."
+    },
+    {
+      q: "Posso cancelar quando quiser?",
+      a: "Sim. Sem burocracia, sem taxas, sem letra miúda. Você tem total controle da sua assinatura."
+    },
+    {
+      q: "Quanto tempo leva para ver resultados?",
+      a: "A maioria dos usuários identifica oportunidades de economia já na primeira semana de uso."
+    }
+  ];
+
+  return (
+    <section className="py-24 md:py-32 bg-white">
+      <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+            Perguntas frequentes
+          </h2>
+          <p className="text-xl text-slate-600">
+            Tire suas dúvidas sobre o modoGESTOR
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            {faqs.map((faq, i) => (
+              <AccordionItem 
+                key={i} 
+                value={`item-${i}`}
+                className="bg-slate-50 rounded-2xl border-none px-6"
+              >
+                <AccordionTrigger className="text-left font-semibold text-slate-900 hover:no-underline py-6">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-slate-600 pb-6">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+// Final CTA
 const FinalCTA = () => {
   return (
-    <section className="py-24 bg-slate-50 border-t border-slate-200">
-      <div className="container mx-auto px-4 text-center max-w-3xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-slate-900">Ainda na dúvida? Teste 14 dias grátis.</h2>
-        <p className="text-lg text-slate-600 mb-8">
-          Quanto mais você espera, mais dinheiro está deixando na mesa. <br/>
-          Comece hoje, veja os primeiros resultados em 14 dias — totalmente grátis.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" className="h-14 px-8 font-bold bg-primary text-slate-900 hover:bg-yellow-500 w-full sm:w-auto">
-            <Sparkles className="w-4 h-4 mr-2" />
-            COMECE GRÁTIS POR 14 DIAS
-          </Button>
-          <Button size="lg" variant="outline" className="h-14 px-8 font-bold bg-white text-slate-700 hover:bg-slate-50 w-full sm:w-auto">
-            <MessageCircle className="w-4 h-4 mr-2 text-green-600" />
-            Falar com nosso time
-          </Button>
-        </div>
+    <section className="py-24 md:py-32 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
+      <GlowOrb className="w-[800px] h-[800px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" color="yellow" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <motion.div 
+          className="text-center max-w-3xl mx-auto"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-8 leading-tight">
+            Pronto para ver seu
+            <br />
+            <span className="bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">
+              lucro real?
+            </span>
+          </h2>
+          <p className="text-xl text-slate-600 mb-10">
+            Junte-se a mais de 500 empresas que já transformaram sua gestão financeira.
+          </p>
+          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <Button 
+              size="lg" 
+              className="text-lg font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 px-10 h-16 rounded-2xl shadow-xl shadow-yellow-500/25 border-0" 
+              asChild
+            >
+              <a href="#pricing">
+                COMEÇAR TESTE GRÁTIS <ArrowRight className="ml-3 w-5 h-5" />
+              </a>
+            </Button>
+          </motion.div>
+          <p className="text-sm text-slate-500 mt-6">
+            14 dias grátis • Sem compromisso • Cancele quando quiser
+          </p>
+        </motion.div>
       </div>
     </section>
-  )
-}
+  );
+};
 
+// Footer
 const Footer = () => {
   return (
-    <footer className="bg-slate-950 text-white pt-24 pb-12">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
-          <div>
-            <div className="mb-6">
-               <img src={logoLight} alt="modoGESTOR" className="h-8 w-auto object-contain" />
-            </div>
-            <p className="text-slate-400 leading-relaxed">
-              O ERP financeiro que automatiza o fluxo de caixa e mostra seu lucro real em tempo real.
+    <footer className="py-16 bg-slate-900 text-slate-400">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="grid md:grid-cols-4 gap-12 mb-12">
+          <div className="md:col-span-2">
+            <img src={logoLight} alt="modoGESTOR" className="h-10 mb-6" />
+            <p className="text-slate-500 max-w-sm mb-6">
+              O ERP financeiro que automatiza seu fluxo de caixa, DRE e conciliação bancária para MEIs e PMEs.
             </p>
+            <div className="flex gap-4">
+              {["linkedin", "instagram", "youtube"].map((social) => (
+                <a 
+                  key={social}
+                  href="#" 
+                  className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-colors"
+                >
+                  <span className="sr-only">{social}</span>
+                </a>
+              ))}
+            </div>
           </div>
           
           <div>
-            <h4 className="font-bold text-lg mb-6">Produto</h4>
-            <ul className="space-y-4 text-slate-400">
-              <li><a href="#" className="hover:text-primary transition-colors">Funcionalidades</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Planos</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Integrações</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Segurança</a></li>
+            <h4 className="font-bold text-white mb-4">Produto</h4>
+            <ul className="space-y-3">
+              {["Funcionalidades", "Preços", "Integrações", "Roadmap"].map((link) => (
+                <li key={link}>
+                  <a href="#" className="hover:text-white transition-colors">{link}</a>
+                </li>
+              ))}
             </ul>
           </div>
-
+          
           <div>
-            <h4 className="font-bold text-lg mb-6">Empresa</h4>
-            <ul className="space-y-4 text-slate-400">
-              <li><a href="#" className="hover:text-primary transition-colors">Sobre nós</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Carreiras</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Contato</a></li>
+            <h4 className="font-bold text-white mb-4">Empresa</h4>
+            <ul className="space-y-3">
+              {["Sobre", "Blog", "Carreiras", "Contato"].map((link) => (
+                <li key={link}>
+                  <a href="#" className="hover:text-white transition-colors">{link}</a>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-lg mb-6">Comece agora</h4>
-            <p className="text-slate-400 mb-6">Teste 14 dias grátis sem compromisso.</p>
-            <Button className="w-full font-bold bg-primary text-slate-900 hover:bg-yellow-500">
-              Criar conta grátis
-            </Button>
           </div>
         </div>
-
-        <div className="pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
-          <p>© 2024 modoGESTOR. Todos os direitos reservados.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-white">Termos</a>
-            <a href="#" className="hover:text-white">Privacidade</a>
+        
+        <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm">© 2024 modoGESTOR. Todos os direitos reservados.</p>
+          <div className="flex gap-6 text-sm">
+            <a href="#" className="hover:text-white transition-colors">Termos de Uso</a>
+            <a href="#" className="hover:text-white transition-colors">Privacidade</a>
           </div>
         </div>
       </div>
@@ -1045,40 +1478,19 @@ const Footer = () => {
   );
 };
 
-// --- MAIN PAGE COMPONENT ---
-
+// Main Landing Page Component
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-primary/30 scroll-smooth">
-      <a 
-        href="#main-content" 
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:bg-primary focus:text-slate-900 focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold"
-      >
-        Pular para o conteúdo
-      </a>
-      
+    <div className="min-h-screen bg-white overflow-x-hidden">
       <Navbar />
-      
-      <main id="main-content" role="main">
-        <Hero />
-        <IntegrationSection />
-        <PainSection />
-        <ComparisonTable />
-        <FeaturesGrid />
-        <ProductsSection />
-        <AdditionalFeatures />
-        <SocialProof />
-        <Pricing />
-        <FAQ />
-        <FinalCTA />
-        <div className="py-16 bg-slate-50 border-y border-slate-100 flex justify-center" aria-label="Garantia de segurança">
-           <div className="flex items-center gap-2 text-slate-500 font-medium">
-             <Shield className="w-5 h-5" aria-hidden="true" />
-             Segurança bancária para sua paz de espírito.
-           </div>
-        </div>
-      </main>
-      
+      <Hero />
+      <TrustedBy />
+      <FeatureShowcase />
+      <ComparisonSection />
+      <SocialProof />
+      <Pricing />
+      <FAQ />
+      <FinalCTA />
       <Footer />
       
       {/* Floating Elements */}
