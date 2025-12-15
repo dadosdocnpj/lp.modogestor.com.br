@@ -6,35 +6,25 @@ import {
   ArrowRight,
   ArrowUp,
   CheckCircle2,
-  Shield,
   TrendingUp,
-  CreditCard,
-  Users,
   LayoutDashboard,
   Zap,
-  BarChart3,
   PieChart,
-  Search,
   Menu,
   Star,
-  Landmark,
-  AlertTriangle,
-  Ban,
-  Clock,
   Sparkles,
-  MessageCircle,
   Check,
-  FileText,
-  Phone,
   Play,
   ChevronRight,
-  ArrowUpRight,
   Building2,
-  Wallet,
-  LineChart
+  LineChart,
+  Cpu,
+  Shield,
+  Clock,
+  ArrowUpRight
 } from "lucide-react";
-import { motion, useScroll, useMotionValueEvent, useTransform, useSpring, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useMotionValueEvent, useTransform, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 
@@ -54,27 +44,15 @@ import banksMockup from "@assets/image_1765818938940.png";
 import dreMockup from "@assets/image_1765818979624.png";
 import cashflowMockup from "@assets/image_1765818996542.png";
 
-// Premium Animation Variants
-const smoothFadeUp = {
-  hidden: { opacity: 0, y: 40 },
+// Ultra-smooth animation variants
+const fadeInUp = {
+  hidden: { opacity: 0, y: 24 },
   visible: { 
     opacity: 1, 
     y: 0, 
     transition: { 
-      duration: 0.8, 
-      ease: "easeOut" as const
-    } 
-  }
-};
-
-const smoothScale = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: { 
-    opacity: 1, 
-    scale: 1, 
-    transition: { 
-      duration: 0.7, 
-      ease: "easeOut" as const
+      duration: 0.6, 
+      ease: [0.25, 0.4, 0.25, 1]
     } 
   }
 };
@@ -84,46 +62,49 @@ const staggerContainer = {
   visible: { 
     opacity: 1, 
     transition: { 
-      staggerChildren: 0.08,
-      delayChildren: 0.1
+      staggerChildren: 0.06,
+      delayChildren: 0.08
     } 
   }
 };
 
-const microBounce = {
-  hover: { 
-    y: -4, 
-    transition: { 
-      type: "spring", 
-      stiffness: 400, 
-      damping: 17 
-    } 
-  }
-};
+// Noise texture overlay
+const NoiseOverlay = () => (
+  <div 
+    className="fixed inset-0 pointer-events-none z-[100] opacity-[0.015]"
+    style={{
+      backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`
+    }}
+  />
+);
 
-// Floating elements animation
-const floatAnimation = {
-  y: [-8, 8, -8],
-  transition: {
-    duration: 6,
-    repeat: Infinity,
-    ease: "easeInOut"
-  }
-};
+// Grid background pattern
+const GridPattern = ({ className = "" }: { className?: string }) => (
+  <div className={`absolute inset-0 ${className}`}>
+    <div 
+      className="absolute inset-0 opacity-[0.02]"
+      style={{
+        backgroundImage: `linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)`,
+        backgroundSize: '64px 64px'
+      }}
+    />
+  </div>
+);
 
-// --- UTILITY COMPONENTS ---
-
-const GlowOrb = ({ className = "", color = "yellow" }: { className?: string; color?: string }) => {
+// Gradient orb with refined styling
+const GlowOrb = ({ className = "", color = "amber" }: { className?: string; color?: string }) => {
   const colorMap: Record<string, string> = {
-    yellow: "from-yellow-400/30 via-yellow-300/20 to-transparent",
-    blue: "from-blue-400/20 via-blue-300/10 to-transparent",
-    green: "from-green-400/20 via-green-300/10 to-transparent",
-    purple: "from-purple-400/20 via-purple-300/10 to-transparent"
+    amber: "from-amber-400/20 via-amber-300/10 to-transparent",
+    blue: "from-blue-500/15 via-blue-400/5 to-transparent",
+    emerald: "from-emerald-400/15 via-emerald-300/5 to-transparent",
+    violet: "from-violet-500/15 via-violet-400/5 to-transparent"
   };
   
   return (
-    <div 
-      className={`absolute rounded-full blur-3xl bg-gradient-radial ${colorMap[color]} pointer-events-none ${className}`}
+    <motion.div 
+      className={`absolute rounded-full blur-[120px] bg-gradient-radial ${colorMap[color]} pointer-events-none ${className}`}
+      animate={{ scale: [1, 1.1, 1], opacity: [0.6, 0.8, 0.6] }}
+      transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
     />
   );
 };
@@ -147,10 +128,10 @@ const BackToTopButton = () => {
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          whileHover={{ scale: 1.1 }}
+          whileHover={{ scale: 1.05, y: -2 }}
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
-          className="fixed bottom-24 md:bottom-8 right-6 z-40 w-12 h-12 bg-slate-900/90 backdrop-blur-sm text-white rounded-2xl shadow-xl hover:bg-slate-800 transition-colors flex items-center justify-center border border-slate-700/50"
+          className="fixed bottom-24 md:bottom-8 right-6 z-40 w-12 h-12 bg-zinc-900 text-white rounded-full shadow-2xl shadow-zinc-900/30 hover:bg-zinc-800 transition-colors flex items-center justify-center ring-1 ring-white/10"
           aria-label="Voltar ao topo"
           data-testid="button-back-to-top"
         >
@@ -172,10 +153,10 @@ const WhatsAppButton = () => {
       rel="noopener noreferrer"
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
-      whileHover={{ scale: 1.1 }}
+      whileHover={{ scale: 1.05, y: -2 }}
       whileTap={{ scale: 0.95 }}
-      transition={{ delay: 1, type: "spring", stiffness: 400, damping: 17 }}
-      className="fixed bottom-20 md:bottom-8 right-20 md:right-24 z-50 w-14 h-14 bg-green-500 text-white rounded-2xl shadow-xl hover:bg-green-600 transition-colors flex items-center justify-center hover:shadow-green-500/25 hover:shadow-2xl"
+      transition={{ delay: 1.5, type: "spring", stiffness: 400, damping: 20 }}
+      className="fixed bottom-20 md:bottom-8 right-20 md:right-24 z-50 w-14 h-14 bg-emerald-500 text-white rounded-full shadow-2xl shadow-emerald-500/40 hover:bg-emerald-400 transition-colors flex items-center justify-center"
       aria-label="Falar no WhatsApp"
       data-testid="button-whatsapp"
     >
@@ -202,51 +183,22 @@ const StickyMobileCTA = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/80 backdrop-blur-xl border-t border-slate-200/50 p-4 shadow-2xl"
+          className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/80 backdrop-blur-2xl border-t border-zinc-200/50 p-4"
           role="complementary"
           aria-label="Ação rápida"
         >
           <Button 
-            className="w-full font-bold text-slate-900 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 h-14 text-base rounded-2xl shadow-lg shadow-yellow-500/20" 
+            className="w-full font-semibold text-zinc-900 bg-amber-400 hover:bg-amber-300 h-14 text-base rounded-xl" 
             asChild
             data-testid="button-sticky-cta"
           >
             <a href="#pricing">
-              TESTE GRÁTIS POR 14 DIAS <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
+              Teste grátis por 14 dias <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
             </a>
           </Button>
         </motion.div>
       )}
     </AnimatePresence>
-  );
-};
-
-const LiveCounter = () => {
-  const [count, setCount] = useState(247);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCount(prev => prev + Math.floor(Math.random() * 2));
-    }, 30000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -30 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 2, duration: 0.6 }}
-      className="fixed left-6 bottom-8 z-30 hidden lg:flex items-center gap-3 bg-white/70 backdrop-blur-xl px-5 py-3 rounded-2xl shadow-xl border border-slate-100/50"
-      data-testid="live-counter"
-    >
-      <span className="relative flex h-3 w-3">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-        <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-      </span>
-      <span className="text-sm font-medium text-slate-600">
-        <strong className="text-slate-900">{count}</strong> empresas testando agora
-      </span>
-    </motion.div>
   );
 };
 
@@ -257,91 +209,86 @@ const Navbar = () => {
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 50);
+    setScrolled(latest > 20);
   });
 
   return (
     <motion.nav 
-      className={`sticky top-0 z-50 w-full transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled 
-          ? 'bg-white/70 backdrop-blur-xl border-b border-slate-200/50 shadow-sm' 
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-white/80 backdrop-blur-2xl border-b border-zinc-200/50' 
+          : 'bg-transparent'
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
+      transition={{ duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
       role="navigation"
       aria-label="Navegação principal"
     >
-      <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
-        <motion.div 
-          className="flex items-center gap-2"
+      <div className="container mx-auto px-6 h-16 flex items-center justify-between">
+        <motion.a 
+          href="#" 
+          className="flex items-center" 
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
+          aria-label="modoGESTOR - Página inicial" 
+          data-testid="link-logo"
         >
-          <a href="#" className="flex items-center" aria-label="modoGESTOR - Página inicial" data-testid="link-logo">
-            <img src={logoDark} alt="modoGESTOR" className="h-9 w-auto object-contain" />
-          </a>
-        </motion.div>
+          <img src={logoDark} alt="modoGESTOR" className="h-7 w-auto object-contain" />
+        </motion.a>
 
-        <div className="hidden md:flex items-center gap-10 text-sm font-medium text-slate-600" role="menubar">
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-500" role="menubar">
           {[
             { href: "#features", label: "Funcionalidades" },
             { href: "#comparison", label: "Por que nós" },
             { href: "#testimonials", label: "Depoimentos" },
-            { href: "#pricing", label: "Planos" }
+            { href: "#pricing", label: "Preços" }
           ].map((link) => (
             <motion.a 
               key={link.href}
               href={link.href} 
-              className="relative hover:text-slate-900 transition-colors py-2"
+              className="relative hover:text-zinc-900 transition-colors"
               whileHover={{ y: -1 }}
               role="menuitem" 
               data-testid={`link-${link.href.slice(1)}`}
             >
               {link.label}
-              <motion.span 
-                className="absolute bottom-0 left-0 w-full h-0.5 bg-yellow-400 origin-left"
-                initial={{ scaleX: 0 }}
-                whileHover={{ scaleX: 1 }}
-                transition={{ duration: 0.3 }}
-              />
             </motion.a>
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <motion.a 
             href="https://app.modogestor.com.br/login" 
-            className="text-sm font-medium text-slate-600 hover:text-slate-900 hidden md:block transition-colors"
+            className="text-sm font-medium text-zinc-600 hover:text-zinc-900 hidden md:block transition-colors px-4 py-2"
             whileHover={{ x: 2 }}
             data-testid="link-login"
           >
             Entrar
           </motion.a>
-          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
-              className="font-semibold text-slate-900 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 hidden md:flex rounded-xl px-6 shadow-lg shadow-yellow-500/20 border-0" 
+              className="font-medium text-zinc-900 bg-amber-400 hover:bg-amber-300 hidden md:flex rounded-full px-5 h-9 text-sm shadow-none border-0" 
               asChild 
               data-testid="button-cta-nav"
             >
-              <a href="#pricing">Começar Grátis <ArrowRight className="ml-2 w-4 h-4" /></a>
+              <a href="#pricing">Começar grátis</a>
             </Button>
           </motion.div>
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden rounded-xl" aria-label="Abrir menu" data-testid="button-mobile-menu">
-                <Menu className="w-6 h-6" />
+              <Button variant="ghost" size="icon" className="md:hidden rounded-full" aria-label="Abrir menu" data-testid="button-mobile-menu">
+                <Menu className="w-5 h-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent className="bg-white/95 backdrop-blur-xl">
+            <SheetContent className="bg-white/95 backdrop-blur-2xl border-zinc-200/50">
               <nav className="flex flex-col gap-6 mt-12" aria-label="Menu mobile">
-                {["Funcionalidades", "Por que nós", "Depoimentos", "Planos"].map((label, i) => (
+                {["Funcionalidades", "Por que nós", "Depoimentos", "Preços"].map((label, i) => (
                   <motion.a 
                     key={label}
                     href={`#${["features", "comparison", "testimonials", "pricing"][i]}`} 
-                    className="text-xl font-medium text-slate-900 hover:text-yellow-600 transition-colors"
+                    className="text-lg font-medium text-zinc-900 hover:text-amber-600 transition-colors"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
@@ -349,10 +296,10 @@ const Navbar = () => {
                     {label}
                   </motion.a>
                 ))}
-                <div className="h-px bg-slate-100 my-4" aria-hidden="true" />
-                <a href="https://app.modogestor.com.br/login" className="text-lg font-medium text-slate-600" data-testid="mobile-link-login">Entrar</a>
-                <Button className="w-full font-bold text-slate-900 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-xl h-14 mt-4" asChild data-testid="mobile-button-cta">
-                  <a href="#pricing">Começar Grátis</a>
+                <div className="h-px bg-zinc-100 my-4" aria-hidden="true" />
+                <a href="https://app.modogestor.com.br/login" className="text-lg font-medium text-zinc-500">Entrar</a>
+                <Button className="w-full font-semibold text-zinc-900 bg-amber-400 hover:bg-amber-300 rounded-full h-12 mt-4" asChild data-testid="mobile-button-cta">
+                  <a href="#pricing">Começar grátis</a>
                 </Button>
               </nav>
             </SheetContent>
@@ -370,82 +317,46 @@ const Hero = () => {
     offset: ["start start", "end start"]
   });
   
-  const y = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   return (
-    <section ref={containerRef} className="relative min-h-[95vh] flex items-center overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white">
-      {/* Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <GlowOrb className="w-[800px] h-[800px] -top-40 -right-40" color="yellow" />
-        <GlowOrb className="w-[600px] h-[600px] top-1/2 -left-60" color="blue" />
-        <motion.div 
-          className="absolute top-20 right-1/4 w-3 h-3 rounded-full bg-yellow-400"
-          animate={{ y: [0, -20, 0], opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 4, repeat: Infinity }}
-        />
-        <motion.div 
-          className="absolute bottom-40 left-1/3 w-2 h-2 rounded-full bg-blue-400"
-          animate={{ y: [0, 20, 0], opacity: [0.3, 0.8, 0.3] }}
-          transition={{ duration: 5, repeat: Infinity, delay: 1 }}
-        />
-        <motion.div 
-          className="absolute top-1/3 left-20 w-4 h-4 rounded-full bg-green-300"
-          animate={{ y: [0, -15, 0], opacity: [0.4, 0.9, 0.4] }}
-          transition={{ duration: 6, repeat: Infinity, delay: 2 }}
-        />
-      </div>
+    <section ref={containerRef} className="relative min-h-screen flex items-center pt-16 overflow-hidden bg-[#FAFAFA]">
+      <GridPattern />
+      <GlowOrb className="w-[900px] h-[900px] -top-[300px] left-1/2 -translate-x-1/2" color="amber" />
+      <GlowOrb className="w-[600px] h-[600px] bottom-0 -right-[200px]" color="blue" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-12 items-center">
-          
+      <div className="container mx-auto px-6 relative z-10 py-24">
+        <div className="max-w-6xl mx-auto">
           <motion.div 
             style={{ y, opacity }}
-            className="flex flex-col gap-8 max-w-2xl"
+            className="text-center"
           >
+            {/* Badge */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/5 border border-slate-200/50 text-sm font-medium text-slate-700 w-fit backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/5 ring-1 ring-zinc-900/10 text-sm font-medium text-zinc-600 mb-8"
             >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
               +800 instituições via Open Finance
             </motion.div>
             
+            {/* Headline */}
             <motion.h1 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.05]"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-bold tracking-tight text-zinc-900 leading-[1] mb-8"
             >
-              Faturamento
+              Faturamento é vaidade.
               <br />
-              é vaidade.
-              <br />
-              <span className="relative inline-block">
-                <span className="relative z-10 bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">
-                  Lucro é sanidade.
-                </span>
-                <motion.svg 
-                  className="absolute w-full h-4 -bottom-2 left-0 text-yellow-300/60" 
-                  viewBox="0 0 100 10" 
-                  preserveAspectRatio="none"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.8 }}
-                >
-                  <motion.path 
-                    d="M0 5 Q 25 0, 50 5 T 100 5" 
-                    stroke="currentColor" 
-                    strokeWidth="4" 
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                </motion.svg>
+              <span className="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 bg-clip-text text-transparent">
+                Lucro é sanidade.
               </span>
             </motion.h1>
 
@@ -453,62 +364,60 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-xl text-slate-600 leading-relaxed max-w-lg"
+              className="text-lg md:text-xl text-zinc-500 leading-relaxed max-w-2xl mx-auto mb-10"
             >
-              Conecte seus bancos, automatize a conciliação e veja seu 
-              <strong className="text-slate-900"> lucro líquido real</strong> em tempo real. 
-              Sem planilhas. Sem erros.
+              Conecte seus bancos, automatize a conciliação e veja seu lucro líquido real em tempo real. Sem planilhas. Sem erros.
             </motion.p>
 
+            {/* CTAs */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4 mt-2"
+              className="flex flex-col sm:flex-row gap-4 justify-center mb-8"
             >
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Button 
                   size="lg" 
-                  className="text-lg font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 px-8 h-16 rounded-2xl shadow-xl shadow-yellow-500/25 border-0" 
+                  className="text-base font-semibold bg-zinc-900 text-white hover:bg-zinc-800 px-8 h-14 rounded-full shadow-2xl shadow-zinc-900/20" 
                   asChild
                 >
-                  <a href="#pricing" className="flex items-center gap-3">
-                    TESTE GRÁTIS 14 DIAS 
-                    <ArrowRight className="w-5 h-5" />
+                  <a href="#pricing" className="flex items-center gap-2">
+                    Teste grátis 14 dias 
+                    <ArrowRight className="w-4 h-4" />
                   </a>
                 </Button>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Button 
                   size="lg" 
                   variant="outline"
-                  className="text-lg font-medium border-2 border-slate-200 text-slate-700 hover:bg-slate-50 px-8 h-16 rounded-2xl" 
+                  className="text-base font-medium border-zinc-200 text-zinc-700 hover:bg-zinc-50 px-8 h-14 rounded-full" 
                   asChild
                 >
-                  <a href="#features" className="flex items-center gap-3">
-                    <Play className="w-5 h-5 fill-current" />
-                    Ver como funciona
+                  <a href="#features" className="flex items-center gap-2">
+                    <Play className="w-4 h-4 fill-current" />
+                    Ver demo
                   </a>
                 </Button>
               </motion.div>
             </motion.div>
 
+            {/* Trust badges */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              className="flex flex-wrap items-center gap-6 text-sm text-slate-500 font-medium pt-4"
+              className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-400"
             >
               {[
-                "Sem cartão para testar",
-                "Setup em 10 minutos",
-                "Cancele quando quiser"
-              ].map((text, i) => (
+                { icon: Shield, text: "Seguro" },
+                { icon: Zap, text: "Setup em 10min" },
+                { icon: Clock, text: "Cancele quando quiser" }
+              ].map(({ icon: Icon, text }, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-green-600" />
-                  </div>
-                  {text}
+                  <Icon className="w-4 h-4" />
+                  <span>{text}</span>
                 </div>
               ))}
             </motion.div>
@@ -516,75 +425,82 @@ const Hero = () => {
 
           {/* Hero Image - Dashboard Mockup */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-            className="relative flex justify-center lg:justify-end"
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
+            className="relative mt-16 md:mt-24"
           >
-            <motion.div 
-              className="relative"
-              whileHover={{ y: -5 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            >
-              {/* Glow behind mockup */}
-              <div className="absolute -inset-8 bg-gradient-to-br from-yellow-400/20 via-yellow-300/10 to-transparent rounded-[40px] blur-2xl" />
-              
-              {/* Main mockup */}
-              <div className="relative bg-white rounded-3xl shadow-2xl shadow-slate-900/10 overflow-hidden border border-slate-200/50">
-                <img 
-                  src={dashboardMockup} 
-                  alt="Dashboard modoGESTOR" 
-                  className="w-full max-w-[600px] h-auto"
-                />
+            {/* Glow behind mockup */}
+            <div className="absolute -inset-4 bg-gradient-to-b from-amber-400/10 via-amber-300/5 to-transparent rounded-[40px] blur-3xl" />
+            
+            {/* Browser frame */}
+            <div className="relative bg-white rounded-2xl md:rounded-3xl shadow-2xl shadow-zinc-900/10 overflow-hidden ring-1 ring-zinc-200/50">
+              {/* Browser header */}
+              <div className="flex items-center gap-2 px-4 py-3 bg-zinc-50 border-b border-zinc-100">
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-zinc-200"></div>
+                  <div className="w-3 h-3 rounded-full bg-zinc-200"></div>
+                  <div className="w-3 h-3 rounded-full bg-zinc-200"></div>
+                </div>
+                <div className="flex-1 flex justify-center">
+                  <div className="px-4 py-1 bg-white rounded-lg text-xs text-zinc-400 ring-1 ring-zinc-100">
+                    app.modogestor.com.br
+                  </div>
+                </div>
               </div>
+              <img 
+                src={dashboardMockup} 
+                alt="Dashboard modoGESTOR" 
+                className="w-full h-auto"
+              />
+            </div>
 
-              {/* Floating badge */}
-              <motion.div 
-                className="absolute -bottom-4 -left-4 md:-left-8 bg-white rounded-2xl shadow-xl px-5 py-4 border border-slate-100"
-                initial={{ opacity: 0, x: -20, y: 0 }}
-                animate={{ opacity: 1, x: 0, y: [-6, 6, -6] }}
-                transition={{ 
-                  opacity: { delay: 1, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
-                  x: { delay: 1, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
-                  y: { duration: 6, repeat: Infinity, ease: [0.45, 0.05, 0.55, 0.95] }
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
-                    <TrendingUp className="w-6 h-6 text-green-600" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-500 font-medium">Lucro do mês</div>
-                    <div className="text-xl font-bold text-green-600">+R$ 16.930</div>
-                  </div>
+            {/* Floating profit badge */}
+            <motion.div 
+              className="absolute -bottom-6 left-4 md:left-8 bg-white rounded-2xl shadow-xl shadow-zinc-900/10 px-5 py-4 ring-1 ring-zinc-100"
+              initial={{ opacity: 0, x: -20, y: 0 }}
+              animate={{ opacity: 1, x: 0, y: [-4, 4, -4] }}
+              transition={{ 
+                opacity: { delay: 1.2, duration: 0.6 },
+                x: { delay: 1.2, duration: 0.6 },
+                y: { duration: 5, repeat: Infinity, ease: [0.45, 0.05, 0.55, 0.95] }
+              }}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-emerald-600" />
                 </div>
-              </motion.div>
+                <div>
+                  <div className="text-xs text-zinc-400 font-medium">Lucro do mês</div>
+                  <div className="text-lg font-bold text-emerald-600">+R$ 16.930</div>
+                </div>
+              </div>
+            </motion.div>
 
-              {/* Connected banks badge */}
-              <motion.div 
-                className="absolute -top-4 -right-4 md:-right-8 bg-white rounded-2xl shadow-xl px-4 py-3 border border-slate-100"
-                initial={{ opacity: 0, x: 20, y: 0 }}
-                animate={{ opacity: 1, x: 0, y: [-5, 5, -5] }}
-                transition={{ 
-                  opacity: { delay: 1.2, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
-                  x: { delay: 1.2, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
-                  y: { duration: 7, repeat: Infinity, ease: [0.45, 0.05, 0.55, 0.95] }
-                }}
-              >
-                <div className="flex items-center gap-2">
-                  <div className="flex -space-x-2">
-                    {[itauLogo, nubankLogo, interLogo].map((logo, i) => (
-                      <img 
-                        key={i} 
-                        src={logo} 
-                        alt="" 
-                        className="w-8 h-8 rounded-full border-2 border-white object-contain bg-white"
-                      />
-                    ))}
-                  </div>
-                  <span className="text-sm font-semibold text-slate-700">+3 bancos</span>
+            {/* Connected banks badge */}
+            <motion.div 
+              className="absolute -top-4 right-4 md:right-8 bg-white rounded-2xl shadow-xl shadow-zinc-900/10 px-4 py-3 ring-1 ring-zinc-100"
+              initial={{ opacity: 0, x: 20, y: 0 }}
+              animate={{ opacity: 1, x: 0, y: [-3, 3, -3] }}
+              transition={{ 
+                opacity: { delay: 1.4, duration: 0.6 },
+                x: { delay: 1.4, duration: 0.6 },
+                y: { duration: 6, repeat: Infinity, ease: [0.45, 0.05, 0.55, 0.95] }
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <div className="flex -space-x-2">
+                  {[itauLogo, nubankLogo, interLogo].map((logo, i) => (
+                    <img 
+                      key={i} 
+                      src={logo} 
+                      alt="" 
+                      className="w-7 h-7 rounded-full ring-2 ring-white object-contain bg-white"
+                    />
+                  ))}
                 </div>
-              </motion.div>
+                <span className="text-sm font-semibold text-zinc-700">3 bancos</span>
+              </div>
             </motion.div>
           </motion.div>
         </div>
@@ -604,173 +520,153 @@ const TrustedBy = () => {
   ];
 
   return (
-    <section className="py-16 bg-white border-y border-slate-100">
-      <div className="container mx-auto px-4 md:px-6">
-        <motion.div 
-          className="text-center mb-10"
+    <section className="py-20 bg-white relative overflow-hidden">
+      <div className="container mx-auto px-6">
+        <motion.p 
+          className="text-center text-sm font-medium text-zinc-400 uppercase tracking-widest mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true }}
         >
-          <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-            Conecte seus bancos via Open Finance
-          </p>
-        </motion.div>
+          Conecte seus bancos via Open Finance
+        </motion.p>
 
         <motion.div 
-          className="flex flex-wrap justify-center items-center gap-8 md:gap-12"
+          className="flex flex-wrap justify-center items-center gap-8 md:gap-16"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true }}
           variants={staggerContainer}
         >
           {bankLogos.map((logo, i) => (
             <motion.div 
               key={i} 
               className="group"
-              variants={smoothFadeUp}
-              whileHover={{ y: -3, scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
+              variants={fadeInUp}
             >
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-white rounded-2xl flex items-center justify-center p-5 shadow-sm border border-slate-100 group-hover:border-yellow-300/50 group-hover:shadow-lg group-hover:shadow-yellow-500/10 transition-all duration-300">
+              <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center p-4 opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500">
                 <img 
                   src={logo.src} 
                   alt={logo.alt}
-                  className="w-full h-full object-contain grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+                  className="w-full h-full object-contain"
                   loading="lazy"
                 />
               </div>
             </motion.div>
           ))}
         </motion.div>
-
-        <motion.p 
-          className="text-center text-slate-400 text-sm mt-10"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-        >
-          E mais de <strong className="text-slate-600">800 instituições</strong> via Open Finance
-        </motion.p>
       </div>
     </section>
   );
 };
 
-// Feature Showcase Component - Bento Grid with Mockups
+// Feature Showcase Component - Modern Bento Grid
 const FeatureShowcase = () => {
   return (
-    <section id="features" className="py-24 md:py-32 bg-slate-50 relative overflow-hidden">
-      <GlowOrb className="w-[600px] h-[600px] -top-60 -left-60" color="blue" />
-      <GlowOrb className="w-[500px] h-[500px] bottom-0 right-0" color="yellow" />
+    <section id="features" className="py-24 md:py-32 bg-[#FAFAFA] relative overflow-hidden">
+      <GridPattern />
+      <GlowOrb className="w-[700px] h-[700px] -top-[200px] -left-[200px]" color="blue" />
+      <GlowOrb className="w-[500px] h-[500px] bottom-0 right-0" color="amber" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div 
           className="text-center max-w-3xl mx-auto mb-20"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
         >
           <motion.div 
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-100 text-yellow-800 text-sm font-semibold mb-6"
-            whileHover={{ scale: 1.02 }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold uppercase tracking-wide mb-6"
           >
-            <Sparkles className="w-4 h-4" />
-            Funcionalidades Premium
+            <Sparkles className="w-3.5 h-3.5" />
+            Funcionalidades
           </motion.div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-6 tracking-tight">
             Tudo que você precisa.
             <br />
-            <span className="text-slate-400">Nada que você não precisa.</span>
+            <span className="text-zinc-400">Nada que você não precisa.</span>
           </h2>
-          <p className="text-xl text-slate-600">
-            Ferramentas poderosas com interface simples. 
-            Resultados em minutos, não horas.
+          <p className="text-lg text-zinc-500">
+            Ferramentas poderosas com interface simples. Resultados em minutos, não horas.
           </p>
         </motion.div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-auto">
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-6">
           
           {/* Feature 1 - Dashboard - Large */}
           <motion.div 
-            className="lg:col-span-2 lg:row-span-2 group"
+            className="md:col-span-4 group"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="h-full bg-white rounded-3xl border border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 overflow-hidden">
+            <div className="h-full bg-white rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden hover:ring-zinc-300/50 transition-all duration-500 hover:shadow-xl hover:shadow-zinc-200/50">
               <div className="p-8 pb-0">
-                <div className="flex items-start gap-4 mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center shadow-lg shadow-yellow-500/25">
-                    <LayoutDashboard className="w-7 h-7 text-white" />
-                  </div>
+                <div className="flex items-start justify-between mb-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-2">Dashboard Inteligente</h3>
-                    <p className="text-slate-600">
-                      Visão completa do seu financeiro em uma tela. Receitas, despesas, lucro e fluxo de caixa atualizados em tempo real.
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+                        <LayoutDashboard className="w-5 h-5 text-amber-600" />
+                      </div>
+                      <h3 className="text-xl font-bold text-zinc-900">Dashboard Inteligente</h3>
+                    </div>
+                    <p className="text-zinc-500 max-w-md">
+                      Visão completa do seu financeiro em uma tela. Receitas, despesas, lucro e fluxo de caixa em tempo real.
                     </p>
                   </div>
-                </div>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Saldo em tempo real", "Top fornecedores", "Top clientes", "Ações rápidas"].map((tag) => (
-                    <span key={tag} className="px-3 py-1.5 bg-slate-100 rounded-full text-xs font-medium text-slate-600">
-                      {tag}
-                    </span>
-                  ))}
+                  <ArrowUpRight className="w-5 h-5 text-zinc-300 group-hover:text-zinc-500 transition-colors" />
                 </div>
               </div>
-              <motion.div 
-                className="relative"
-                whileHover={{ y: -5 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              >
+              <div className="relative px-4">
                 <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 pointer-events-none" />
                 <img 
                   src={dashboardMockup} 
                   alt="Dashboard modoGESTOR"
-                  className="w-full rounded-t-2xl shadow-inner"
+                  className="w-full rounded-t-xl shadow-lg shadow-zinc-900/5"
                 />
-              </motion.div>
+              </div>
             </div>
           </motion.div>
 
           {/* Feature 2 - Bank Connection */}
           <motion.div 
-            className="group"
+            className="md:col-span-2 group"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="h-full bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl border border-slate-700/50 shadow-sm hover:shadow-xl hover:shadow-slate-900/20 transition-all duration-500 overflow-hidden p-8">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-yellow-400" />
+            <div className="h-full bg-zinc-900 rounded-3xl ring-1 ring-zinc-800 overflow-hidden p-8 hover:ring-zinc-700 transition-all duration-500">
+              <div className="flex items-start justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                    <Building2 className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">Piloto Automático</h3>
+                    <p className="text-zinc-500 text-sm">Conciliação via Open Finance</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white mb-1">Piloto Automático</h3>
-                  <p className="text-slate-400 text-sm">
-                    Conecte bancos via Open Finance e deixe a conciliação automática.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 mb-4">
-                <Badge className="bg-green-500/20 text-green-400 border-0">2 bancos</Badge>
-                <Badge className="bg-yellow-500/20 text-yellow-400 border-0">Conectado</Badge>
               </div>
               <div className="space-y-3">
                 {[
-                  { name: "InfinitePay", status: "Atualizado" },
-                  { name: "Inter Empresas", status: "Conectado" }
+                  { name: "InfinitePay", status: "Atualizado", statusColor: "text-emerald-400" },
+                  { name: "Inter Empresas", status: "Conectado", statusColor: "text-blue-400" },
+                  { name: "Nubank PJ", status: "Sincronizando", statusColor: "text-amber-400" }
                 ].map((bank, i) => (
-                  <div key={i} className="flex items-center justify-between p-3 bg-white/5 rounded-xl">
+                  <motion.div 
+                    key={i} 
+                    className="flex items-center justify-between p-4 bg-white/5 rounded-xl ring-1 ring-white/10"
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 + i * 0.1 }}
+                  >
                     <span className="text-white text-sm font-medium">{bank.name}</span>
-                    <span className="text-green-400 text-xs">{bank.status}</span>
-                  </div>
+                    <span className={`text-xs font-medium ${bank.statusColor}`}>{bank.status}</span>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -778,130 +674,113 @@ const FeatureShowcase = () => {
 
           {/* Feature 3 - DRE */}
           <motion.div 
-            className="group"
+            className="md:col-span-2 group"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="h-full bg-white rounded-3xl border border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 overflow-hidden p-8">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center shadow-lg shadow-green-500/25">
-                  <PieChart className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-1">DRE Automático</h3>
-                  <p className="text-slate-600 text-sm">
-                    Saiba se sua empresa dá lucro ou prejuízo em 1 clique.
-                  </p>
+            <div className="h-full bg-white rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden p-8 hover:ring-zinc-300/50 transition-all duration-500 hover:shadow-xl hover:shadow-zinc-200/50">
+              <div className="flex items-start justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
+                    <PieChart className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-zinc-900">DRE Automático</h3>
+                    <p className="text-zinc-500 text-sm">Lucro real em 1 clique</p>
+                  </div>
                 </div>
               </div>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 bg-green-50 rounded-xl">
-                  <span className="text-slate-700 text-sm font-medium">Receita Bruta</span>
-                  <span className="text-green-600 font-bold">R$ 15.520</span>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center p-4 bg-emerald-50 rounded-xl">
+                  <span className="text-zinc-600 text-sm font-medium">Receita</span>
+                  <span className="text-emerald-600 font-bold">R$ 15.520</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-red-50 rounded-xl">
-                  <span className="text-slate-700 text-sm font-medium">Despesas</span>
+                <div className="flex justify-between items-center p-4 bg-red-50 rounded-xl">
+                  <span className="text-zinc-600 text-sm font-medium">Despesas</span>
                   <span className="text-red-500 font-bold">R$ 6.291</span>
                 </div>
-                <div className="flex justify-between items-center p-4 bg-slate-900 rounded-xl">
+                <div className="flex justify-between items-center p-4 bg-zinc-900 rounded-xl">
                   <span className="text-white text-sm font-medium">Lucro Líquido</span>
-                  <span className="text-yellow-400 font-bold text-lg">R$ 9.228</span>
+                  <span className="text-amber-400 font-bold">R$ 9.228</span>
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Feature 4 - Cash Flow - Wide */}
+          {/* Feature 4 - Cash Flow */}
           <motion.div 
-            className="lg:col-span-2 group"
+            className="md:col-span-2 group"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="h-full bg-white rounded-3xl border border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 overflow-hidden">
-              <div className="p-8 pb-0">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/25">
-                      <LineChart className="w-7 h-7 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-slate-900 mb-2">Fluxo de Caixa</h3>
-                      <p className="text-slate-600">
-                        Preveja o futuro do seu caixa. Saiba quando vai faltar dinheiro antes que aconteça.
-                      </p>
-                    </div>
+            <div className="h-full bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl overflow-hidden p-8 relative">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+                    <LineChart className="w-5 h-5 text-white" />
                   </div>
-                  <div className="flex gap-4">
-                    <div className="text-center p-4 bg-green-50 rounded-xl">
-                      <div className="text-green-600 font-bold text-lg">R$ 8.000</div>
-                      <div className="text-slate-500 text-xs">Receitas</div>
-                    </div>
-                    <div className="text-center p-4 bg-red-50 rounded-xl">
-                      <div className="text-red-500 font-bold text-lg">R$ 5.215</div>
-                      <div className="text-slate-500 text-xs">Despesas</div>
-                    </div>
-                    <div className="text-center p-4 bg-slate-900 rounded-xl">
-                      <div className="text-yellow-400 font-bold text-lg">R$ 2.785</div>
-                      <div className="text-slate-400 text-xs">Saldo</div>
-                    </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">Fluxo de Caixa</h3>
+                    <p className="text-blue-200 text-sm">Preveja o futuro</p>
                   </div>
                 </div>
+                <div className="mt-8 flex items-end gap-3">
+                  {[40, 65, 45, 80, 55, 70, 90].map((h, i) => (
+                    <motion.div 
+                      key={i}
+                      className="flex-1 bg-white/20 rounded-t-lg"
+                      style={{ height: `${h}px` }}
+                      initial={{ scaleY: 0 }}
+                      whileInView={{ scaleY: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 + i * 0.05, duration: 0.4 }}
+                    />
+                  ))}
+                </div>
               </div>
-              <motion.div 
-                className="relative h-48 overflow-hidden"
-                whileHover={{ y: -3 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 pointer-events-none" />
-                <img 
-                  src={cashflowMockup} 
-                  alt="Fluxo de Caixa modoGESTOR"
-                  className="w-full object-cover object-top"
-                />
-              </motion.div>
             </div>
           </motion.div>
 
           {/* Feature 5 - AI Assistant */}
           <motion.div 
-            className="group"
+            className="md:col-span-2 group"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <div className="h-full bg-gradient-to-br from-purple-600 to-purple-700 rounded-3xl border border-purple-500/30 shadow-sm hover:shadow-xl hover:shadow-purple-500/20 transition-all duration-500 overflow-hidden p-8 relative">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl" />
+            <div className="h-full bg-gradient-to-br from-violet-600 to-purple-700 rounded-3xl overflow-hidden p-8 relative">
+              <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-white" />
+                    <Cpu className="w-5 h-5 text-white" />
                   </div>
-                  <Badge className="bg-white/20 text-white border-0 text-xs">IA Financeira</Badge>
+                  <Badge className="bg-white/20 text-white border-0 text-xs font-semibold">IA</Badge>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">Consultor 24h</h3>
-                <p className="text-purple-200 text-sm mb-6">
+                <h3 className="text-xl font-bold text-white mb-2">Consultor Financeiro 24h</h3>
+                <p className="text-violet-200 text-sm mb-6">
                   IA analisa seus dados e encontra onde você está perdendo dinheiro.
                 </p>
-                <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                    <span className="text-white/80 text-xs font-mono">Analisando...</span>
+                <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm ring-1 ring-white/10">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-white/70 text-xs font-mono">Analisando padrões...</span>
                   </div>
                   <div className="space-y-2">
-                    <div className="h-2 bg-white/20 rounded w-full" />
-                    <div className="h-2 bg-white/20 rounded w-4/5" />
-                    <div className="h-2 bg-white/20 rounded w-3/5" />
+                    <div className="h-2 bg-white/20 rounded-full w-full" />
+                    <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                    <div className="h-2 bg-white/20 rounded-full w-3/5" />
                   </div>
                 </div>
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>
@@ -911,45 +790,25 @@ const FeatureShowcase = () => {
 // Comparison Section
 const ComparisonSection = () => {
   const comparisons = [
-    { 
-      label: "Tempo gasto por semana", 
-      modogestor: "10 min", 
-      planilha: "4-6 horas", 
-      banco: "2 horas" 
-    },
-    { 
-      label: "Conciliação bancária", 
-      modogestor: "Automática", 
-      planilha: "Manual", 
-      banco: "Não faz" 
-    },
-    { 
-      label: "DRE (Lucro real)", 
-      modogestor: "1 clique", 
-      planilha: "Complexo", 
-      banco: "Não existe" 
-    },
-    { 
-      label: "Risco de erros", 
-      modogestor: "Zero", 
-      planilha: "Alto", 
-      banco: "Médio" 
-    }
+    { label: "Tempo gasto por semana", modogestor: "10 min", planilha: "4-6 horas", banco: "2 horas" },
+    { label: "Conciliação bancária", modogestor: "Automática", planilha: "Manual", banco: "Não faz" },
+    { label: "DRE (Lucro real)", modogestor: "1 clique", planilha: "Complexo", banco: "Não existe" },
+    { label: "Risco de erros", modogestor: "Zero", planilha: "Alto", banco: "Médio" }
   ];
 
   return (
     <section id="comparison" className="py-24 md:py-32 bg-white relative overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container mx-auto px-6">
         <motion.div 
           className="text-center max-w-3xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-6 tracking-tight">
             Por que empresas estão migrando
           </h2>
-          <p className="text-xl text-slate-600">
+          <p className="text-lg text-zinc-500">
             Compare o que você perde usando métodos antigos
           </p>
         </motion.div>
@@ -958,40 +817,40 @@ const ComparisonSection = () => {
           className="max-w-4xl mx-auto"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true }}
         >
-          <div className="bg-slate-50 rounded-3xl border border-slate-200/50 overflow-hidden">
+          <div className="bg-zinc-50 rounded-3xl ring-1 ring-zinc-200/50 overflow-hidden">
             {/* Header */}
-            <div className="grid grid-cols-4 gap-4 p-6 bg-white border-b border-slate-100">
-              <div className="text-slate-500 font-medium text-sm">Critério</div>
+            <div className="grid grid-cols-4 gap-4 p-6 bg-white border-b border-zinc-100">
+              <div className="text-zinc-400 font-medium text-sm">Critério</div>
               <div className="text-center">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full text-slate-900 font-bold text-sm shadow-lg shadow-yellow-500/25">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 rounded-full text-white font-semibold text-sm">
                   modoGESTOR
                 </div>
               </div>
-              <div className="text-center text-slate-500 font-medium text-sm">Planilhas</div>
-              <div className="text-center text-slate-500 font-medium text-sm">Bancos</div>
+              <div className="text-center text-zinc-400 font-medium text-sm">Planilhas</div>
+              <div className="text-center text-zinc-400 font-medium text-sm">Bancos</div>
             </div>
 
             {/* Rows */}
             {comparisons.map((row, i) => (
               <motion.div 
                 key={i}
-                className="grid grid-cols-4 gap-4 p-6 border-b border-slate-100 last:border-0 hover:bg-white transition-colors"
+                className="grid grid-cols-4 gap-4 p-6 border-b border-zinc-100 last:border-0 hover:bg-white transition-colors"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.08 }}
               >
-                <div className="text-slate-700 font-medium text-sm">{row.label}</div>
+                <div className="text-zinc-600 font-medium text-sm">{row.label}</div>
                 <div className="text-center">
-                  <span className="inline-flex items-center gap-2 text-green-600 font-bold text-sm">
+                  <span className="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm">
                     <CheckCircle2 className="w-4 h-4" />
                     {row.modogestor}
                   </span>
                 </div>
-                <div className="text-center text-slate-400 text-sm">{row.planilha}</div>
-                <div className="text-center text-slate-400 text-sm">{row.banco}</div>
+                <div className="text-center text-zinc-400 text-sm">{row.planilha}</div>
+                <div className="text-center text-zinc-400 text-sm">{row.banco}</div>
               </motion.div>
             ))}
           </div>
@@ -1002,16 +861,16 @@ const ComparisonSection = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.4 }}
         >
-          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
               size="lg" 
-              className="font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 rounded-2xl px-8 h-14 shadow-lg shadow-yellow-500/25" 
+              className="font-semibold bg-zinc-900 text-white hover:bg-zinc-800 rounded-full px-8 h-12" 
               asChild
             >
               <a href="#pricing">
-                Quero automatizar minha gestão <ArrowRight className="ml-2 w-5 h-5" />
+                Quero automatizar minha gestão <ArrowRight className="ml-2 w-4 h-4" />
               </a>
             </Button>
           </motion.div>
@@ -1025,9 +884,9 @@ const ComparisonSection = () => {
 const SocialProof = () => {
   const stats = [
     { value: "500+", label: "Empresas" },
-    { value: "R$ 1.2M", label: "Economia identificada" },
+    { value: "R$ 1.2M", label: "Economia" },
     { value: "15+", label: "Segmentos" },
-    { value: "4.8/5", label: "Avaliação" }
+    { value: "4.8", label: "Avaliação" }
   ];
 
   const testimonials = [
@@ -1035,48 +894,44 @@ const SocialProof = () => {
       name: "Ricardo Almeida",
       role: "Dono de Barbearia",
       text: "Eu misturava o dinheiro do corte com o do almoço. O modoGESTOR foi o único que consegui usar sem curso.",
-      metric: "30% economia",
-      avatar: "RA"
+      metric: "30% economia"
     },
     {
       name: "Fernanda Lima",
       role: "Consultora de Marketing",
       text: "Conectei meu Nubank PJ e o sistema puxou tudo. O que eu levava 4 horas no domingo, agora faço em 10 minutos.",
-      metric: "4h → 10min",
-      avatar: "FL"
+      metric: "4h → 10min"
     },
     {
       name: "Carlos Eduardo",
       role: "Pequeno Varejista",
       text: "Fiquei com receio da mensalidade, mas na primeira semana o sistema achou taxas duplicadas. Se pagou por 1 ano.",
-      metric: "ROI em 1 semana",
-      avatar: "CE"
+      metric: "ROI em 1 semana"
     }
   ];
 
   return (
-    <section id="testimonials" className="py-24 md:py-32 bg-slate-50 relative overflow-hidden">
-      <GlowOrb className="w-[500px] h-[500px] top-0 left-1/2 -translate-x-1/2" color="yellow" />
+    <section id="testimonials" className="py-24 md:py-32 bg-[#FAFAFA] relative overflow-hidden">
+      <GridPattern />
+      <GlowOrb className="w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" color="amber" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto px-6 relative z-10">
         {/* Stats */}
         <motion.div 
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20"
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true }}
           variants={staggerContainer}
         >
           {stats.map((stat, i) => (
             <motion.div 
               key={i}
-              className="text-center p-6 bg-white rounded-2xl border border-slate-200/50 shadow-sm"
-              variants={smoothFadeUp}
-              whileHover={{ y: -5 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="text-center p-8 bg-white rounded-2xl ring-1 ring-zinc-200/50"
+              variants={fadeInUp}
             >
-              <div className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">{stat.value}</div>
-              <div className="text-sm text-slate-500 font-medium uppercase tracking-wide">{stat.label}</div>
+              <div className="text-3xl md:text-4xl font-bold text-zinc-900 mb-1">{stat.value}</div>
+              <div className="text-sm text-zinc-400 font-medium">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
@@ -1088,10 +943,10 @@ const SocialProof = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-4 tracking-tight">
             O que nossos clientes dizem
           </h2>
-          <p className="text-xl text-slate-600">
+          <p className="text-lg text-zinc-500">
             Histórias reais de empresas que transformaram sua gestão
           </p>
         </motion.div>
@@ -1100,42 +955,40 @@ const SocialProof = () => {
           className="grid md:grid-cols-3 gap-6"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
+          viewport={{ once: true }}
           variants={staggerContainer}
         >
           {testimonials.map((t, i) => (
             <motion.div 
               key={i}
-              variants={smoothFadeUp}
-              whileHover={{ y: -8 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              variants={fadeInUp}
             >
-              <Card className="h-full bg-white border-slate-200/50 shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 rounded-3xl">
+              <Card className="h-full bg-white ring-1 ring-zinc-200/50 border-0 shadow-none hover:ring-zinc-300/50 hover:shadow-lg hover:shadow-zinc-200/50 transition-all duration-500 rounded-2xl">
                 <CardContent className="p-8">
                   {/* Stars */}
                   <div className="flex gap-1 mb-6">
                     {[1, 2, 3, 4, 5].map((s) => (
-                      <Star key={s} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                      <Star key={s} className="w-4 h-4 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
                   
                   {/* Quote */}
-                  <blockquote className="text-slate-700 text-lg leading-relaxed mb-8">
+                  <blockquote className="text-zinc-600 leading-relaxed mb-8">
                     "{t.text}"
                   </blockquote>
                   
                   {/* Author */}
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center font-bold text-slate-600">
-                        {t.avatar}
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-semibold text-zinc-500 text-sm">
+                        {t.name.split(' ').map(n => n[0]).join('')}
                       </div>
                       <div>
-                        <div className="font-bold text-slate-900">{t.name}</div>
-                        <div className="text-sm text-slate-500">{t.role}</div>
+                        <div className="font-semibold text-zinc-900 text-sm">{t.name}</div>
+                        <div className="text-xs text-zinc-400">{t.role}</div>
                       </div>
                     </div>
-                    <Badge className="bg-green-100 text-green-700 border-0">{t.metric}</Badge>
+                    <Badge className="bg-emerald-100 text-emerald-700 border-0 text-xs">{t.metric}</Badge>
                   </div>
                 </CardContent>
               </Card>
@@ -1164,7 +1017,7 @@ const Pricing = () => {
         "DRE e Balanço",
         "Integração bancária automática"
       ],
-      cta: "TESTAR MENSAL GRÁTIS",
+      cta: "Testar grátis",
       popular: !isYearly
     },
     {
@@ -1179,47 +1032,47 @@ const Pricing = () => {
         "Prioridade no suporte",
         "Mentoria de setup inicial"
       ],
-      cta: "TESTAR ANUAL GRÁTIS",
+      cta: "Testar grátis",
       popular: isYearly
     }
   ];
 
   return (
-    <section id="pricing" className="py-24 md:py-32 bg-slate-900 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-slate-950" />
-      <GlowOrb className="w-[600px] h-[600px] top-0 left-1/2 -translate-x-1/2 opacity-30" color="yellow" />
+    <section id="pricing" className="py-24 md:py-32 bg-zinc-900 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-800 via-zinc-900 to-zinc-950" />
+      <GlowOrb className="w-[800px] h-[800px] top-0 left-1/2 -translate-x-1/2 opacity-20" color="amber" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div 
           className="text-center max-w-3xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
             Investimento que salva empresas
           </h2>
-          <p className="text-xl text-slate-400 mb-10">
+          <p className="text-lg text-zinc-400 mb-10">
             Custa menos que uma pizza e evita a falência do seu negócio.
           </p>
 
           {/* Toggle */}
-          <div className="inline-flex items-center gap-4 p-2 bg-slate-800 rounded-2xl">
-            <span className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${!isYearly ? 'bg-white text-slate-900' : 'text-slate-400'}`}>
+          <div className="inline-flex items-center gap-4 p-1.5 bg-zinc-800 rounded-full ring-1 ring-zinc-700">
+            <span className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${!isYearly ? 'bg-white text-zinc-900' : 'text-zinc-400'}`}>
               Mensal
             </span>
             <Switch 
               checked={isYearly} 
               onCheckedChange={setIsYearly} 
-              className="data-[state=checked]:bg-yellow-500" 
+              className="data-[state=checked]:bg-amber-500" 
             />
-            <span className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${isYearly ? 'bg-yellow-500 text-slate-900' : 'text-slate-400'}`}>
-              Anual <span className="text-xs ml-1">(-20%)</span>
+            <span className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${isYearly ? 'bg-amber-400 text-zinc-900' : 'text-zinc-400'}`}>
+              Anual <span className="text-xs opacity-70">-20%</span>
             </span>
           </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {plans.map((plan, i) => (
             <motion.div
               key={plan.name}
@@ -1227,62 +1080,61 @@ const Pricing = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              whileHover={{ y: -5 }}
             >
-              <Card className={`h-full relative overflow-hidden transition-all duration-300 rounded-3xl ${
+              <Card className={`h-full relative overflow-hidden transition-all duration-300 rounded-2xl border-0 ${
                 plan.popular 
-                  ? 'bg-white border-yellow-400/50 shadow-xl shadow-yellow-500/10' 
-                  : 'bg-slate-800 border-slate-700'
+                  ? 'bg-white ring-2 ring-amber-400' 
+                  : 'bg-zinc-800 ring-1 ring-zinc-700'
               }`}>
                 {plan.popular && (
-                  <div className="absolute top-0 right-0 bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
-                    MAIS POPULAR
+                  <div className="absolute top-4 right-4 bg-amber-400 text-zinc-900 text-xs font-bold px-3 py-1 rounded-full">
+                    Popular
                   </div>
                 )}
                 <CardHeader className="pb-4">
-                  <Badge className={`w-fit mb-4 ${plan.popular ? 'bg-yellow-100 text-yellow-800' : 'bg-yellow-500/20 text-yellow-400'} border-0`}>
-                    🎁 14 dias grátis
+                  <Badge className={`w-fit mb-4 ${plan.popular ? 'bg-amber-100 text-amber-700' : 'bg-amber-400/20 text-amber-400'} border-0 text-xs`}>
+                    14 dias grátis
                   </Badge>
-                  <CardTitle className={`text-2xl ${plan.popular ? 'text-slate-900' : 'text-white'}`}>
+                  <CardTitle className={`text-xl ${plan.popular ? 'text-zinc-900' : 'text-white'}`}>
                     {plan.name}
                   </CardTitle>
                   <div className="mt-4">
                     {plan.originalPrice && (
-                      <span className="text-slate-400 line-through text-sm block">
+                      <span className="text-zinc-400 line-through text-sm block">
                         R$ {plan.originalPrice}
                       </span>
                     )}
                     {plan.savings && (
-                      <span className="text-green-500 font-bold text-sm block mb-1">
+                      <span className="text-emerald-500 font-semibold text-sm block mb-1">
                         {plan.savings}
                       </span>
                     )}
                     <div className="flex items-baseline gap-1">
-                      <span className={`text-5xl font-bold ${plan.popular ? 'text-slate-900' : 'text-white'}`}>
+                      <span className={`text-4xl font-bold ${plan.popular ? 'text-zinc-900' : 'text-white'}`}>
                         R$ {plan.price}
                       </span>
-                      <span className={plan.popular ? 'text-slate-500' : 'text-slate-400'}>
+                      <span className={plan.popular ? 'text-zinc-400' : 'text-zinc-500'}>
                         {plan.period}
                       </span>
                     </div>
                     {plan.monthlyEquivalent && (
-                      <div className="text-sm text-slate-500 mt-2">{plan.monthlyEquivalent}</div>
+                      <div className="text-sm text-zinc-500 mt-2">{plan.monthlyEquivalent}</div>
                     )}
                   </div>
-                  <CardDescription className={plan.popular ? 'text-slate-500' : 'text-slate-400'}>
+                  <CardDescription className={`mt-2 ${plan.popular ? 'text-zinc-500' : 'text-zinc-400'}`}>
                     {plan.description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-4">
+                  <ul className="space-y-3">
                     {plan.features.map((feature, j) => (
                       <li key={j} className="flex items-center gap-3">
                         <div className={`w-5 h-5 rounded-full flex items-center justify-center ${
-                          plan.popular ? 'bg-green-100' : 'bg-green-500/20'
+                          plan.popular ? 'bg-emerald-100' : 'bg-emerald-400/20'
                         }`}>
-                          <Check className={`w-3 h-3 ${plan.popular ? 'text-green-600' : 'text-green-400'}`} />
+                          <Check className={`w-3 h-3 ${plan.popular ? 'text-emerald-600' : 'text-emerald-400'}`} />
                         </div>
-                        <span className={`text-sm ${plan.popular ? 'text-slate-700' : 'text-slate-300'}`}>
+                        <span className={`text-sm ${plan.popular ? 'text-zinc-600' : 'text-zinc-300'}`}>
                           {feature}
                         </span>
                       </li>
@@ -1290,12 +1142,12 @@ const Pricing = () => {
                   </ul>
                 </CardContent>
                 <CardFooter>
-                  <motion.div className="w-full" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <motion.div className="w-full" whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                     <Button 
-                      className={`w-full h-14 font-bold rounded-2xl ${
+                      className={`w-full h-12 font-semibold rounded-xl ${
                         plan.popular 
-                          ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 shadow-lg shadow-yellow-500/25' 
-                          : 'bg-white text-slate-900 hover:bg-slate-100'
+                          ? 'bg-zinc-900 text-white hover:bg-zinc-800' 
+                          : 'bg-white text-zinc-900 hover:bg-zinc-100'
                       }`}
                     >
                       {plan.cta}
@@ -1338,17 +1190,17 @@ const FAQ = () => {
 
   return (
     <section className="py-24 md:py-32 bg-white">
-      <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+      <div className="container mx-auto px-6 max-w-3xl">
         <motion.div 
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-4 tracking-tight">
             Perguntas frequentes
           </h2>
-          <p className="text-xl text-slate-600">
+          <p className="text-lg text-zinc-500">
             Tire suas dúvidas sobre o modoGESTOR
           </p>
         </motion.div>
@@ -1358,17 +1210,17 @@ const FAQ = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <Accordion type="single" collapsible className="w-full space-y-4">
+          <Accordion type="single" collapsible className="w-full space-y-3">
             {faqs.map((faq, i) => (
               <AccordionItem 
                 key={i} 
                 value={`item-${i}`}
-                className="bg-slate-50 rounded-2xl border-none px-6"
+                className="bg-zinc-50 rounded-2xl border-none px-6"
               >
-                <AccordionTrigger className="text-left font-semibold text-slate-900 hover:no-underline py-6">
+                <AccordionTrigger className="text-left font-semibold text-zinc-900 hover:no-underline py-6 text-base">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-slate-600 pb-6">
+                <AccordionContent className="text-zinc-500 pb-6">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -1383,38 +1235,39 @@ const FAQ = () => {
 // Final CTA
 const FinalCTA = () => {
   return (
-    <section className="py-24 md:py-32 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
-      <GlowOrb className="w-[800px] h-[800px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" color="yellow" />
+    <section className="py-24 md:py-32 bg-[#FAFAFA] relative overflow-hidden">
+      <GridPattern />
+      <GlowOrb className="w-[1000px] h-[1000px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" color="amber" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div 
           className="text-center max-w-3xl mx-auto"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-8 leading-tight">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-8 tracking-tight leading-tight">
             Pronto para ver seu
             <br />
-            <span className="bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 bg-clip-text text-transparent">
               lucro real?
             </span>
           </h2>
-          <p className="text-xl text-slate-600 mb-10">
+          <p className="text-lg text-zinc-500 mb-10">
             Junte-se a mais de 500 empresas que já transformaram sua gestão financeira.
           </p>
-          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
               size="lg" 
-              className="text-lg font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-slate-900 hover:from-yellow-500 hover:to-yellow-600 px-10 h-16 rounded-2xl shadow-xl shadow-yellow-500/25 border-0" 
+              className="text-base font-semibold bg-zinc-900 text-white hover:bg-zinc-800 px-10 h-14 rounded-full shadow-2xl shadow-zinc-900/20" 
               asChild
             >
-              <a href="#pricing">
-                COMEÇAR TESTE GRÁTIS <ArrowRight className="ml-3 w-5 h-5" />
+              <a href="#pricing" className="flex items-center gap-2">
+                Começar teste grátis <ArrowRight className="w-4 h-4" />
               </a>
             </Button>
           </motion.div>
-          <p className="text-sm text-slate-500 mt-6">
+          <p className="text-sm text-zinc-400 mt-8">
             14 dias grátis • Sem compromisso • Cancele quando quiser
           </p>
         </motion.div>
@@ -1426,30 +1279,19 @@ const FinalCTA = () => {
 // Footer
 const Footer = () => {
   return (
-    <footer className="py-16 bg-slate-900 text-slate-400">
-      <div className="container mx-auto px-4 md:px-6">
+    <footer className="py-16 bg-zinc-950 text-zinc-400">
+      <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-2">
-            <img src={logoLight} alt="modoGESTOR" className="h-10 mb-6" />
-            <p className="text-slate-500 max-w-sm mb-6">
+            <img src={logoLight} alt="modoGESTOR" className="h-8 mb-6" />
+            <p className="text-zinc-500 max-w-sm mb-6 text-sm">
               O ERP financeiro que automatiza seu fluxo de caixa, DRE e conciliação bancária para MEIs e PMEs.
             </p>
-            <div className="flex gap-4">
-              {["linkedin", "instagram", "youtube"].map((social) => (
-                <a 
-                  key={social}
-                  href="#" 
-                  className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-colors"
-                >
-                  <span className="sr-only">{social}</span>
-                </a>
-              ))}
-            </div>
           </div>
           
           <div>
-            <h4 className="font-bold text-white mb-4">Produto</h4>
-            <ul className="space-y-3">
+            <h4 className="font-semibold text-white mb-4 text-sm">Produto</h4>
+            <ul className="space-y-3 text-sm">
               {["Funcionalidades", "Preços", "Integrações", "Roadmap"].map((link) => (
                 <li key={link}>
                   <a href="#" className="hover:text-white transition-colors">{link}</a>
@@ -1459,8 +1301,8 @@ const Footer = () => {
           </div>
           
           <div>
-            <h4 className="font-bold text-white mb-4">Empresa</h4>
-            <ul className="space-y-3">
+            <h4 className="font-semibold text-white mb-4 text-sm">Empresa</h4>
+            <ul className="space-y-3 text-sm">
               {["Sobre", "Blog", "Carreiras", "Contato"].map((link) => (
                 <li key={link}>
                   <a href="#" className="hover:text-white transition-colors">{link}</a>
@@ -1470,10 +1312,10 @@ const Footer = () => {
           </div>
         </div>
         
-        <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm">© 2024 modoGESTOR. Todos os direitos reservados.</p>
+        <div className="pt-8 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-zinc-500">© 2024 modoGESTOR. Todos os direitos reservados.</p>
           <div className="flex gap-6 text-sm">
-            <a href="#" className="hover:text-white transition-colors">Termos de Uso</a>
+            <a href="#" className="hover:text-white transition-colors">Termos</a>
             <a href="#" className="hover:text-white transition-colors">Privacidade</a>
           </div>
         </div>
@@ -1485,7 +1327,8 @@ const Footer = () => {
 // Main Landing Page Component
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
+    <div className="min-h-screen bg-white overflow-x-hidden antialiased">
+      <NoiseOverlay />
       <Navbar />
       <Hero />
       <TrustedBy />
@@ -1501,7 +1344,6 @@ export default function LandingPage() {
       <BackToTopButton />
       <WhatsAppButton />
       <StickyMobileCTA />
-      <LiveCounter />
     </div>
   );
 }
