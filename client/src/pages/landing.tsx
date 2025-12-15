@@ -542,11 +542,11 @@ const Hero = () => {
               <motion.div 
                 className="absolute -bottom-4 -left-4 md:-left-8 bg-white rounded-2xl shadow-xl px-5 py-4 border border-slate-100"
                 initial={{ opacity: 0, x: -20, y: 0 }}
-                animate={{ opacity: 1, x: 0, y: [-4, 4, -4] }}
+                animate={{ opacity: 1, x: 0, y: [-6, 6, -6] }}
                 transition={{ 
-                  opacity: { delay: 1, duration: 0.5 },
-                  x: { delay: 1, duration: 0.5 },
-                  y: { duration: 4, repeat: Infinity, ease: "easeInOut" }
+                  opacity: { delay: 1, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
+                  x: { delay: 1, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
+                  y: { duration: 6, repeat: Infinity, ease: [0.45, 0.05, 0.55, 0.95] }
                 }}
               >
                 <div className="flex items-center gap-3">
@@ -563,9 +563,13 @@ const Hero = () => {
               {/* Connected banks badge */}
               <motion.div 
                 className="absolute -top-4 -right-4 md:-right-8 bg-white rounded-2xl shadow-xl px-4 py-3 border border-slate-100"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.2 }}
+                initial={{ opacity: 0, x: 20, y: 0 }}
+                animate={{ opacity: 1, x: 0, y: [-5, 5, -5] }}
+                transition={{ 
+                  opacity: { delay: 1.2, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
+                  x: { delay: 1.2, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
+                  y: { duration: 7, repeat: Infinity, ease: [0.45, 0.05, 0.55, 0.95] }
+                }}
               >
                 <div className="flex items-center gap-2">
                   <div className="flex -space-x-2">
